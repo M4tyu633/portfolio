@@ -6,9 +6,20 @@ import {
   Newsreader,
 } from "next/font/google";
 
+export const manilaSans = localFont({
+  src: [
+    { path: "../../public/fonts/DMSans-400.woff2", weight: "400" },
+    { path: "../../public/fonts/DMSans-550.woff2", weight: "550" },
+    { path: "../../public/fonts/DMSans-640.woff2", weight: "640" },
+  ],
+  variable: "--font-manila",
+  display: "swap",
+});
+
 export const galleryDisplay = Barlow_Condensed({
   variable: "--font-gallery",
   subsets: ["latin"],
+  preload: false,
   weight: ["500", "600", "700"],
   display: "swap",
 });
@@ -17,6 +28,7 @@ export const galleryDisplay = Barlow_Condensed({
 export const plexSans = IBM_Plex_Sans({
   variable: "--font-plex-sans",
   subsets: ["latin"],
+  preload: false,
   weight: ["400", "500", "600"],
   display: "swap",
 });
@@ -24,6 +36,7 @@ export const plexSans = IBM_Plex_Sans({
 export const plexMono = IBM_Plex_Mono({
   variable: "--font-plex-mono",
   subsets: ["latin"],
+  preload: false,
   weight: ["400", "500"],
   display: "swap",
 });
@@ -33,6 +46,7 @@ export const plexMono = IBM_Plex_Mono({
 export const newsreader = Newsreader({
   variable: "--font-newsreader",
   subsets: ["latin"],
+  preload: false,
   style: ["normal", "italic"],
   display: "swap",
 });

@@ -46,7 +46,7 @@ export const kneeMri: Project = {
     { label: "Findings", value: "Twelve, scored simultaneously" },
   ],
 
-  lede: "A knee MRI is several scans taken from different angles. I built a model that reads them together and flags twelve common findings, such as ligament tears and fluid, and a viewer that shows its scores next to the radiologist’s notes. I did everything from cleaning the raw scans to training and the web app. On studies it never saw during training it scores 0.843 AUC.",
+  lede: "I built a PyTorch model that combines multiple MRI series to flag 12 knee findings, then made a viewer that shows its scores alongside the radiologist’s notes. The research model scored 0.843 macro AUC on strict out-of-fold evaluation.",
 
   sections: [
     {

@@ -1,9 +1,11 @@
 "use client";
+
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import SoundToggle from "./SoundToggle";
-import { contact, emailHref, nav } from "@/content/site";
+import { nav, contact } from "@/content/site";
+import { Monogram, Arrow } from "@/components/ui/Signal";
 
 export default function Nav({
   tick,
@@ -14,14 +16,8 @@ export default function Nav({
 }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
-  useEffect(() => {
-    const update = () => setScrolled(window.scrollY > 100);
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    return () => window.removeEventListener("scroll", update);
-  }, []);
+  const panel = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!open) return;
     const close = (event: KeyboardEvent) => {
@@ -30,84 +26,91 @@ export default function Nav({
         button.current?.focus();
       }
     };
+    const outside = (event: Event) => {
+      if (
+        event.target instanceof Node &&
+        !panel.current?.contains(event.target) &&
+        !button.current?.contains(event.target)
+      )
+        setOpen(false);
+    };
     document.addEventListener("keydown", close);
-    return () => document.removeEventListener("keydown", close);
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("focusin", outside);
+    panel.current?.querySelector("a")?.focus({ preventScroll: true });
+    return () => {
+      document.removeEventListener("keydown", close);
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("focusin", outside);
+    };
   }, [open]);
   return (
     <header
-      className="gallery-nav"
-      data-overlay={(overlay && !scrolled) || undefined}
+      id="top"
+      className={[
+        "ml-top",
+        pathname === "/" ? "ml-on-sky" : overlay ? "ml-overlay" : "",
+      ].join(" ")}
     >
-      <nav aria-label="Primary" className="gallery-nav-inner">
-        <Link href="/" className="gallery-brand" onClick={() => setOpen(false)}>
-          <strong>
-            ML<span>.</span>
-          </strong>
-          <span>
-            MATTHEW
-            <br />
-            LABRADOR
-          </span>
+      <nav className="ml-bar ml-wrap" aria-label="Main">
+        <Link
+          className="ml-logo"
+          href="/"
+          aria-label="Matthew Labrador, home"
+          onClick={() => setOpen(false)}
+        >
+          <Monogram />
+          {tick && <span className="ml-context">{tick.title}</span>}
         </Link>
-        {tick ? (
-          <span className="gallery-nav-project">
-            {tick.n} / {tick.title}
-          </span>
-        ) : null}
-        <div className="gallery-nav-links">
+        <div
+          id="ml-nav"
+          ref={panel}
+          className={open ? "ml-navlinks ml-open" : "ml-navlinks"}
+        >
           {nav.map((item) => (
             <Link
               key={item.href}
+              prefetch={false}
               href={item.href}
-              aria-current={pathname.startsWith(item.href) ? "page" : undefined}
+              aria-current={
+                pathname === item.href
+                  ? "page"
+                  : pathname.startsWith(item.href + "/")
+                    ? "location"
+                    : undefined
+              }
+              onClick={() => setOpen(false)}
             >
               {item.label}
             </Link>
           ))}
-          <a href={contact.resume} target="_blank" rel="noopener noreferrer">
-            Résumé ↗
+          <a
+            className="ml-mobile-cv"
+            href={contact.resume}
+            download
+            onClick={() => setOpen(false)}
+          >
+            Résumé <Arrow icon="download" />
           </a>
         </div>
-        <div className="gallery-nav-actions">
+        <div className="ml-utilities">
           <SoundToggle />
-          <a href="#contact" className="nav-contact">
-            Contact <span aria-hidden="true">↗</span>
+          <a className="ml-get" href="#contact" onClick={() => setOpen(false)}>
+            Get in touch <Arrow />
           </a>
           <button
             ref={button}
-            type="button"
-            className="gallery-menu-button"
+            className="ml-menu"
+            aria-controls="ml-nav"
             aria-expanded={open}
-            aria-controls="gallery-menu"
-            onClick={() => setOpen((value) => !value)}
+            aria-label={open ? "Close navigation" : "Open navigation"}
+            onClick={() => setOpen(!open)}
           >
-            {open ? "Close" : "Menu"}{" "}
-            <span aria-hidden="true">{open ? "−" : "+"}</span>
+            <span />
+            <span />
           </button>
         </div>
       </nav>
-      <div className="gallery-mobile-menu" id="gallery-menu" hidden={!open}>
-        <nav aria-label="Mobile navigation">
-          {nav.map((item, index) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              onClick={() => setOpen(false)}
-              aria-current={pathname.startsWith(item.href) ? "page" : undefined}
-            >
-              <span>0{index + 1}</span>
-              {item.label}
-              <span aria-hidden="true">↗</span>
-            </Link>
-          ))}
-          <a href={contact.resume} target="_blank" rel="noopener noreferrer">
-            <span>04</span>Résumé<span aria-hidden="true">↗</span>
-          </a>
-        </nav>
-        <a className="mobile-email" href={emailHref}>
-          {contact.email}
-        </a>
-      </div>
     </header>
   );
 }

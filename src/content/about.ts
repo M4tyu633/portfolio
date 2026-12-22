@@ -1,3 +1,4 @@
+import { experience } from "./experience";
 import type { LabEntry } from "./types";
 
 /* /about and /lab: the two index-level pages whose content is not a project or
@@ -5,10 +6,9 @@ import type { LabEntry } from "./types";
 
 export const about = {
   paragraphs: [
-    "I'm a BS Computer Science student at UP Manila and a DOST undergraduate scholar. I enjoy building across the whole system: the interface people touch, the services behind it, and the decisions that make it reliable.",
-    "That curiosity has taken me from multiplayer games to hospital workflows, machine-learning pipelines and a C++ emulator. Competitions taught me to make clear decisions under time pressure, test the parts that matter and bring a working product into the room.",
-    "Since October 2026 I’ve been a Campus Ambassador for NVIDIA Philippines, building local AI applications on RTX 5090 GPUs and running talks and training on deploying models on personal hardware. In November 2026 I start as an intern at PC Express, where I’ll automate workflows and build local AI applications on their hardware.",
-    "Before computer science, I spent three years competing in debate. It still shapes how I work: I like asking good questions, explaining technical ideas clearly and being able to defend a decision with evidence. I want to bring that mix of building and communication to a team doing useful work.",
+    "At PC Express, I work with people who plan posts, review store reports and manage products. A lot of my work starts with a spreadsheet. I ask which parts take the longest and what mistakes are hardest to catch, then build a tool around the answers.",
+    "As an NVIDIA Campus Ambassador, I teach students how to run AI models on their own machines. I also build local AI applications for businesses, from document search to review tools that let a staff member check the model’s suggestions.",
+    "Before computer science, I spent three years in competitive debate. I still enjoy the part where someone asks a question I hadn’t thought of. It’s one reason I like presenting the software I build.",
   ],
   portrait: {
     src: "/images/profile.jpg",
@@ -21,21 +21,22 @@ export const about = {
       project: "Khanpanion",
       href: "/work/khanpanion",
       label: "Learning design",
-      problem: "A right answer after a hint isn’t real understanding.",
-      text: "So hinted answers don’t count as progress. Before Khanpanion marks a skill as fixed, the student has to answer two brand-new questions correctly on their own.",
+      problem: "How can we tell if a student can solve a problem on their own?",
+      text: "I track assisted attempts separately. After a hint, Khanpanion checks the same skill with two fresh questions before it records progress.",
     },
     {
       project: "eGovMed",
       href: "/work/egovmed",
       label: "Patient safety",
       problem: "An AI triage model could under-rate a real emergency.",
-      text: "I put a rule-based safety floor under the model. It can only raise a patient’s urgency, never lower it, so a broken or wrong AI response can’t downgrade an emergency.",
+      text: "I added rules that set a minimum urgency level from the reported symptoms. The model can raise that level, but a bad response can’t lower it.",
     },
     {
       project: "Tumbang Preso",
       href: "/work/tumbang-preso",
       label: "Online play",
-      problem: "Players on different home and mobile networks couldn’t reach each other.",
+      problem:
+        "Players on different home and mobile networks couldn’t reach each other.",
       text: "I deployed dedicated game servers on a Linux VPS with join codes, so four players on any network can meet in the same match.",
     },
   ],
@@ -70,16 +71,7 @@ export const timeline: {
     org: "University of the Philippines Manila",
     note: "DOST Undergraduate Scholar. Active in Google Developer Group and UP Socomsci.",
   },
-  {
-    period: "Oct 2026 – present",
-    role: "Campus Ambassador",
-    org: "NVIDIA Philippines",
-  },
-  {
-    period: "From Nov 2026",
-    role: "Incoming intern",
-    org: "PC Express",
-  },
+  ...experience,
   {
     period: "2026",
     role: "Team lead and developer",
@@ -108,7 +100,7 @@ export const timeline: {
     period: "2025 – 2026",
     role: "AI application and LLM work",
     org: "Independent",
-    note: "Open models deployed locally to study setup, inference and multi-agent behaviour. Summarisers on hosted APIs using RAG and agent-to-agent architectures. Structured prompt evaluations across model versions.",
+    note: "Tested local inference, built document summarizers with retrieval and compared prompts across model versions.",
   },
   {
     period: "2022 – 2025",

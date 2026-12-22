@@ -2,223 +2,132 @@ import Image from "next/image";
 import Link from "next/link";
 import Nav from "@/components/chrome/Nav";
 import GalleryProjects from "@/components/home/GalleryProjects";
+import ManilaScene from "@/components/home/ManilaScene";
+import { Arrow, Flag } from "@/components/ui/Signal";
 import { contact } from "@/content/site";
-
-const awards = [
-  {
-    project: "Khanpanion",
-    href: "/work/khanpanion",
-    meta: "Khanpanion · ₱200,000 prize",
-    result: "Grand Champion",
-    event: "Khan Academy Education Impact Challenge",
-    logo: "/work/khanpanion/logo-reverse.svg",
-    w: 329,
-    h: 64,
-    logoClass: "is-khan",
-  },
-  {
-    project: "eGovMed",
-    href: "/achievements/egov-hackathon",
-    meta: "eGovMed · patient app on 8 government services",
-    result: "Grand Champion",
-    event: "eGov Hackathon PH",
-    logo: "/work/egovmed/logo-wordmark.png",
-    w: 859,
-    h: 192,
-    logoClass: "is-egov",
-  },
-  {
-    project: "Tumbang Preso",
-    href: "/achievements/gear-up-ncr",
-    meta: "Tumbang Preso · four-player online game",
-    result: "Grand Champion",
-    event: "Gear Up NCR Game Dev Challenge",
-    logo: "/work/tumbang/wordmark.webp",
-    w: 900,
-    h: 300,
-    logoClass: "is-tump",
-  },
-];
-
-function TrophyIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      width="16"
-      height="16"
-      aria-hidden="true"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M8 4h8v5a4 4 0 0 1-8 0V4Z" />
-      <path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7M10 17h4" />
-    </svg>
-  );
-}
+import { experience } from "@/content/experience";
+import { projects } from "@/content/projects";
 
 export default function Home() {
   return (
     <>
       <Nav />
-      <main id="main" className="studio-home">
-        <section className="studio-hero" aria-labelledby="studio-title">
-          <div className="studio-label">
-            <span>MATTHEW EMMANUEL LABRADOR</span>
-            <span>MANILA, PH / 2026</span>
-          </div>
-          <div className="hero2-grid">
+      <main id="main" className="ml-home">
+        <section className="ml-cover" aria-labelledby="name">
+          <div className="ml-wrap">
             <div>
-              <p className="studio-eyebrow hero2-eyebrow">
-                <i aria-hidden="true" /> FULL-STACK DEVELOPER · CS AT UP MANILA
+              <p className="ml-kicker">
+                <Flag /> Manila, Philippines
               </p>
-              <h1 id="studio-title" className="hero2-title">
-                I BUILD
+              <h1 id="name">
+                Matthew
                 <br />
-                SOFTWARE
-                <br />
-                <span>THAT WINS.</span>
+                Labrador
+                <span className="ml-point" aria-hidden="true" />
               </h1>
-            </div>
-            <div className="hero2-side">
-              <figure className="hero2-portrait">
-                <Image
-                  src="/images/profile.jpg"
-                  alt="Matthew Labrador"
-                  width={1200}
-                  height={1200}
-                  sizes="(max-width: 900px) 96px, 320px"
-                  priority
-                />
-              </figure>
-              <p className="hero2-intro">
-                I’m Matthew Labrador. I build web apps, APIs and game systems
-                from the first commit to the deployed product.
+              <p className="ml-intro">
+                I’m a software engineering intern at{" "}
+                <a href="#pcx">PC&nbsp;Express</a> and an{" "}
+                <a href="#nvidia">NVIDIA Campus&nbsp;Ambassador</a>. I build
+                tools for retail teams and set up AI on local hardware.
               </p>
-              <div className="studio-actions">
-                <a className="studio-button" href="#selected-work">
-                  See my work <span aria-hidden="true">↘</span>
+              <div className="ml-links">
+                <a className="ml-button ml-primary" href="#work">
+                  View work <Arrow icon="down" />
                 </a>
                 <a
-                  className="studio-link"
+                  className="ml-button ml-secondary"
                   href={contact.resume}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  download
                 >
-                  Read my résumé ↗
+                  Résumé <Arrow icon="download" />
                 </a>
               </div>
-              <p className="studio-hiring-note">
-                Open to software engineering internships and technical
-                collaborations.
-              </p>
             </div>
           </div>
-          <div className="hero2-wins">
-            <p className="hero2-wins-label">
-              <TrophyIcon /> 3× Grand Champion in 2026
-            </p>
-            <ul>
-              {awards.map((award) => (
-                <li key={award.project}>
-                  <Link href={award.href} className="hero2-win">
-                    <span className={`hero2-logo ${award.logoClass}`}>
-                      <Image
-                        src={award.logo}
-                        width={award.w}
-                        height={award.h}
-                        alt={award.project}
-                        priority
-                      />
-                    </span>
-                    <strong>{award.event}</strong>
-                    <span>{award.meta}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <ManilaScene />
         </section>
         <section
-          id="selected-work"
-          className="studio-work"
+          id="work"
+          className="ml-selection ml-wrap"
           aria-labelledby="work-title"
         >
-          <div className="studio-section-heading">
-            <h2 id="work-title">
-              SELECTED <span>WORK.</span>
-            </h2>
-            <p>
-              Three products for three very different users: students, patients
-              and players. Each was judged by an outside panel, and each one
-              won.
-            </p>
-          </div>
-          <GalleryProjects />
-          <Link href="/work" className="studio-all-work">
-            <span>
-              Plus a C++ emulator, two medical ML models and a multi-agent AI
-              prototype.
-            </span>
-            <strong>ALL SEVEN PROJECTS ↗</strong>
-          </Link>
-        </section>
-        <section className="studio-current" aria-labelledby="current-title">
-          <div>
-            <h2 id="current-title">
-              RIGHT <span>NOW.</span>
-            </h2>
-            <p>
-              Alongside computer science at UP Manila, I build local AI
-              applications on NVIDIA RTX 5090 GPUs and run talks and training on
-              deploying models on your own hardware. In November I start at PC
-              Express, automating workflows and building local AI tools on
-              their hardware.
-            </p>
-            <Link href="/about" className="studio-link">
-              More about me ↗
+          <div className="ml-sectionhead">
+            <h2 id="work-title">Selected work</h2>
+            <Link className="ml-more" href="/work">
+              All {projects.length} projects <Arrow />
             </Link>
           </div>
-          <div className="studio-roles">
-            <article>
-              <span className="studio-role-logo">
+          <GalleryProjects />
+        </section>
+        <section
+          id="experience"
+          className="ml-experience ml-wrap"
+          aria-labelledby="experience-title"
+        >
+          <h2 id="experience-title">Experience</h2>
+          {experience.map((job) => (
+            <article className="ml-role" id={job.id} key={job.id}>
+              <div className="ml-employer">
                 <Image
-                  src="/work/roles/nvidia.svg"
-                  width={656}
-                  height={120}
-                  alt=""
+                  className="ml-company"
+                  src={job.image}
+                  width={200}
+                  height={56}
+                  alt={job.org}
+                  unoptimized
                 />
-              </span>
-              <div>
-                <span>OCT 2026 — PRESENT</span>
-                <h3>NVIDIA Philippines</h3>
-                <p>Campus Ambassador</p>
-                <small>
-                  Local AI apps on RTX 5090 GPUs; talks and training on running
-                  models locally.
-                </small>
+                <p className="ml-date">{job.period}</p>
+              </div>
+              <div className="ml-duties">
+                <h3>{job.role}</h3>
+                <p>{job.note}</p>
+                {job.details.length > 0 && (
+                  <div className="ml-tasks">
+                    {job.details.map((item, i) => (
+                      <details key={item.title} open={i === 0}>
+                        <summary>
+                          {item.title}
+                          <Arrow icon="plus" />
+                        </summary>
+                        <p>{item.text}</p>
+                      </details>
+                    ))}
+                  </div>
+                )}
               </div>
             </article>
-            <article>
-              <span className="studio-role-logo is-pcx">
-                <Image
-                  src="/work/roles/pc-express.webp"
-                  width={720}
-                  height={190}
-                  alt=""
-                />
-              </span>
-              <div>
-                <span>STARTS NOV 2026</span>
-                <h3>PC Express</h3>
-                <p>Incoming Intern</p>
-                <small>
-                  Automation and local AI applications on PC Express hardware.
-                </small>
-              </div>
-            </article>
+          ))}
+        </section>
+        <section className="ml-profile ml-wrap" aria-labelledby="bio-title">
+          <figure>
+            <Image
+              src="/work/egovmed/pitch.webp"
+              width={559}
+              height={730}
+              alt="Matthew presenting eGovMed at the eGov Hackathon PH"
+              sizes="(min-width: 761px) 30vw, 85vw"
+            />
+            <figcaption>
+              Presenting eGovMed at eGov Hackathon PH, 2026
+            </figcaption>
+          </figure>
+          <div>
+            <h2 id="bio-title">About me</h2>
+            <p>
+              I study computer science at UP Manila, where I’m a University
+              Scholar and a DOST scholar. Before I started competing in
+              hackathons, I spent three years in debate.
+            </p>
+            <p>
+              I still like being the one who gets up to explain how something
+              works. These days that might mean walking students through a local
+              AI setup or showing a room full of judges how to play a Filipino
+              street game online.
+            </p>
+            <Link className="ml-more" href="/about">
+              More about me <Arrow icon="right" />
+            </Link>
           </div>
         </section>
       </main>

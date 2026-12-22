@@ -14,8 +14,8 @@ import type { Achievement } from "./types";
  * ======================================================================== */
 
 export const receipts = {
-  title: "Achievements",
-  standfirst: "Competitions, rankings, scholarships, and the work behind them.",
+  title: "Awards",
+  standfirst: "Competition results, scholarships and the projects behind them.",
 };
 
 export const achievements: Achievement[] = [
@@ -29,14 +29,17 @@ export const achievements: Achievement[] = [
     tier: "A",
     project: "tumbang-preso",
     summary:
-      "Sole developer on Tumbang Preso. Grand Champion, and NCR's entry at the national finals in General Santos City.",
+      "I built Tumbang Preso for BH Studios. Our game was selected to represent NCR at the national finals in General Santos City.",
     lede: "We waded in through knee-deep floodwater on the first morning. On the third, the game was going to nationals.",
     facts: [
       { label: "Event", value: "Gear Up NCR Esports Game Dev Challenge" },
       { label: "Dates", value: "6 to 8 August 2026" },
       { label: "Team", value: "BH Studios" },
       { label: "My role", value: "Lead developer, built the game solo" },
-      { label: "Result", value: "Grand Champion, representing NCR at Nationals" },
+      {
+        label: "Result",
+        value: "Grand Champion, representing NCR at Nationals",
+      },
       { label: "Next", value: "National finals, General Santos City" },
     ],
     sections: [

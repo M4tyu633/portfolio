@@ -20,6 +20,7 @@
 @import "./css/presentation.css";
 @import "./css/hiring.css";
 @import "./css/calm.css";
+@import "./css/manila.css";
 
 /* Shared gallery tokens. Each project world overrides its own palette.
    Current art direction: docs/RESEARCH-AND-ART-DIRECTION.md. */
@@ -389,6 +390,8 @@
    *
    * `:where()` keeps the specificity at zero so any page can override it. */
   body > :where(header, main, footer, div, nav, section, a) {
+    min-width: 0;
+    max-width: 100%;
     position: relative;
     z-index: 1;
   }
@@ -642,7 +645,8 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    *,
+    /* The skyline has its own pause state and a manual opt-in. */
+    *:not(.ml-city *),
     *::before,
     *::after {
       animation-duration: 0.01ms !important;
@@ -1177,15 +1181,19 @@
     animation: none;
   }
 }
+.event-story {
+  font-family: var(--ml-face);
+}
 .event-heading {
-  padding: 2rem 5vw 4rem;
+  padding: 2rem 7.5vw 4rem;
 }
 .event-heading > p {
   font-size: 0.9rem;
   margin-top: 2rem;
 }
 .event-heading h1 {
-  font-size: clamp(3rem, 6.6vw, 6.7rem);
+  font-size: clamp(2.25rem, 6.6vw, 6.7rem);
+  font-weight: 610;
   line-height: 1.02;
   letter-spacing: -0.05em;
   margin-top: 2rem;
@@ -1251,14 +1259,12 @@
   align-items: center;
   gap: 4vw;
 }
-.event-result > span {
-  font-size: clamp(5rem, 14vw, 15rem);
-  line-height: 1;
-  letter-spacing: -0.09em;
-  white-space: nowrap;
-}
 .event-result h2 {
-  font-size: 2rem;
+  font-size: clamp(2.4rem, 6vw, 6rem);
+  letter-spacing: -0.06em;
+  font-weight: 630;
+  line-height: 1.02;
+  text-wrap: balance;
 }
 .event-result p {
   font-size: 1.1rem;

@@ -1,50 +1,43 @@
 import Image from "next/image";
-
-/* Laid out with `@container` queries so it responds to its own width rather
- * than the window's, which is what makes it survive browser zoom.
- *
- * ⚠ The container size lives on `.evidence-frame`, not on
- * `.evidence-composition`. An element cannot query itself: `container-type` on
- * the composition lets its children query it and does nothing for its own
- * `grid-template-columns`, which silently kept the one-column fallback while
- * the children moved into wide-layout positions, putting the plaque across the
- * middle of the stage photograph. */
+import Link from "next/link";
+import { Arrow } from "@/components/ui/Signal";
+const photos = [
+  {
+    src: "/work/khanpanion/award-cheque.webp",
+    href: "/work/khanpanion",
+    name: "Khanpanion",
+    alt: "The Khanpanion team holding the ₱200,000 prize check.",
+  },
+  {
+    src: "/work/egovmed/team.webp",
+    href: "/achievements/egov-hackathon",
+    name: "eGovMed",
+    alt: "The team with their medals at eGov Hackathon PH.",
+  },
+  {
+    src: "/work/tumbang/team-stage.webp",
+    href: "/achievements/gear-up-ncr",
+    name: "Tumbang Preso",
+    alt: "BH Studios on stage at Gear Up NCR.",
+  },
+];
 export default function Evidence() {
   return (
-    <div className="evidence-frame">
-      <div className="evidence-composition">
-        <figure className="evidence-event">
+    <div className="ml-proof">
+      {photos.map((p) => (
+        <Link key={p.name} href={p.href} prefetch={false}>
           <Image
-            src="/work/tumbang/team-stage.webp"
-            alt="BH Studios holding their certificates on stage at the Gear Up NCR awarding ceremony."
-            width={1600}
-            height={1067}
-            sizes="(min-width: 900px) 62vw, 100vw"
+            src={p.src}
+            width={800}
+            height={600}
+            alt={p.alt}
+            sizes="(max-width: 740px) 80vw, 30vw"
           />
-          <figcaption>Gear Up NCR · Valenzuela City · 8 August 2026</figcaption>
-        </figure>
-        <figure className="evidence-award">
-          <Image
-            src="/work/tumbang/trophies.webp"
-            alt="The championship plaque and certificates of recognition awarded to BH Studios."
-            width={1600}
-            height={2134}
-            sizes="(min-width: 900px) 28vw, 50vw"
-          />
-          <figcaption>
-            The championship plaque and the team certificates.
-          </figcaption>
-        </figure>
-        <p className="evidence-result">
-          <span>01 / Gear Up NCR</span>
-          <strong>
-            Grand
-            <br />
-            Champion.
-          </strong>
-          <span>BH Studios · 2026</span>
-        </p>
-      </div>
+          <span>
+            {p.name} <Arrow />
+          </span>
+        </Link>
+      ))}
     </div>
   );
 }

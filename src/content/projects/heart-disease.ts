@@ -42,7 +42,7 @@ export const heartDisease: Project = {
       value: "Signed additive log-odds contributions",
     },
   ],
-  lede: "Most risk models give you a number and no reason. CardioSense shows its working: change a measurement such as age or cholesterol and see exactly how much it pushes the heart-disease score up or down. I prepared the data, compared three models and built the interface. The model runs entirely in your browser. It is a research demonstration, not medical advice.",
+  lede: "I compared three models and built a browser demo that breaks down a prediction by input. Change a value such as cholesterol to see how much it shifts the score. CardioSense is a research demonstration and doesn’t provide medical advice.",
   sections: [
     {
       n: "01",

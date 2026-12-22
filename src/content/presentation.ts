@@ -10,29 +10,29 @@ type Presentation = {
 export const presentations: Partial<Record<WorldId, Presentation>> = {
   khan: {
     name: "Khanpanion",
-    headline: "A wrong answer.\nA better next step.",
+    headline: "Finding the gap behind a wrong answer",
     caption: "College preparation, connected.",
     technical: "Next.js / TypeScript / Deterministic learning engine",
     signals: [
-      { label: "Engineering", value: "Typed prerequisite graph" },
-      { label: "Delivery", value: "Static app · local persistence" },
+      { label: "Engineering", value: "TypeScript prerequisite graph" },
+      { label: "Delivery", value: "Progress saved on device" },
       { label: "Recognition", value: "Grand Champion · KEIC 2026" },
     ],
   },
   egov: {
     name: "eGovMed",
-    headline: "One patient.\nOne connected visit.",
+    headline: "A hospital visit across eight services",
     caption: "Your health visit starts on your phone.",
     technical: "React / Express / Eight government integrations",
     signals: [
       { label: "My role", value: "Full-stack development · service adapters" },
-      { label: "Architecture", value: "Explicit mock/live service boundaries" },
+      { label: "Architecture", value: "Live and offline adapters" },
       { label: "Recognition", value: "Grand Champion · eGov Hackathon PH" },
     ],
   },
   glyco: {
     name: "GlycoSwarm AI",
-    headline: "Parallel specialists.\nTraceable evidence.",
+    headline: "Four agents review the same lab results",
     caption: "Four perspectives. One inspectable workflow.",
     technical: "LangGraph / FastAPI / Next.js",
     signals: [
@@ -43,7 +43,7 @@ export const presentations: Partial<Record<WorldId, Presentation>> = {
   },
   chip8: {
     name: "CHIP—8",
-    headline: "From opcode\nto playable pixels.",
+    headline: "How a CHIP-8 game runs",
     caption: "A complete machine, in your browser.",
     technical: "C++ / Raylib / WebAssembly",
     signals: [
@@ -57,7 +57,7 @@ export const presentations: Partial<Record<WorldId, Presentation>> = {
   },
   reading: {
     name: "Knee MRI Reader",
-    headline: "Raw DICOM.\nReadable evidence.",
+    headline: "Combining six views of a knee MRI",
     caption: "Multi-view learning. A real reading station.",
     technical: "PyTorch / DINOv2 / ONNX / Next.js",
     signals: [
@@ -68,7 +68,7 @@ export const presentations: Partial<Record<WorldId, Presentation>> = {
   },
   cardio: {
     name: "CardioSense",
-    headline: "A model you\ncan take apart.",
+    headline: "What changes a heart risk score?",
     caption: "Change an input. Follow its contribution.",
     technical: "Python / scikit-learn / TypeScript",
     signals: [

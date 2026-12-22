@@ -1,3 +1,11 @@
+# Manila at dusk, December 23, 2026
+
+The approved direction uses a custom pixel-art skyline, moving train and DM Sans. The scene starts still with reduced motion and pauses offscreen. The homepage, project index, work history, About, awards and downloadable one-page résumé use the current roles and project credits. The PC Express role is Junior Software Engineer (Intern) and the NVIDIA Philippines role is Campus Ambassador. Both began in October 2026. Use src/content/experience.ts for the work history and scripts/build-resume.py for the PDF.
+
+Local release checks passed ESLint, TypeScript and the production build. Tested the homepage at widths from 320 to 2560 pixels, checked the seven case studies and verified 67 internal destinations in the generated HTML. The Chromium and WebKit interaction checks cover mobile navigation, keyboard controls, animated and reduced-motion modes and demos. Chromium also verified the downloaded PDF against the reviewed file. The production target is matthewlabrador.vercel.app on the portfolio project. Verify publication through the Vercel deployment for the exact main commit.
+
+---
+
 # Refinement continued, October 30 2026
 
 Owner-confirmed: Gear Up NCR result is **Grand Champion** (site, achievements and resume updated; no national-finals win is claimed). Shipped to production in small verified commits: a unified charcoal base on every page via `src/app/css/calm.css` (project brand colours as accents only; labels and captions use the sans; CHIP-8 keeps mono); real NVIDIA and PC Express logos beside the roles; Results rows with project logos; full-bleed screenshot previews with a small brand badge (eGovMed shows three phone screens, with the demo banner cropped out of the captures); "demo" labels removed from previews; contact as Email/LinkedIn/Resume rows; About "Problems I've solved" with real project decisions; case-study sections aligned to the opening frame; plain-English intros on every case study. The owner wants previews presented as the product, not as demos. Lint, TypeScript and build pass on each commit; production verified by request after each push.

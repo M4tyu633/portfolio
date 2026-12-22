@@ -58,7 +58,7 @@ export const egovmed: Project = {
       "One patient, six stages. Select a stage to see which government service is behind it.",
   },
 
-  lede: "eGovMed lets a patient handle a hospital visit from one phone app: verify their identity through eGovPH, describe symptoms, book a slot and pay. I worked across the React app and the Express server, connecting eight government services into that single flow. Each service sits behind its own adapter, so the whole app also runs offline.",
+  lede: "I built the React screens and Express integrations that let a patient sign in with eGovPH, describe symptoms, book a visit and pay. Each service has its own adapter, so the demo can run on sample data when a government API is offline.",
 
   sections: [
     {

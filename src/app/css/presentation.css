@@ -4,6 +4,7 @@
   min-width: 0;
 }
 .shot-frame {
+  border-radius: 12px;
   position: relative;
   aspect-ratio: 16 / 10;
   overflow: hidden;
@@ -112,6 +113,7 @@ a:hover .shot-frame.is-phones > img:nth-child(2) {
 }
 
 .case-opening {
+  font-family: var(--ml-face);
   max-width: 1600px;
   margin: auto;
   padding: 28px clamp(24px, 4vw, 64px) 0;
@@ -149,12 +151,12 @@ a:hover .shot-frame.is-phones > img:nth-child(2) {
   margin-bottom: 20px;
 }
 .case-opening h1 {
-  font-family: var(--font-gallery), Impact, sans-serif;
-  font-weight: 600;
-  font-size: clamp(42px, 4.9vw, 80px);
-  letter-spacing: -0.025em;
-  line-height: 0.98;
-  white-space: pre-line;
+  font-family: var(--ml-face);
+  font-weight: 620;
+  font-size: clamp(38px, 4.2vw, 72px);
+  letter-spacing: -0.059em;
+  line-height: 1.03;
+  text-wrap: balance;
   margin: 0;
 }
 .case-lede {
@@ -173,6 +175,7 @@ a:hover .shot-frame.is-phones > img:nth-child(2) {
   font-size: 14px;
 }
 .case-primary {
+  border-radius: 8px;
   display: inline-flex;
   align-items: center;
   gap: 24px;
@@ -239,14 +242,14 @@ a:hover .shot-frame.is-phones > img:nth-child(2) {
 }
 @media (max-width: 1000px) {
   .case-opening-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     padding: 36px 0;
   }
   .case-opening-copy {
     max-width: 760px;
   }
   .case-opening h1 {
-    font-size: clamp(44px, 8vw, 76px);
+    font-size: clamp(35px, 8vw, 66px);
   }
   .case-opening .product-visual {
     max-width: 850px;

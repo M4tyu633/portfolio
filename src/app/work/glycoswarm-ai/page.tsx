@@ -24,11 +24,7 @@ export default function GlycoPage() {
         <ProjectHero project={glycoswarm} />
         <SwarmSystem />
         <section className="glyco-serving">
-          <h2>
-            Compute is allowed to fail.
-            <br />
-            Evidence isn’t allowed to appear.
-          </h2>
+          <h2>What happens if a model goes offline?</h2>
           <div>
             <p>
               The project source configures Gemma 4 26B on an AMD MI300X through
@@ -37,21 +33,21 @@ export default function GlycoPage() {
               unavailable.
             </p>
             <p>
-              I led the graph, FastAPI service and Next.js front end, then
-              delivered the demo and pitch for an international team. This is a
-              hackathon screening prototype, not a validated clinical device.
+              I built the agent workflow, FastAPI service and Next.js front end,
+              then delivered the demo and pitch for an international team. This
+              is a hackathon screening prototype, not a validated clinical
+              device.
             </p>
           </div>
         </section>
         <section className="world-ending">
           <div>
             <p>LangGraph → FastAPI → Next.js</p>
-            <h2>Inspect the preserved system.</h2>
+            <h2>Try a sample case</h2>
             <p>
-              The original hackathon build used temporary AMD compute and hosted
-              inference. Those services are offline. The public demo preserves
-              source inputs and contracts with clearly labeled deterministic
-              reconstructions; no live clinical inference runs.
+              The original hackathon servers are offline. You can still follow a
+              sample case through the workflow using recorded inputs and
+              simulated responses. No live clinical inference runs.
             </p>
           </div>
           <nav aria-label="Continue from GlycoSwarm">

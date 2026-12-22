@@ -5,27 +5,18 @@ import { technicalIndex } from "@/content/site";
 export const metadata: Metadata = {
   title: "Work",
   description:
-    "Games, civic software, AI systems and machine-learning tools. Explore what I built, my contribution and the results.",
+    "Software projects in education, civic technology, multiplayer games, systems programming and applied AI.",
 };
 export default function Work() {
   return (
     <>
       <Nav />
-      <main id="main" className="gallery-work-page">
-        <header className="gallery-section-title">
-          <div>
-            <p className="gallery-kicker">Projects / 2025—2026</p>
-            <h1>THE WORK.</h1>
-          </div>
-          <p>
-            Seven projects: three competition winners, a C++ emulator, two
-            medical ML models and a multi-agent AI prototype.
-          </p>
-        </header>
+      <main id="main" className="ml-archive ml-wrap">
+        <h1>Projects</h1>
         <GalleryProjects all />
-        <section className="gallery-tech" aria-labelledby="tech-heading">
-          <h2 id="tech-heading">The tools behind the work.</h2>
-          <dl className="tech-index">
+        <section className="ml-tech" aria-labelledby="tech-heading">
+          <h2 id="tech-heading">Tools I use</h2>
+          <dl>
             {technicalIndex.map((item) => (
               <div key={item.name}>
                 <dt>{item.name}</dt>

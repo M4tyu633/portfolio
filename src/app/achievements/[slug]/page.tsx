@@ -42,25 +42,11 @@ export default async function AchievementPage({
         className={`event-story ${gear ? "event-gear" : "event-egov"}`}
       >
         <header className="event-heading">
-          <Link href="/achievements">← Achievements</Link>
+          <Link href="/achievements">← Awards</Link>
           <p>
             {a.title} · {a.year}
           </p>
-          <h1>
-            {gear ? (
-              <>
-                We made it.
-                <br />
-                <em>So did the game.</em>
-              </>
-            ) : (
-              <>
-                A whole system.
-                <br />
-                <em>One live demo.</em>
-              </>
-            )}
-          </h1>
+          <h1>{gear ? "Tumbang Preso" : "Presenting eGovMed"}</h1>
           <p>
             {gear
               ? "BH Studios / 6–8 August 2026 / Gear Up NCR"
@@ -84,9 +70,8 @@ export default async function AchievementPage({
         ) : (
           <>
             <div className="event-result">
-              <span>Grand</span>
+              <h2>Grand Champion</h2>
               <div>
-                <h2>Champion.</h2>
                 <p>
                   eGovMed put assessment before the queue. I delivered the pitch
                   and live product demo to the judging panel.
@@ -98,22 +83,20 @@ export default async function AchievementPage({
         <section className="event-account">
           <p className="event-pull">
             {gear
-              ? "I built the game alone. I did not get through those three days alone."
-              : "The pitch had to make the system understandable to people who hadn’t built it."}
+              ? "The first morning, we waded through knee-deep water with our laptops over our heads."
+              : "I had to show how eight services fit into one patient’s hospital visit."}
           </p>
           <div>
-            <h2>
-              {gear ? "Getting into the room" : "What I brought into the room"}
-            </h2>
+            <h2>{gear ? "Building through a typhoon" : "The live demo"}</h2>
             <p>
               {gear
-                ? "The competition ran in the middle of a typhoon. We waded through knee-deep floodwater every morning, laptops held above the water. Paul Andrei Recio, Clarence Pagaduan, Harry Gomez, Hans Xavier Lao and I entered as BH Studios."
+                ? "The competition ran through a typhoon. Paul Andrei Recio, Clarence Pagaduan, Harry Gomez, Hans Xavier Lao and I entered as BH Studios."
                 : "I worked full-stack on eGovMed and owned all eight government integrations. The demo followed one patient from sign-in through triage, identity verification, booking, a queue number and payment."}
             </p>
             <p>
               {gear
-                ? "Five days of building became three days of showing, pitching and answering questions. I handled the game and its presentation; the team got through the competition together."
-                : "Mock and live adapters gave us a way to demonstrate the flow when a sandbox was unavailable. The presentation was about the patient route; the engineering decisions were there when the questions got specific."}
+                ? "I spent five days building the game. Then we spent three days on site, playing matches with visitors and answering the judges’ questions."
+                : "I wrote adapters for both live and simulated services. If one sandbox went offline, I could still walk the judges through the rest of the visit."}
             </p>
           </div>
         </section>
@@ -130,14 +113,12 @@ export default async function AchievementPage({
           </figure>
         )}
         <section className="event-account">
-          <h2>
-            {gear ? "Next stop: General Santos." : "A result, and a next step."}
-          </h2>
+          <h2>{gear ? "NCR’s entry at nationals" : "After the hackathon"}</h2>
           <div>
             <p>
               {gear
-                ? "Tumbang Preso became NCR’s entry for the national finals. The regional competition build is the Godot version. The later Unity rewrite is the next generation, not the build that won."
-                : "eGovMed won Grand Champion at eGov Hackathon PH. Philippine General Hospital is the pilot target. That is an ambition for the product, not a claimed hospital deployment."}
+                ? "Tumbang Preso became NCR’s entry for the national finals. I built the winning version in Godot and later rewrote it in Unity."
+                : "eGovMed won Grand Champion at eGov Hackathon PH. Our team proposed Philippine General Hospital as a pilot site."}
             </p>
             <Link
               className="scene-link"

@@ -93,10 +93,7 @@ export default function TumbangPage() {
          * ============================================================== */}
         <header
           data-surface="stage"
-          /* -mt-[4.25rem] pulls the hero up under the transparent bar, so the
-             key art starts at the very top of the window rather than below a
-             strip of cream. pt- puts the safe area back for the content. */
-          className="relative -mt-[4.25rem] flex min-h-dvh flex-col justify-end overflow-hidden pt-[4.25rem]"
+          className="relative flex min-h-dvh flex-col justify-end overflow-hidden pt-[4.25rem]"
         >
           <Image
             src={`${M}/backdrop.webp`}
@@ -200,7 +197,9 @@ export default function TumbangPage() {
                 <div key={unit} className="tp-slab">
                   <dd className="u-display text-accent text-[clamp(2.6rem,6vw,4.75rem)] leading-[0.85]">
                     {n}
-                    <span className="tp-label ml-2 align-middle">{unit}</span>
+                    <span className="tp-label max-sm:mt-2 max-sm:block sm:ml-2 sm:align-middle">
+                      {unit}
+                    </span>
                   </dd>
                   <dt className="text-ink-2 mt-3 text-[0.9375rem] leading-snug">
                     {note}
@@ -495,13 +494,10 @@ export default function TumbangPage() {
                   Gear Up NCR Esports Game Development Challenge 2026
                 </h2>
                 <p className="u-prose mt-6">
-                  The competition is not over. As NCR&rsquo;s representative the
-                  game goes to the national finals in General Santos City. DOST
-                  and several partner companies are backing the entry from here.
-                </p>
-                <p className="u-prose text-ink mt-4">
-                  The build I show there will not be the build that won the
-                  region.
+                  BH Studios won Gear Up NCR and was selected to represent the
+                  region at the national finals in General Santos City. I built
+                  the competition version in Godot and later rewrote it in
+                  Unity.
                 </p>
                 <Link
                   href="/achievements/gear-up-ncr"

@@ -1,7 +1,13 @@
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import { galleryDisplay, newsreader, plexMono, plexSans } from "./fonts";
+import {
+  manilaSans,
+  galleryDisplay,
+  newsreader,
+  plexMono,
+  plexSans,
+} from "./fonts";
 import Choreograph from "@/components/chrome/Choreograph";
 import Footer from "@/components/chrome/Footer";
 import { SoundProvider } from "@/lib/sound";
@@ -15,6 +21,8 @@ export const metadata: Metadata = {
     "Matthew Labrador",
     "UP Manila",
     "Computer Science",
+    "Local AI",
+    "Retail software",
     "Multi-Agent Systems",
     "LangGraph",
     "Godot",
@@ -43,7 +51,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   // The building's ground. A world overrides it live through WorldSync, so the
   // browser chrome on a phone follows the room you are standing in.
-  themeColor: "#111110",
+  themeColor: "#0b0c1c",
 };
 
 const personSchema = {
@@ -52,13 +60,18 @@ const personSchema = {
   name: site.name,
   url: site.url,
   email: `mailto:${contact.email}`,
-  jobTitle: "Computer Science Student",
+  jobTitle: "Junior Software Engineer (Intern)",
+  worksFor: { "@type": "Organization", name: "PC Express" },
+  affiliation: [
+    { "@type": "Organization", name: "NVIDIA Philippines" },
+    {
+      "@type": "CollegeOrUniversity",
+      name: "University of the Philippines Manila",
+    },
+  ],
   description: site.description,
   address: { "@type": "PostalAddress", addressLocality: contact.location },
-  alumniOf: {
-    "@type": "CollegeOrUniversity",
-    name: "University of the Philippines Manila",
-  },
+
   knowsAbout: [
     "Multi-Agent Systems",
     "Machine Learning",
@@ -76,7 +89,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${plexSans.variable} ${plexMono.variable} ${newsreader.variable} ${galleryDisplay.variable}`}
+      className={`${manilaSans.variable} ${plexSans.variable} ${plexMono.variable} ${newsreader.variable} ${galleryDisplay.variable}`}
       // Next needs this to know it should suppress its own scroll restoration
       // fighting the smooth scroll in globals.css during a route change.
       data-scroll-behavior="smooth"
@@ -102,7 +115,7 @@ export default function RootLayout({
           <Footer />
         </SoundProvider>
         {/* Page views only, no cookies and no cross-site identifier. */}
-        <Analytics />
+        {process.env.VERCEL && <Analytics />}
       </body>
     </html>
   );

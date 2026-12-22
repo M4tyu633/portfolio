@@ -50,7 +50,7 @@ export const khanpanion: Project = {
       value: "Static export on Vercel · no account required",
     },
   ],
-  lede: "Khanpanion helps students prepare for college exams. When a student gets a question wrong, it finds the earlier skill they are missing, explains it, points to the right Khan Academy lesson and checks again with a new question. I led the team and built the learning engine and interface in Next.js and TypeScript. Progress saves on the student’s own device, so there is no account to create.",
+  lede: "I led the team and built Khanpanion’s learning engine in TypeScript. When a student misses a college entrance exam question, the app checks earlier skills, recommends a Khan Academy lesson and tests the same idea with fresh questions. Progress stays on the student’s device.",
   sections: [
     {
       n: "01",
