@@ -29,11 +29,23 @@ export default function PhotoStrip({
     const rail = railRef.current;
     if (!rail) return;
     play("click");
-    rail.scrollBy({ left: dir * rail.clientWidth * 0.8, behavior: "smooth" });
+    const stride =
+      (rail.querySelector("li")?.getBoundingClientRect().width ??
+        rail.clientWidth) + 16;
+    const max = rail.scrollWidth - rail.clientWidth;
+    let left = Math.min(max, Math.max(0, rail.scrollLeft + dir * stride));
+    if (dir === 1 && rail.scrollLeft >= max - 2) left = 0;
+    if (dir === -1 && rail.scrollLeft <= 2) left = max;
+    rail.scrollTo({
+      left,
+      behavior: matchMedia("(prefers-reduced-motion:reduce)").matches
+        ? "instant"
+        : "smooth",
+    });
   };
 
   return (
-    <section aria-label={label} className="relative">
+    <section aria-label={label} className="photoset relative">
       <ul
         ref={railRef}
         className="flex snap-x snap-mandatory [scrollbar-width:none] gap-4 overflow-x-auto pb-4 [&::-webkit-scrollbar]:hidden"
@@ -61,7 +73,7 @@ export default function PhotoStrip({
         ))}
       </ul>
 
-      <div className="mt-2 flex gap-px">
+      <div className="strip-actions mt-2 flex gap-2">
         <StripButton onClick={() => nudge(-1)} label="Previous photos">
           ←
         </StripButton>

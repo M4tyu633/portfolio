@@ -14,7 +14,10 @@ export default function Nav({
   tick?: { n: string; title: string };
   overlay?: boolean;
 }) {
-  const pathname = usePathname();
+  const route = usePathname();
+  const pathname = route.startsWith("/achievements")
+    ? route.replace("/achievements", "/awards")
+    : route;
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
@@ -49,7 +52,14 @@ export default function Nav({
       id="top"
       className={[
         "ml-top",
-        pathname === "/" ? "ml-on-sky" : overlay ? "ml-overlay" : "",
+        pathname === "/" ||
+        /^\/(work|experience|about)(\/|$)/.test(pathname) ||
+        route === "/awards" ||
+        route === "/achievements"
+          ? "ml-on-sky"
+          : overlay
+            ? "ml-overlay"
+            : "",
       ].join(" ")}
     >
       <nav className="ml-bar ml-wrap" aria-label="Main">
@@ -60,7 +70,7 @@ export default function Nav({
           onClick={() => setOpen(false)}
         >
           <Monogram />
-          {tick && <span className="ml-context">{tick.title}</span>}
+          {tick && <span className="sr-only">{tick.title}</span>}
         </Link>
         <div
           id="ml-nav"

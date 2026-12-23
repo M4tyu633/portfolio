@@ -5,23 +5,23 @@ export const experience = [
     role: "Junior Software Engineer (Intern)",
     period: "Oct 2026 – present",
     image: "/work/roles/pc-express.webp",
-    note: "I build software for accounting, marketing and store operations. I also work on the PC Express website in Shopify.",
+    note: "I build tools for teams across PC Express so they can get more done with less manual work. The software handles routine checks and drafts feedback. Staff make the final decisions.",
     details: [
       {
-        title: "Accounting and sales reports",
-        text: "I write parsers for accounting data and built a dashboard that checks sales reports by branch and date. A missing report and a day with zero sales can look identical in a spreadsheet. The import flags the gap for review before it can change a store’s ranking.",
+        title: "UI design and front-end development",
+        text: "I design and code the mobile navigation, product filters and PC builder for our Shopify storefront. I also prototyped recommendations based on a shopper’s budget and what’s already in their cart.",
       },
       {
-        title: "Social media scheduling",
-        text: "I built a shared calendar that imports the team’s spreadsheet and finds posting slots by category. Each month has its own rules, so planning January doesn’t change the December schedule. The app also handles edits made while someone is offline.",
+        title: "Tools for teams across departments",
+        text: "I write parsers for accounting files, build dashboards for product teams and develop tools for store operations. One dashboard flags missing sales reports so a late file doesn’t get counted as a day with zero sales.",
+      },
+      {
+        title: "Scheduling and team coordination",
+        text: "I built a shared social media calendar that imports spreadsheets and finds open slots by category. The team can edit it offline and plan next month’s posts without changing this month’s schedule.",
       },
       {
         title: "Local AI and document search",
-        text: "I set up models on company hardware and use retrieval-augmented generation (RAG) to answer questions from internal documents. For a store review tool, I used Ollama to check campaign photos and draft feedback. A reviewer decides what to send.",
-      },
-      {
-        title: "Storefront and recommendations",
-        text: "I work on mobile navigation, search filters and the PC builder in Shopify. I also prototyped a recommendation system that takes a shopper’s budget and cart into account, skipping products they already added or can’t buy.",
+        text: "I set up models on company hardware with Ollama and use retrieval-augmented generation (RAG) for internal document search. I also built a tool that checks campaign photos and drafts feedback for staff to edit and approve.",
       },
     ],
   },
@@ -31,7 +31,16 @@ export const experience = [
     role: "Campus Ambassador",
     period: "Oct 2026 – present",
     image: "/work/roles/nvidia.svg",
-    note: "I build AI demos on GeForce RTX 5090 GPUs. In campus talks and workshops, I show students how to run models on their own hardware.",
-    details: [],
+    note: "I build and showcase local AI applications on a range of NVIDIA GeForce RTX GPUs. I tailor talks, workshops and live demos to each audience, showing how different models and GPUs fit the tasks people want to tackle.",
+    details: [
+      {
+        title: "Building for different GPUs",
+        text: "I adapt each demo to the hardware people have. That means choosing a model that fits the GPU and showing what it can do on that machine.",
+      },
+      {
+        title: "Talks, workshops and live demos",
+        text: "I start with a task the audience recognizes. For people trying local AI for the first time, I show what they can run on their own PC. For developers, I walk through how the application works.",
+      },
+    ],
   },
 ];

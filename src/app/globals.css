@@ -21,6 +21,7 @@
 @import "./css/hiring.css";
 @import "./css/calm.css";
 @import "./css/manila.css";
+@import "./css/exhibits.css";
 
 /* Shared gallery tokens. Each project world overrides its own palette.
    Current art direction: docs/RESEARCH-AND-ART-DIRECTION.md. */
@@ -646,7 +647,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     /* The skyline has its own pause state and a manual opt-in. */
-    *:not(.ml-city *),
+    *:not(.ml-city *, .exhibit *),
     *::before,
     *::after {
       animation-duration: 0.01ms !important;

@@ -1,3 +1,15 @@
+# Project pages and award stories, December 23, 2026
+
+Work, Experience, About and Awards are separate routes. Keep /achievements available for existing links. The award index and the case study headers share the three verified 2026 Grand Champion titles in src/content/champions.ts. Gear Up is the NCR win. The UP Manila tournament and Intel Gamer Days photos show separate showcases.
+
+Each of the seven project openings has its own artwork and motion controls. The Khanpanion practice sequence comes from the project pitch captures. The eGovMed opening uses the sample dashboard and appointment picker. The walkthrough uses the team’s sample visit recording assets. Keep the interactive app’s sample notice. The Tumbang Preso gallery uses six additional photographs from the owner’s UP Manila and PC Express event folders. Screenshots of the CHIP-8 emulator, Knee MRI evaluation, CardioSense and GlycoSwarm show their real interfaces. Do not include internal PC Express files. The public résumé was left in place for a separate formatting pass.
+
+GlycoSwarm was committed and pushed separately at 6beda0b0bde26064811c10521d38aeacf080be82. Vercel served this commit at glycoswarm-demo.vercel.app. npm test, TypeScript and the build passed. The sample and engine files are unchanged. Both browsers passed the local interaction checks. The live app passed 55 checks covering availability, inputs, workflow replay and screen sizes.
+
+The portfolio passed ESLint, TypeScript and the production build with 32 generated pages. Local checks verified 86 internal destinations, 16 public content routes, the résumé download and eight sample assets. The 12 primary pages remained readable with scripting disabled. For publication, use the Git-linked portfolio main branch and verify the resulting Vercel deployment against the commit and matthewlabrador.vercel.app.
+
+---
+
 # Manila at dusk, December 23, 2026
 
 The approved direction uses a custom pixel-art skyline, moving train and DM Sans. The scene starts still with reduced motion and pauses offscreen. The homepage, project index, work history, About, awards and downloadable one-page résumé use the current roles and project credits. The PC Express role is Junior Software Engineer (Intern) and the NVIDIA Philippines role is Campus Ambassador. Both began in October 2026. Use src/content/experience.ts for the work history and scripts/build-resume.py for the PDF.

@@ -27,14 +27,17 @@ export default function Home() {
               </h1>
               <p className="ml-intro">
                 I’m a software engineering intern at{" "}
-                <a href="#pcx">PC&nbsp;Express</a> and an{" "}
-                <a href="#nvidia">NVIDIA Campus&nbsp;Ambassador</a>. I build
-                tools for retail teams and set up AI on local hardware.
+                <Link href="/experience#pcx">PC&nbsp;Express</Link> and an{" "}
+                <Link href="/experience#nvidia">
+                  NVIDIA Campus&nbsp;Ambassador
+                </Link>
+                . I design interfaces, build internal tools and develop local AI
+                applications.
               </p>
               <div className="ml-links">
-                <a className="ml-button ml-primary" href="#work">
-                  View work <Arrow icon="down" />
-                </a>
+                <Link className="ml-button ml-primary" href="/work">
+                  View work <Arrow icon="right" />
+                </Link>
                 <a
                   className="ml-button ml-secondary"
                   href={contact.resume}
@@ -65,7 +68,12 @@ export default function Home() {
           className="ml-experience ml-wrap"
           aria-labelledby="experience-title"
         >
-          <h2 id="experience-title">Experience</h2>
+          <div className="ml-sectionhead">
+            <h2 id="experience-title">Experience</h2>
+            <Link href="/experience" className="ml-more">
+              View experience <Arrow />
+            </Link>
+          </div>
           {experience.map((job) => (
             <article className="ml-role" id={job.id} key={job.id}>
               <div className="ml-employer">
@@ -82,19 +90,10 @@ export default function Home() {
               <div className="ml-duties">
                 <h3>{job.role}</h3>
                 <p>{job.note}</p>
-                {job.details.length > 0 && (
-                  <div className="ml-tasks">
-                    {job.details.map((item, i) => (
-                      <details key={item.title} open={i === 0}>
-                        <summary>
-                          {item.title}
-                          <Arrow icon="plus" />
-                        </summary>
-                        <p>{item.text}</p>
-                      </details>
-                    ))}
-                  </div>
-                )}
+                <Link className="ml-more" href={`/experience#${job.id}`}>
+                  My work at {job.id === "pcx" ? "PC Express" : "NVIDIA"}{" "}
+                  <Arrow icon="right" />
+                </Link>
               </div>
             </article>
           ))}

@@ -1,22 +1,20 @@
+import { champions } from "@/content/champions";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Evidence from "@/components/home/Evidence";
 import Nav from "@/components/chrome/Nav";
 import { Arrow } from "@/components/ui/Signal";
-import { achievements, receipts } from "@/content/achievements";
+import { achievements } from "@/content/achievements";
 import type { Achievement } from "@/content/types";
 
 export const metadata: Metadata = {
   title: "Awards",
+  alternates: { canonical: "/awards" },
   description:
     "Grand Champion at Gear Up NCR, eGov Hackathon PH and the Khan Academy Education Impact Challenge. More results and scholarships.",
 };
 
-const leading = [
-  "khan-academy-education-impact",
-  "egov-hackathon",
-  "gear-up-ncr",
-];
+const leading: string[] = champions.map((w) => w.event);
 function rank(a: Achievement) {
   const i = leading.indexOf(a.slug);
   return i < 0 ? leading.length : i;
@@ -26,26 +24,29 @@ export default function AchievementsPage() {
   return (
     <>
       <Nav />
-      <main id="main" className="ml-archive ml-wrap">
-        <h1>{receipts.title}</h1>
-        <Evidence />
-        {years.map((year) => (
-          <section
-            key={year}
-            className="ml-results"
-            aria-labelledby={`year-${year.replaceAll(" ", "")}`}
-          >
-            <h2 id={`year-${year.replaceAll(" ", "")}`}>{year}</h2>
-            <ul>
-              {achievements
-                .filter((a) => a.year === year)
-                .sort((a, b) => rank(a) - rank(b))
-                .map((a) => (
-                  <Row item={a} key={a.slug} />
-                ))}
-            </ul>
-          </section>
-        ))}
+      <main id="main" className="exhibit">
+        <div className="honors">
+          <div className="shell ml-archive">
+            <Evidence />
+            {years.map((year) => (
+              <section
+                key={year}
+                className="ml-results"
+                aria-labelledby={`year-${year.replaceAll(" ", "")}`}
+              >
+                <h2 id={`year-${year.replaceAll(" ", "")}`}>{year}</h2>
+                <ul>
+                  {achievements
+                    .filter((a) => a.year === year)
+                    .sort((a, b) => rank(a) - rank(b))
+                    .map((a) => (
+                      <Row item={a} key={a.slug} />
+                    ))}
+                </ul>
+              </section>
+            ))}
+          </div>
+        </div>
       </main>
     </>
   );

@@ -1,3 +1,5 @@
+import { ProjectExit } from "@/components/scenes/Story";
+import ProjectHero from "@/components/work/ProjectHero";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -13,26 +15,6 @@ import PhotoStrip from "@/components/media/PhotoStrip";
 import ThemeTrack from "@/components/media/ThemeTrack";
 import { tumbangPreso as p } from "@/content/projects/tumbang-preso";
 import { site } from "@/content/site";
-
-/* ===========================================================================
- * 01 · TUMBANG PRESO — its own route, its own composition.
- *
- * ⚠⚠ THIS PAGE DELIBERATELY DOES NOT USE `ProjectHero`, `Blocks` OR THE SHARED
- * SECTION SHELL. A flagship project that gets its own world cannot be laid out
- * by the same component that lays out every other project, or the "world" is a
- * colour swap and nothing else. `/work/[slug]` still serves the projects that
- * do not have a bespoke route; this static segment simply wins for this slug.
- *
- * ⚠⚠ AND EVERY IMAGE AND CLIP ON IT IS THE REAL GAME, from the GODOT build that
- * won Gear Up NCR. The menu backdrop, the wordmark and the pennants are his own
- * files out of `DOST-GameDev/assets`; the clips and stills are frames of the
- * actual demo capture; the photographs are his own, from the venue and from the
- * PC Express showcase. `scripts/build-tumbang-media.sh` records every source.
- *
- * The one abstract thing on the page is the collision lab in movement 05, and
- * it is labelled as a diagram in as many words, because it is the only part
- * that is not the game.
- * ======================================================================== */
 
 export const metadata: Metadata = {
   title: "Tumbang Preso",
@@ -50,9 +32,19 @@ const M = "/work/tumbang";
 
 const SHOWCASE = [
   {
+    src: M + "/gamer-days-match.webp",
+    alt: "A visitor plays Tumbang Preso at the PC Express booth with the stage in the background.",
+    caption: "A match at the PC Express booth.",
+  },
+  {
+    src: M + "/gamer-days-menu.webp",
+    alt: "Tumbang Preso on two PCs beside the Intel Gamer Days tournament sign.",
+    caption: "The game on the tournament PCs.",
+  },
+  {
     src: `${M}/event-playing.webp`,
     alt: "Students playing Tumbang Preso on gaming PCs at a mall booth.",
-    caption: "Strangers, on the booth machines.",
+    caption: "A first look at the controls.",
   },
   {
     src: `${M}/event-wall.webp`,
@@ -86,83 +78,8 @@ export default function TumbangPage() {
       <WorldSync world="tumbang" />
       <Nav tick={{ n: p.n, title: p.title }} overlay />
 
-      <main id="main" className="flex-1">
-        {/* =================================================================
-         * HERO — the game's own key art, full bleed, and nothing else on it
-         * but the title and one line.
-         * ============================================================== */}
-        <header
-          data-surface="stage"
-          className="relative flex min-h-dvh flex-col justify-end overflow-hidden pt-[4.25rem]"
-        >
-          <Image
-            src={`${M}/backdrop.webp`}
-            alt="A rusted tin can and a slipper on asphalt inside a chalk circle, on a street of brick and blue buildings."
-            fill
-            priority
-            sizes="100vw"
-            /* ⚠ object-position, not the default centre. The key art is a wide
-               shot and the lata and the tsinelas sit low and right of centre in
-               it; at phone width a centred cover crop shows a wall. */
-            className="object-cover object-[68%_62%] sm:object-center"
-          />
-          {/* Two gradients, and both are load-bearing. The bottom one gives the
-              type somewhere to sit without dimming the art it sits on. The top
-              one is only 120px tall and exists because the navigation is drawn
-              in cream over this photograph, and the sky behind it is bright:
-              without it "Matthew Labrador" disappears into a building. */}
-          <div
-            aria-hidden
-            className="absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(to top, rgba(20,14,8,.88) 0%, rgba(20,14,8,.55) 26%, rgba(20,14,8,0) 58%)",
-            }}
-          />
-          <div
-            aria-hidden
-            className="absolute inset-x-0 top-0 h-32"
-            style={{
-              background:
-                "linear-gradient(to bottom, rgba(20,14,8,.55) 0%, rgba(20,14,8,0) 100%)",
-            }}
-          />
-
-          <div className="relative mx-auto w-full max-w-[92rem] px-5 pb-12 sm:px-8 sm:pb-16">
-            <Image
-              src={`${M}/wordmark.webp`}
-              alt="TÜMP"
-              width={1100}
-              height={316}
-              priority
-              className="h-auto w-[min(44vw,20rem)] drop-shadow-[0_3px_0_rgba(0,0,0,.35)]"
-            />
-            <h1 className="u-display mt-5 max-w-[16ch] text-[clamp(2.4rem,7vw,6rem)] text-[#feebd4]">
-              Five days. Four players. One tin can.
-            </h1>
-            {/* The result is announced on the game's own gold banner, the one
-                the menu puts SINGLE PLAYER on. A hairline box with a gold
-                border is a portfolio badge; this is the build's own furniture. */}
-            <p className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-3">
-              <span className="tp-banner">Grand Champion</span>
-              <span className="u-meta text-[#fcd39f]">
-                <span className="hidden sm:inline">
-                  Gear Up NCR Esports Game Dev Challenge
-                </span>
-                <span className="sm:hidden">Gear Up NCR</span>
-                <span aria-hidden> / </span>
-                <span>2026</span>
-              </span>
-            </p>
-          </div>
-
-          <a
-            href="#m01"
-            className="u-meta relative mx-auto w-full max-w-[92rem] px-5 pb-8 text-[#fcd39f] sm:px-8"
-          >
-            Enter the build ↓
-          </a>
-        </header>
+      <main id="main" className="tp-world flex-1">
+        <ProjectHero project={p} />
 
         {/* =================================================================
          * 01 — what the game actually is. Short. The numbers are set in the
@@ -356,9 +273,7 @@ export default function TumbangPage() {
           className="bg-ground scroll-mt-[4.25rem]"
         >
           <div className="mx-auto max-w-[92rem] px-5 py-16 sm:px-8 sm:py-24">
-            <p className="u-meta text-accent">
-              Engineering visualisation · not the game
-            </p>
+            <p className="u-meta text-accent">Multiplayer collision tests</p>
             <h2
               id="m04h"
               className="u-display mt-4 max-w-[20ch] text-[clamp(2rem,5.5vw,4.25rem)]"
@@ -423,15 +338,48 @@ export default function TumbangPage() {
               id="m06h"
               className="u-display text-[clamp(1.8rem,4.6vw,3.5rem)]"
             >
-              Then strangers played it in a mall.
+              From the mall to UP Manila
             </h2>
             <p className="u-prose mt-5 mb-10">
-              PC Express and Intel Gamer Days. Four booth machines, an LED wall,
-              and a queue of people who had never heard of it working out the
-              controls without anybody handing them a rulebook. That was the
-              part the contextual controls were designed for.
+              At Intel Gamer Days, PC Express put Tumbang Preso on four booth
+              computers and an LED wall. I got to see which controls people
+              could figure out in their first round.
             </p>
             <PhotoStrip photos={SHOWCASE} label="The PC Express showcase" />
+            <section className="upm-photos" aria-labelledby="upm-title">
+              <h3 id="upm-title" className="u-display">
+                The UP Manila tournament
+              </h3>
+              <figure data-seq="exhibit" className="upm-stage">
+                <Image
+                  src={M + "/upm-match.webp"}
+                  width={1800}
+                  height={818}
+                  alt="Two players at the UP Manila tournament with the game projected behind them."
+                  sizes="(max-width: 740px) 92vw, (min-width:1440px) 1360px, 94vw"
+                />
+              </figure>
+              <PhotoStrip
+                photos={[
+                  {
+                    src: M + "/upm-players.webp",
+                    alt: "Tumbang Preso at the front of the UP Manila auditorium, viewed from the players’ table.",
+                    caption: "The players’ view of the match.",
+                  },
+                  {
+                    src: M + "/upm-demo.webp",
+                    alt: "The Tumbang Preso tournament setup with a monitor showing the game.",
+                    caption: "Setting up the game.",
+                  },
+                  {
+                    src: M + "/upm-crowd.webp",
+                    alt: "Students gathered in the auditorium during the tournament.",
+                    caption: "Between matches at UP Manila.",
+                  },
+                ]}
+                label="UP Manila tournament photos"
+              />
+            </section>
           </div>
         </section>
 
@@ -554,26 +502,7 @@ export default function TumbangPage() {
           </div>
         </section>
 
-        <nav
-          aria-label="Next project"
-          className="border-rule mx-auto max-w-[92rem] border-t px-5 py-12 sm:px-8"
-        >
-          <Link href="/work/egovmed" className="group block">
-            <span className="u-meta text-ink-3">Next in the archive</span>
-            <span className="mt-3 flex items-baseline gap-5">
-              <span className="u-meta text-ink-3 tabular-nums">02</span>
-              <span className="u-display text-[clamp(1.9rem,5vw,3.5rem)] transition-opacity group-hover:opacity-70">
-                eGovMed
-              </span>
-              <span
-                aria-hidden
-                className="text-ink-3 ml-auto transition-transform duration-300 group-hover:translate-x-1"
-              >
-                →
-              </span>
-            </span>
-          </Link>
-        </nav>
+        <ProjectExit slug={p.slug} />
       </main>
     </div>
   );

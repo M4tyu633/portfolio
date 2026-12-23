@@ -1,52 +1,112 @@
+import Image from "next/image";
 import Link from "next/link";
+import { championFor } from "@/content/champions";
+import { Cup, Arrow } from "@/components/ui/Signal";
+import { Artwork } from "@/components/scenes/Artwork";
+import { ScenePause, MatchClip } from "@/components/scenes/SceneControls";
+import { scenes } from "@/content/scenes";
 import type { Project } from "@/content/types";
-import { presentations } from "@/content/presentation";
-import ProductVisual from "./ProductVisual";
 
+function ProjectName({ name, theme }: { name: string; theme: string }) {
+  if (theme === "tump")
+    return (
+      <>
+        <span className="sr-only">{name}</span>
+        <Image
+          className="tlogo"
+          src="/work/tumbang/wordmark.webp"
+          width={900}
+          height={300}
+          alt=""
+          sizes="(max-width: 740px) 67vw, 35vw"
+        />
+      </>
+    );
+  if (theme === "mri")
+    return (
+      <>
+        Knee MRI <br />
+        Reader
+      </>
+    );
+  if (theme === "gov")
+    return (
+      <>
+        eGov<span>Med</span>
+      </>
+    );
+  if (theme === "cardio")
+    return (
+      <>
+        Cardio<i>Sense</i>
+      </>
+    );
+  if (theme === "gly")
+    return (
+      <>
+        GlycoSwarm <i>AI</i>
+      </>
+    );
+  return name;
+}
 export default function ProjectHero({ project }: { project: Project }) {
-  const copy = presentations[project.world];
+  const data = scenes[project.slug];
+  const champion = championFor(project.slug);
   return (
-    <header className={`case-opening case-opening-${project.world}`}>
-      <div className="case-opening-top">
-        <Link href="/work">← All work</Link>
-        <span>
-          {project.category} / {project.year}
-        </span>
-        <span>{project.n}</span>
-      </div>
-      <div className="case-opening-grid">
-        <div className="case-opening-copy">
-          <p className="case-project-name">{project.title}</p>
-          <h1>{copy?.headline ?? project.title}</h1>
-          <p className="case-lede">{project.lede}</p>
-          <div className="case-actions">
-            {project.links?.demo ? (
-              <a href={project.links.demo} className="case-primary">
-                {project.linkLabels?.demo ?? "Open the application"}{" "}
-                <span aria-hidden="true">↗</span>
+    <header className="exhibit">
+      <div className={`scene ${data.theme}`}>
+        {data.theme === "tump" && <Artwork theme={data.theme} />}
+        <div className="shell frame">
+          <div className="brief">
+            {champion ? (
+              <Link
+                className="tag champion"
+                href={"/achievements/" + champion.event}
+                prefetch={false}
+              >
+                <strong className="win-line">
+                  <Cup />
+                  Grand Champion
+                </strong>
+                <span>{champion.title} 2026</span>
+              </Link>
+            ) : (
+              <div className="tag">{data.tag}</div>
+            )}
+            <h1>
+              <ProjectName name={data.name} theme={data.theme} />
+            </h1>
+            <p>{data.intro}</p>
+            <div className="calls">
+              {data.theme === "tump" ? (
+                <MatchClip />
+              ) : (
+                <a className="launch" href={project.links?.demo}>
+                  {data.action}
+                  <Arrow />
+                </a>
+              )}
+              <a className="inside" href={data.introLink}>
+                {data.theme === "chip" ? "Debug it here" : "Case study"}{" "}
+                <Arrow icon="down" />
               </a>
-            ) : null}
-            <a
-              href={project.world === "chip8" ? "#machine" : "#s01"}
-              className="case-secondary"
-            >
-              {project.world === "chip8"
-                ? "Boot the emulator"
-                : "Explore the engineering"}{" "}
-              ↓
-            </a>
+            </div>
           </div>
+          {data.theme !== "tump" && (
+            <div className="art">
+              <Artwork theme={data.theme} />
+            </div>
+          )}
         </div>
-        <ProductVisual project={project} priority />
-      </div>
-      <dl className="case-signals">
-        {copy?.signals.map((signal) => (
-          <div key={signal.label}>
-            <dt>{signal.label}</dt>
-            <dd>{signal.value}</dd>
+        <div className="station shell">
+          <div className="facts">
+            {data.facts.map((f) => (
+              <span key={f}>{f}</span>
+            ))}
           </div>
-        ))}
-      </dl>
+          <ScenePause />
+        </div>
+      </div>
     </header>
   );
 }

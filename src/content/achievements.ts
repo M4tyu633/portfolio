@@ -280,10 +280,10 @@ export const achievements: Achievement[] = [
     result: "Grand Champion",
     org: "Enactus Philippines · KEIC 2026 · ₱200,000 prize",
     year: "2026",
-    tier: "B",
+    tier: "A",
     project: "khanpanion",
     summary:
-      "Developer and team lead for Khanpanion, a Next.js college-preparation platform. I built typed learning routes, device-local study state and interfaces connecting prerequisite repair to targeted Khan Academy practice. Grand Champion at KEIC 2026.",
+      "I led the team, built the learning engine and presented Khanpanion to the judges. We won the ₱200,000 team prize.",
   },
 ];
 

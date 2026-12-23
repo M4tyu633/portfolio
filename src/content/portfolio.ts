@@ -1,3 +1,4 @@
+import { championFor } from "./champions";
 /** Brief first-person summaries for the homepage and project index. */
 export const projectNotes = [
   {
@@ -5,7 +6,7 @@ export const projectNotes = [
     name: "Khanpanion",
     description:
       "I led the team and built the learning engine that traces a wrong answer back to a missing skill, then gives the student fresh practice.",
-    credit: "Khan Academy Education Impact Challenge",
+    credit: championFor("khanpanion")?.title,
     stack: "Next.js · TypeScript",
   },
   {
@@ -13,7 +14,7 @@ export const projectNotes = [
     name: "eGovMed",
     description:
       "I connected eight government services so patients could verify their identity, book a visit and pay in one app.",
-    credit: "eGov Hackathon PH",
+    credit: championFor("egovmed")?.title,
     stack: "React · Express · Redis",
   },
   {
@@ -21,7 +22,7 @@ export const projectNotes = [
     name: "Tumbang Preso",
     description:
       "I built a four-player version of the Filipino street game in five days, from the physics of a slipper throw to the online lobbies.",
-    credit: "Gear Up NCR Game Dev Challenge",
+    credit: championFor("tumbang-preso")?.title,
     stack: "Godot · GDScript · ENet",
   },
   {

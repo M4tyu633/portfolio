@@ -4,8 +4,7 @@ import { notFound } from "next/navigation";
 import { daruma, franklin } from "@/app/fonts";
 import Nav from "@/components/chrome/Nav";
 import WorldSync from "@/components/chrome/WorldSync";
-import Blocks from "@/components/ui/Blocks";
-import AwardPhotos from "@/components/work/AwardPhotos";
+import Story, { ProjectExit } from "@/components/scenes/Story";
 import ProjectHero from "@/components/work/ProjectHero";
 import { achievementBySlug } from "@/content/achievements";
 import { projectBySlug, projects } from "@/content/projects";
@@ -70,8 +69,6 @@ export default async function ProjectPage({
   const project = projectBySlug(slug);
   if (!project) notFound();
 
-  const index = projects.findIndex((p) => p.slug === project.slug);
-  const next = projects[(index + 1) % projects.length];
   const related = project.related?.map(achievementBySlug).filter(Boolean) ?? [];
 
   return (
@@ -85,95 +82,11 @@ export default async function ProjectPage({
 
       <main id="main" className="flex-1">
         <ProjectHero project={project} />
-        {project.slug === "khanpanion" ? <AwardPhotos /> : null}
-
-        <div className="case-body">
-          {project.sections.map((section) => (
-            <section
-              key={section.n}
-              id={`s${section.n}`}
-              aria-labelledby={`s${section.n}-h`}
-              className={
-                section.breath
-                  ? "border-rule scroll-mt-20 border-t py-24 sm:py-40"
-                  : "border-rule scroll-mt-20 border-t py-14 sm:py-20"
-              }
-            >
-              {section.breath ? (
-                /* ---------------------------------------------------------
-                 * The rhythm break. One section per case study at most, and
-                 * only when the content earns it: no figure, no ledger, no
-                 * column beside it, and a great deal of air. On this site it
-                 * is the flood.
-                 * ------------------------------------------------------- */
-                <div className="mx-auto max-w-[38rem] text-center">
-                  <h2
-                    id={`s${section.n}-h`}
-                    className="u-display text-[clamp(1.9rem,5vw,3.5rem)]"
-                  >
-                    {section.heading}
-                  </h2>
-                  <div className="mt-10 [&_p]:mx-auto [&_p]:text-center">
-                    <Blocks blocks={section.blocks} />
-                  </div>
-                </div>
-              ) : (
-                <div className="grid gap-x-16 gap-y-5 lg:grid-cols-[minmax(0,17rem)_minmax(0,52rem)]">
-                  <div className="lg:sticky lg:top-24 lg:self-start">
-                    <div className="flex items-baseline gap-4 lg:block">
-                      <span className="u-meta text-accent tabular-nums">
-                        {section.n}
-                      </span>
-                      <h2
-                        id={`s${section.n}-h`}
-                        className="u-display mt-0 text-[clamp(1.6rem,2.6vw,2.25rem)] leading-[1.15] tracking-[-0.01em] text-balance lg:mt-3"
-                      >
-                        {section.heading}
-                      </h2>
-                    </div>
-                    {section.standfirst ? (
-                      <p className="text-ink-2 mt-4 hidden text-[0.9375rem] leading-relaxed lg:block">
-                        {section.standfirst}
-                      </p>
-                    ) : null}
-                  </div>
-
-                  <div className="min-w-0">
-                    {section.standfirst ? (
-                      <p className="text-ink-3 text-[0.9375rem] leading-relaxed lg:hidden">
-                        {section.standfirst}
-                      </p>
-                    ) : null}
-                    <Blocks blocks={section.blocks} />
-                  </div>
-                </div>
-              )}
-            </section>
-          ))}
-
+        <Story project={project} notes />
+        <div className="ml-wrap">
           <Colophon project={project} related={related} />
-
-          <nav
-            aria-label="Next project"
-            className="border-rule border-t py-10 sm:py-14"
-          >
-            <Link href={`/work/${next.slug}`} className="group block">
-              <span className="u-meta text-ink-3">Next in the archive</span>
-              <span className="mt-3 flex items-baseline gap-4 sm:gap-6">
-                <span className="u-meta text-ink-3 tabular-nums">{next.n}</span>
-                <span className="u-display group-hover:text-ink-2 text-[clamp(1.75rem,5vw,3.5rem)] transition-colors">
-                  {next.title}
-                </span>
-                <span
-                  aria-hidden
-                  className="text-ink-3 ml-auto transition-transform duration-300 group-hover:translate-x-1"
-                >
-                  →
-                </span>
-              </span>
-            </Link>
-          </nav>
         </div>
+        <ProjectExit slug={slug} />
       </main>
     </div>
   );
@@ -198,7 +111,7 @@ function Colophon({
       className="border-rule grid gap-x-14 gap-y-8 border-t py-14 sm:grid-cols-2 lg:grid-cols-[minmax(0,15rem)_minmax(0,1fr)_minmax(0,1fr)]"
     >
       <h2 id="colophon" className="u-meta text-ink-3">
-        Colophon
+        Project details
       </h2>
 
       <div>
@@ -211,7 +124,7 @@ function Colophon({
       <div className="space-y-5">
         {links.length ? (
           <div>
-            <div className="u-meta text-ink-3">Go and look</div>
+            <div className="u-meta text-ink-3">Open project</div>
             <ul className="mt-2 space-y-1.5">
               {links.map(([key, href]) => (
                 <li key={key}>
@@ -242,7 +155,7 @@ function Colophon({
                       href={
                         a.tier === "A"
                           ? `/achievements/${a.slug}`
-                          : `/achievements#${a.slug}`
+                          : `/awards#${a.slug}`
                       }
                       className="border-ink hover:bg-ink hover:text-ground border-b pb-0.5 text-[0.9375rem] transition-colors"
                     >

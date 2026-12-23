@@ -1,9 +1,10 @@
 import ProjectHero from "@/components/work/ProjectHero";
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
+
 import Nav from "@/components/chrome/Nav";
 import WorldSync from "@/components/chrome/WorldSync";
+import { ProjectExit } from "@/components/scenes/Story";
 import PhotoStrip from "@/components/media/PhotoStrip";
 import PatientSystem from "@/components/work/PatientSystem";
 import { projectLinks } from "@/components/work/ProjectLinkRail";
@@ -25,92 +26,31 @@ export default function EgovPage() {
       <Nav tick={{ n: "02", title: "eGovMed" }} />
       <main id="main">
         <ProjectHero project={egovmed} />
-        <section className="demo-preview" aria-labelledby="egov-demo-title">
-          <div className="demo-preview-copy">
-            <p className="u-meta">Try it yourself</p>
-            <h2 id="egov-demo-title">Take a visit from start to finish.</h2>
-            <p>
-              The real patient app, running in your browser. Describe a symptom,
-              verify your identity, book a visit and pay.
-            </p>
-            <a className="world-button" href="/demos/egovmed/index.html">
-              Open eGovMed ↗
-            </a>
-            <p className="demo-notice">
-              Runs on sample data now that the hackathon’s government APIs have
-              been retired.
-            </p>
-          </div>
-          <div className="demo-phone-strip">
-            {[
-              {
-                file: "patient-home",
-                label: "01 / Start a visit",
-                alt: "Actual eGovMed demo home showing the patient navigation and visit action.",
-              },
-              {
-                file: "patient-booking",
-                label: "02 / Visit booked",
-                alt: "The original booking confirmation screen with a clearly labeled demo visit.",
-              },
-              {
-                file: "patient-payment",
-                label: "03 / Payment complete",
-                alt: "The original payment receipt screen showing a simulated completed payment.",
-              },
-            ].map((p) => (
-              <figure key={p.file}>
-                <Image
-                  src={`/work/egovmed/${p.file}.jpg`}
-                  alt={p.alt}
-                  width={430}
-                  height={932}
-                  sizes="(max-width:700px) 52vw, 20vw"
-                />
-                <figcaption>{p.label}</figcaption>
-              </figure>
-            ))}
-          </div>
-        </section>
         <PatientSystem />
         <section className="egov-principle" id="s02">
-          <span>
-            Eight integrations.
-            <br />
-            Two modes each.
-          </span>
+          <span>Eight service integrations</span>
           <div>
-            <h2>
-              It runs offline.
-              <br />
-              Production won’t fake it.
-            </h2>
+            <h2>Two ways to run a visit</h2>
             <p>
-              Mock and live paths are selected per service. The production gate
-              refuses missing credentials or forbidden mocks, rather than
-              quietly passing off sample data as a working integration.
+              The demo runs the patient journey with sample data. I built
+              adapters that let each service switch to its live API
+              independently. The production configuration blocks startup if a
+              credential is missing or a sample adapter is still enabled.
             </p>
             <p>
-              The same discipline applies to the data: clinical records stay
-              off-chain. The chain anchors a fingerprint. Estimated benefits are
-              labelled as estimates, not payer determinations.
+              Clinical records stay off the blockchain. The system stores a
+              fingerprint of the record there so a hospital can check whether it
+              has changed.
             </p>
           </div>
         </section>
 
-        {/* ⚠ THE SAME SIX OUTCOMES, WITHOUT THE CLICKING. The walkthrough above
-         * is better if you use it, but a reader with ninety seconds will not,
-         * and the failure boundaries are the most persuasive thing on this
-         * page. They are printed here as a flat sheet so they are legible at a
-         * glance, and so nothing about this project's engineering is only
-         * reachable through an interaction. */}
         <section className="egov-boundaries" aria-labelledby="boundaries">
           <div className="egov-boundaries-head">
-            <h2 id="boundaries">Six ways to break the visit.</h2>
+            <h2 id="boundaries">When a service goes down</h2>
             <p>
-              Every one of these was decided before the happy path was made to
-              look good. The right column is what still works after the left
-              column happens.
+              Each step has a fallback. Here’s what a patient can still do
+              during an outage.
             </p>
           </div>
           <ol data-seq="rows">
@@ -124,13 +64,10 @@ export default function EgovPage() {
             ))}
           </ol>
         </section>
-        {/* ⚠ HIS OWN PHOTOGRAPHS, FROM THE EVENT. The page argued the whole
-            way down from source and architecture and then ended on a sentence
-            claiming a result. These are the room it happened in: the ten
-            medals, the pitch, and the people who were there. */}
+
         <section aria-labelledby="egov-room" className="egov-photos">
           <h2 id="egov-room" className="u-meta">
-            The room it happened in
+            eGov Hackathon PH 2026
           </h2>
           <PhotoStrip
             label="eGovPH Hackathon 2026"
@@ -143,12 +80,12 @@ export default function EgovPage() {
               {
                 src: "/work/egovmed/pitch.webp",
                 alt: "Matthew presenting eGovMed on stage at the eGovPH Hackathon.",
-                caption: "The pitch, in front of the wall.",
+                caption: "Presenting the patient journey to the judges.",
               },
               {
                 src: "/work/egovmed/team.webp",
                 alt: "The eGovMed team and other finalists at the eGovPH Hackathon venue.",
-                caption: "The people who were in the room.",
+                caption: "Our team with the other finalists.",
               },
             ]}
           />
@@ -156,9 +93,10 @@ export default function EgovPage() {
         <section className="world-ending">
           <div>
             <p>eGov Hackathon PH 2026</p>
-            <h2>Grand Champion.</h2>
+            <h2>Grand Champion</h2>
             <p>
-              Philippine General Hospital is the pilot target, not a claimed deployment or endorsement.
+              I walked the judges through a visit on my phone. Our team proposed
+              Philippine General Hospital as a pilot site.
             </p>
           </div>
           <nav aria-label="Continue from eGovMed">
@@ -176,9 +114,9 @@ export default function EgovPage() {
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>
             ))}
-            <Link href="/work/glycoswarm-ai">Next: GlycoSwarm AI</Link>
           </nav>
         </section>
+        <ProjectExit slug={egovmed.slug} />
       </main>
     </div>
   );

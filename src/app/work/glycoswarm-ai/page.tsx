@@ -1,6 +1,6 @@
 import ProjectHero from "@/components/work/ProjectHero";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Story, { ProjectExit } from "@/components/scenes/Story";
 import Nav from "@/components/chrome/Nav";
 import WorldSync from "@/components/chrome/WorldSync";
 import { projectLinks } from "@/components/work/ProjectLinkRail";
@@ -21,22 +21,22 @@ export default function GlycoPage() {
       <WorldSync world="glyco" />
       <Nav tick={{ n: "03", title: "GlycoSwarm AI" }} />
       <main id="main">
-        <ProjectHero project={glycoswarm} />
-        <SwarmSystem />
+        <SwarmSystem>
+          <ProjectHero project={glycoswarm} />
+        </SwarmSystem>
+        <Story project={glycoswarm} />
         <section className="glyco-serving">
           <h2>What happens if a model goes offline?</h2>
           <div>
             <p>
-              The project source configures Gemma 4 26B on an AMD MI300X through
-              Ollama, with Fireworks GLM 5.2 as a hosted fallback. If neither
-              provider is reachable, the affected step reports itself
-              unavailable.
+              The original prototype ran Gemma 4 26B on an AMD MI300X through
+              Ollama. If that server was down, it tried GLM 5.2 through
+              Fireworks. If both failed, the rest of the graph continued without
+              that specialist.
             </p>
             <p>
-              I built the agent workflow, FastAPI service and Next.js front end,
-              then delivered the demo and pitch for an international team. This
-              is a hackathon screening prototype, not a validated clinical
-              device.
+              I led the demo and pitch for our international team at the AMD
+              Developer Hackathon.
             </p>
           </div>
         </section>
@@ -45,9 +45,9 @@ export default function GlycoPage() {
             <p>LangGraph → FastAPI → Next.js</p>
             <h2>Try a sample case</h2>
             <p>
-              The original hackathon servers are offline. You can still follow a
-              sample case through the workflow using recorded inputs and
-              simulated responses. No live clinical inference runs.
+              Select a case, explore the inputs and switch off a specialist to
+              see how the remaining results change. The demo uses fixed
+              calculations on sample data.
             </p>
           </div>
           <nav aria-label="Continue from GlycoSwarm">
@@ -62,9 +62,9 @@ export default function GlycoPage() {
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>
             ))}
-            <Link href="/work/chip-8-emulator">Next: inside the machine</Link>
           </nav>
         </section>
+        <ProjectExit slug={glycoswarm.slug} />
       </main>
     </div>
   );

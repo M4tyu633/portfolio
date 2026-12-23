@@ -1,0 +1,70 @@
+"use client";
+import { useState, type ReactNode } from "react";
+import Link from "next/link";
+import { championFor } from "@/content/champions";
+import { Cup, Arrow } from "@/components/ui/Signal";
+import { ScenePause } from "./SceneControls";
+import { scenes } from "@/content/scenes";
+
+const filters = ["All", "Apps", "Games", "AI & data"];
+export default function Catalog({ art }: { art: Record<string, ReactNode> }) {
+  const [active, choose] = useState("All");
+  const projects = Object.entries(scenes);
+  const visible = projects.filter(
+    ([, item]) => active === "All" || item.filter === active,
+  );
+  return (
+    <>
+      <div className="dirhead">
+        <h1>
+          Work<span>.</span>
+        </h1>
+        <div className="browse">
+          <div className="filters" role="group" aria-label="Filter projects">
+            {filters.map((name) => (
+              <button
+                type="button"
+                key={name}
+                aria-pressed={active === name}
+                onClick={() => choose(name)}
+              >
+                {name}
+              </button>
+            ))}
+          </div>
+          <ScenePause />
+        </div>
+      </div>
+      <span role="status" className="sr-only">
+        {visible.length} projects
+      </span>
+      <div className={active === "All" ? "catalog" : "catalog filtered"}>
+        {projects.map(([slug, item]) => (
+          <Link
+            href={`/work/${slug}`}
+            prefetch={false}
+            key={slug}
+            hidden={active !== "All" && active !== item.filter}
+            className={`cover ${item.theme}`}
+          >
+            <div className="art" aria-hidden="true">
+              {art[slug]}
+            </div>
+            {championFor(slug) ? (
+              <div className="tag win-line">
+                <Cup />
+                Grand Champion
+              </div>
+            ) : (
+              <div className="tag">{item.subject}</div>
+            )}
+            <h2>
+              {item.name}
+              <Arrow />
+            </h2>
+          </Link>
+        ))}
+      </div>
+    </>
+  );
+}

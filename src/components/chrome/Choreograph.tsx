@@ -34,7 +34,9 @@ export default function Choreograph() {
   const pathname = usePathname();
 
   useEffect(() => {
-    const nodes = document.querySelectorAll<HTMLElement>("[data-seq]");
+    const nodes = document.querySelectorAll<HTMLElement>(
+      "[data-seq],.ml-project,.ml-role,.ml-profile,.ml-tech dl>div,.ml-results li,.ml-footer,.career-row,.visit,.swarm-system,.tp-world section",
+    );
     if (nodes.length === 0) return;
 
     if (!("IntersectionObserver" in window)) {

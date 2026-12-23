@@ -35,9 +35,9 @@ export const emailHref = `mailto:${contact.email}`;
 
 export const nav = [
   { label: "Work", href: "/work" },
-  { label: "Experience", href: "/#experience" },
+  { label: "Experience", href: "/experience" },
   { label: "About", href: "/about" },
-  { label: "Awards", href: "/achievements" },
+  { label: "Awards", href: "/awards" },
 ];
 
 /* The opening. */

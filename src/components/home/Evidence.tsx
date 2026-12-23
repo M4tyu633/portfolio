@@ -1,43 +1,71 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Arrow } from "@/components/ui/Signal";
-const photos = [
-  {
-    src: "/work/khanpanion/award-cheque.webp",
-    href: "/work/khanpanion",
-    name: "Khanpanion",
-    alt: "The Khanpanion team holding the ₱200,000 prize check.",
-  },
-  {
-    src: "/work/egovmed/team.webp",
-    href: "/achievements/egov-hackathon",
-    name: "eGovMed",
-    alt: "The team with their medals at eGov Hackathon PH.",
-  },
-  {
-    src: "/work/tumbang/team-stage.webp",
-    href: "/achievements/gear-up-ncr",
-    name: "Tumbang Preso",
-    alt: "BH Studios on stage at Gear Up NCR.",
-  },
-];
+import { Cup, Arrow } from "@/components/ui/Signal";
+import { champions } from "@/content/champions";
+function Laurel() {
+  return (
+    <div className="wreath" aria-hidden="true">
+      <svg width="80" viewBox="0 0 85 104" fill="#ecc37d">
+        <path
+          d="M75 98Q9 83 29 12"
+          fill="none"
+          stroke="#ecc37d"
+          strokeWidth="2.2"
+        />
+        {Array.from({ length: 7 }, (_, i) => {
+          const t = 0.05 + i * 0.131,
+            u = 1 - t,
+            x = 75 * u * u + 18 * t * u + 29 * t * t,
+            y = 98 * u * u + 166 * t * u + 12 * t * t;
+          return (
+            <g
+              className="leaf"
+              key={i}
+              transform={`translate(${x} ${y}) rotate(${-77 + 100 * t})`}
+              style={{ animationDelay: -i * 0.28 + "s" }}
+            >
+              <path d="M-1 -1Q-15 -2 -17 -20Q-1 -15 -1 -1M1 -1Q14 -2 15 -17Q4 -13 1 -1" />
+            </g>
+          );
+        })}
+      </svg>
+    </div>
+  );
+}
 export default function Evidence() {
   return (
-    <div className="ml-proof">
-      {photos.map((p) => (
-        <Link key={p.name} href={p.href} prefetch={false}>
-          <Image
-            src={p.src}
-            width={800}
-            height={600}
-            alt={p.alt}
-            sizes="(max-width: 740px) 80vw, 30vw"
-          />
-          <span>
-            {p.name} <Arrow />
-          </span>
-        </Link>
-      ))}
-    </div>
+    <>
+      <header>
+        <Laurel />
+        <h1>Awards</h1>
+        <Laurel />
+      </header>
+      <div className="podium">
+        {champions.map((p) => (
+          <Link
+            className="award"
+            key={p.name}
+            href={"/achievements/" + p.event}
+            prefetch={false}
+          >
+            <Image
+              src={p.photo}
+              width={800}
+              height={600}
+              alt={p.alt}
+              sizes="(max-width: 740px) 88vw, 30vw"
+            />
+            <span className="tag win-line">
+              <Cup /> Grand Champion · 2026
+            </span>
+            <h2>{p.title}</h2>
+            <span className="awardname">
+              {p.name}
+              <Arrow />
+            </span>
+          </Link>
+        ))}
+      </div>
+    </>
   );
 }

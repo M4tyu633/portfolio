@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Arrow } from "@/components/ui/Signal";
+import { Arrow, Cup } from "@/components/ui/Signal";
 import { projectNotes } from "@/content/portfolio";
 
 function Poster({ slug, image }: { slug: string; image?: string }) {
@@ -35,9 +35,9 @@ function Poster({ slug, image }: { slug: string; image?: string }) {
         {["home", "booking"].map((frame) => (
           <Image
             key={frame}
-            src={`/work/egovmed/demo-${frame}.webp`}
+            src={`/work/egovmed/screen-${frame}.webp`}
             width={390}
-            height={844}
+            height={824}
             alt=""
             sizes="(max-width: 740px) 32vw, 15vw"
           />
@@ -55,25 +55,6 @@ function Poster({ slug, image }: { slug: string; image?: string }) {
         alt=""
       />
     </div>
-  );
-}
-
-function Cup() {
-  return (
-    <svg
-      aria-hidden="true"
-      width="17"
-      height="17"
-      fill="currentColor"
-      viewBox="0 0 16 16"
-      shapeRendering="crispEdges"
-    >
-      <path
-        fillRule="evenodd"
-        d="M4 1h8v1h3v4h-1v1h-1v1h-2v1h-1v1H9v2h2v1h1v2H4v-2h1v-1h2v-2H6V9H5V8H3V7H2V6H1V2h3zm-2 2v3h1v1h2V6H4V3zm10 0v3h-1v1h2V6h1V3z"
-      />
-      <path d="M5 2h2v4H6V5H5z" fill="#fff5c9" />
-    </svg>
   );
 }
 

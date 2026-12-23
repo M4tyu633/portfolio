@@ -4,54 +4,46 @@ import Image from "next/image";
 import { useState } from "react";
 import { patientStages } from "@/content/worlds";
 
-/* ===========================================================================
- * THE VISIT, AND WHAT IS UNDERNEATH IT.
- *
- * ⚠ THE OLD VERSION OPENED CLOSED. It showed a phone, a row of six words and a
- * button labelled "Look underneath the visit", and everything worth reading was
- * behind that button. An engineer with ninety seconds saw a screenshot and a
- * paragraph. The walkthrough now starts open on the first stop; there is
- * nothing to unlock.
- *
- * The signature interaction is the second control, not the first: PULL A
- * SERVICE OUT. One stop on the route goes amber and dashed, the outcome of
- * that failure is stated, and the other five stops stay exactly as they were.
- * That is the whole architectural claim rendered as a picture — a government
- * service being down is a local event, not the end of the visit.
- *
- * Every string on this surface comes from content/worlds.ts, which was written
- * off the eGovMed backend. Nothing here calls anything: no government API, no
- * network request, no patient data. The note at the foot says so.
- * ======================================================================== */
+const screens = [
+  ["screen-home", "Patient home"],
+  ["intake", "Symptom entry"],
+  ["consent", "Consent to verify identity"],
+  ["appointment", "Selecting a time slot"],
+  ["confirmation", "Appointment reference"],
+  ["payment", "Payment confirmation"],
+];
 
 export default function PatientSystem() {
   const [stage, setStage] = useState(0);
   const [pulled, setPulled] = useState(false);
   const active = patientStages[stage];
+  const [screen, label] = screens[stage];
 
   return (
     <section className="visit" aria-label="What one visit crosses" id="s01">
       <div className="visit-top">
         <figure className="visit-device">
-          <div className="visit-screen">
+          <div className={"visit-screen" + (stage ? " original-screen" : "")}>
             <Image
-              src="/work/egovmed/demo-home.webp"
-              alt="The signed-in eGovMed home screen: a greeting by name, a Start a visit card, and tiles for records, payments, reports and messages."
+              key={screen}
+              src={"/work/egovmed/" + screen + ".webp"}
+              alt={"eGovMed · " + label}
               fill
               sizes="(min-width: 768px) 280px, 220px"
               className="object-contain"
+              unoptimized
             />
           </div>
-          <figcaption className="u-meta">
-            The actual product, signed in
+          <figcaption className="u-meta" aria-live="polite">
+            {label}
           </figcaption>
         </figure>
 
         <div className="visit-body">
           <p className="u-meta visit-kicker">
-            One visit &middot; six stops &middot; eight services
+            Sample visit · six steps · eight services
           </p>
-          <h2>A screen is the small part.</h2>
+          <h2>From sign-in to payment</h2>
 
           {/* The route. Selecting a stop is the primary control; the current
               failure state is drawn on the route rather than described. */}
@@ -82,12 +74,12 @@ export default function PatientSystem() {
             ))}
           </ol>
 
-          <div className="visit-detail" aria-live="polite">
+          <div className="visit-detail" key={stage} aria-live="polite">
             <p className="u-meta visit-service">{active.service}</p>
             <p className="visit-sees">{active.sees}</p>
 
             <div className="visit-decision">
-              <span className="u-meta">The implementation decision</span>
+              <span className="u-meta">How it works</span>
               <p>{active.decision}</p>
               <code>{active.path}</code>
             </div>
@@ -100,8 +92,8 @@ export default function PatientSystem() {
                 aria-expanded={pulled}
               >
                 {pulled
-                  ? "Put the service back"
-                  : `Pull this service out: ${active.failure}`}
+                  ? "Restore service"
+                  : `Test failure · ${active.failure}`}
               </button>
 
               {pulled ? (
@@ -112,12 +104,6 @@ export default function PatientSystem() {
               ) : null}
             </div>
           </div>
-
-          <p className="visit-note">
-            An explanation of the architecture, drawn from the eGovMed backend.
-            No patient data is entered and no government service is called from
-            this page.
-          </p>
         </div>
       </div>
     </section>

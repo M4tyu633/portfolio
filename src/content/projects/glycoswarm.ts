@@ -35,7 +35,7 @@ export const glycoswarm: Project = {
     demo: "https://glycoswarm-demo.vercel.app",
   },
   linkLabels: {
-    demo: "Open the preserved demo",
+    demo: "Explore GlycoSwarm",
   },
   facts: [
     {

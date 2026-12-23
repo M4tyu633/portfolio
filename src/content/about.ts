@@ -7,7 +7,7 @@ import type { LabEntry } from "./types";
 export const about = {
   paragraphs: [
     "At PC Express, I work with people who plan posts, review store reports and manage products. A lot of my work starts with a spreadsheet. I ask which parts take the longest and what mistakes are hardest to catch, then build a tool around the answers.",
-    "As an NVIDIA Campus Ambassador, I teach students how to run AI models on their own machines. I also build local AI applications for businesses, from document search to review tools that let a staff member check the model’s suggestions.",
+    "As an NVIDIA Campus Ambassador, I build local AI applications across a range of GeForce RTX GPUs and tailor talks and demos to different audiences.",
     "Before computer science, I spent three years in competitive debate. I still enjoy the part where someone asks a question I hadn’t thought of. It’s one reason I like presenting the software I build.",
   ],
   portrait: {
@@ -80,14 +80,14 @@ export const timeline: {
   },
   {
     period: "2026",
-    role: "Lead developer",
-    org: "Gear Up NCR Esports Game Dev Challenge",
-    note: "Grand Champion, and the region's entry at the national finals.",
+    role: "Sole developer",
+    org: "Tumbang Preso",
+    note: "Grand Champion, Gear Up NCR Esports Game Dev Challenge 2026.",
   },
   {
     period: "2026",
     role: "Full-stack developer · service integrations",
-    org: "eGov Hackathon PH",
+    org: "eGovMed",
     note: "Grand Champion, eGov Hackathon PH 2026.",
   },
   {
