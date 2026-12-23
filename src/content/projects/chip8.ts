@@ -22,7 +22,7 @@ export const chip8: Project = {
   outcome: "106 assertions · runs in this browser",
   media: {
     // A capture of the deployed debugger, mid-frame, running Brix.
-    src: "/work/chip8/arcade.webp",
+    src: "/work/chip8/cartridges.webp",
     alt: "The actual redesigned CHIP-8 micro arcade running Brix with the debugger tucked away.",
   },
   built: [
@@ -108,10 +108,10 @@ export const chip8: Project = {
       blocks: [
         {
           kind: "image",
-          src: "/work/chip8/inspection.webp",
+          src: "/work/chip8/inspector.webp",
           alt: "The emulator in inspection mode, with Brix instructions, registers and memory.",
           caption:
-            "Inspect machine opens the running C++ state. Return to game hides it again.",
+            "Inspect machine opens the running C++ state. Play view hides it again.",
         },
         {
           kind: "p",

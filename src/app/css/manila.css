@@ -529,35 +529,6 @@ body[data-world="index"][data-world] {
   transition: transform 0.5s cubic-bezier(0.16, 0.8, 0.4, 1);
   height: auto;
 }
-.ml-khan {
-  background:
-    radial-gradient(ellipse at 90% 90%, #0bdec0, transparent 64%),
-    linear-gradient(120deg, #02474b, #108981);
-}
-.ml-khan:before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: repeating-radial-gradient(
-    ellipse at -12% 114%,
-    transparent 0 17px,
-    #ffffff26 18px,
-    transparent 19px 26px
-  );
-  mask-image: linear-gradient(90deg, black, transparent);
-}
-.ml-khan img:first-child {
-  width: 45%;
-  top: 14%;
-  left: 27.5%;
-}
-.ml-khan img:last-child {
-  width: 82%;
-  left: 9%;
-  top: 39%;
-  border-radius: 6px;
-  box-shadow: 0 11px 25px #00223888;
-}
 .ml-gov {
   background: linear-gradient(128deg, #3b80fe, #1444bc 54%, #011969);
 }
@@ -603,9 +574,6 @@ body[data-world="index"][data-world] {
   top: 33%;
   filter: drop-shadow(0 8px 12px #150c07a1);
   transform: rotate(-5deg);
-}
-.ml-project:hover .ml-khan img:last-child {
-  transform: translateY(-5%);
 }
 .ml-project:hover .ml-gov img:first-child {
   transform: translateY(-4%) rotate(-10deg);
@@ -1417,7 +1385,6 @@ body .ml-profile figcaption {
   .ml-project:hover .ml-gov img:last-child {
     transform: rotate(8deg);
   }
-  .ml-project:hover .ml-khan img:last-child,
   .ml-project:hover :is(.ml-tump, .ml-screen) img:first-child,
   .ml-button:hover,
   .ml-button:hover svg,

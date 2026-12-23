@@ -198,8 +198,8 @@ export const entrances: Entrance[] = [
     coverFit: "contain",
     media: {
       kind: "image",
-      src: "/work/glycoswarm/home.webp",
-      alt: "The GlycoSwarm evidence graph: one sample feeding four parallel specialists into a synthesis stage.",
+      src: "/work/glycoswarm/atlas.webp",
+      alt: "GlycoSwarm shows the lab measurements for a sample case and the four specialist results.",
       fit: "contain",
     },
   },
@@ -216,7 +216,7 @@ export const entrances: Entrance[] = [
     coverFit: "contain",
     media: {
       kind: "image",
-      src: "/work/chip8/debugger.webp",
+      src: "/work/chip8/inspector.webp",
       alt: "The CHIP-8 visual debugger: framebuffer, registers, disassembly and memory.",
     },
   },
@@ -245,7 +245,7 @@ export const entrances: Entrance[] = [
     coverFit: "contain",
     media: {
       kind: "image",
-      src: "/work/knee-mri/station.webp",
+      src: "/work/knee-mri/viewer.webp",
       alt: "The Knee MRI reading station: a large sagittal preview, series navigation, and held-out scores beside the radiologist's annotations.",
       fit: "contain",
     },
@@ -263,7 +263,7 @@ export const entrances: Entrance[] = [
     coverFit: "contain",
     media: {
       kind: "image",
-      src: "/work/heart/station.webp",
+      src: "/work/heart/simulator.webp",
       alt: "CardioSense showing real UCI inputs, signed Logistic Regression contributions and the locally computed model probability.",
       fit: "contain",
     },

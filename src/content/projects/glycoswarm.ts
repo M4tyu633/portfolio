@@ -15,8 +15,8 @@ export const glycoswarm: Project = {
   did: "Lead developer. I designed the graph.",
   outcome: "AMD Developer Hackathon · Track 3",
   media: {
-    src: "/work/glycoswarm/workspace.webp",
-    alt: "The new GlycoSwarm demo workspace: sample patient inputs, the original interactive anatomy map, four specialists, and an explicitly labeled demo index.",
+    src: "/work/glycoswarm/atlas.webp",
+    alt: "GlycoSwarm shows sample measurements, a rotatable body map and four specialists with their demo indices.",
   },
   built: [
     "LangGraph",

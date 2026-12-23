@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#1452F0" />
-    <title>eGovMed</title>
+    <title>eGovMed · Interactive demo</title>
     <!-- The O-mark from the logo, masked to its circle. The full wordmark is ~4.5:1 and would be
          an unreadable smudge at 16px, so the tab icon uses the ring on its own. -->
     <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
@@ -18,8 +18,29 @@
     />
     <script type="module" crossorigin src="./assets/index-OlrITmSl.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-Beeytrf9.css">
+    <link rel="stylesheet" href="./showcase.css">
   </head>
   <body>
-    <div id="root"></div>
+    <div class="showcase">
+      <section class="introduction" aria-labelledby="demo-title">
+        <a href="/work/egovmed"><span aria-hidden="true">←</span> Back to the project</a>
+        <div class="demo-guide">
+          <div class="champion">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v5c0 10-12 10-12 0ZM6 5H2q0 6 5 6m11-6h4q0 6-5 6M12 16v4m-5 1h10"/></svg>
+            Grand Champion <span>eGov Hackathon PH 2026</span>
+          </div>
+          <h1 id="demo-title">eGov<span>Med</span></h1>
+          <p>Follow one patient from their first symptoms to a booked clinic visit.</p>
+          <ol>
+            <li>Open the sample profile.</li>
+            <li>Try a symptom check.</li>
+            <li>Choose a clinic and book a visit.</li>
+          </ol>
+        </div>
+      </section>
+      <div class="demo-stage">
+        <div id="root"></div>
+      </div>
+    </div>
   </body>
 </html>

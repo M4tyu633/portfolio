@@ -1,3 +1,16 @@
+# Interactive demos and portfolio media, December 23, 2026
+
+The editorial pass below is the baseline. Keep the Manila homepage, role descriptions, award wording and one-page résumé. Screenshots in the case studies now come from the deployed apps. The original Tumbang Preso game and eGovMed application source are unchanged.
+
+- CardioSense (heart-disease-prediction 62675be) at https://cardiosense-app.vercel.app/ shows a live model dial, signed contributions that focus the corresponding input and the three-model comparison. It still uses the original browser model and data.
+- Knee MRI Reader (knee-web 9198fe4, master) at https://knee-mri-reader.vercel.app/ supports two-series comparison, pan, zoom, contrast and a report view. Opening a local file and requesting inference are separate actions. Browser tests covered the 58 sample studies and rejected invalid input. They did not submit patient data.
+- CHIP-8 (chip8 153e33f) at https://chip8-debugger.vercel.app/ and /chip8/index.html share the same Emscripten build. When updating, sync index.html, index.js, index.data, index.wasm, arcade.css, arcade.js and the existing JetBrains Mono font and license from build-web. The embedded version sizes itself to the console. The Code and Registers views use the live C++ state. The shell relies on the exported HEAPF32 view for Raylib.
+- Khanpanion (KhanAcademy-Backtrack/KhanAcademy-Backtrack-Demo 22bf5fc) at https://khanpanion.vercel.app/ opens on the illustrated study desk. The learner home includes three shortcuts drawn from actual lessons with videos. This release used a clean checkout of upstream main, leaving the separate backtrack checkout alone.
+- GlycoSwarm (glycoswarm-demo 8e9828b) at https://glycoswarm-demo.vercel.app/ draws a procedural 3D schematic or an interactive 2D fallback with the same specialist positions. The sample calculations, missing-evidence behavior and original archive remain intact.
+- The portfolio serves the original eGovMed simulation at /demos/egovmed/index.html. Desktop framing uses showcase.css and sun.svg. The offline banner, sample profile and app bundle remain intact.
+
+---
+
 # Editorial pass and résumé, December 23, 2026
 
 The owner approved a full wording and formatting pass over every page, plus a new one-page résumé. The visual design is unchanged. Four scoped fixes sit at the end of src/app/css/exhibits.css: the Tumbang Preso gutters, the footer alignment on project and award pages, the CHIP-8 list numerals and the file name column in the eGovMed table.

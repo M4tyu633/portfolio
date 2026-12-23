@@ -1736,18 +1736,135 @@ body[data-world="index"] {
 }
 
 #main .machine-console[data-running="true"] .machine-viewport {
-  height: 900px;
+  height: var(--arcade-height, 900px);
   min-height: 0;
 }
 #main .machine-console[data-running="false"] .machine-viewport {
-  height: clamp(400px, 56vw, 700px);
+  height: auto;
+  aspect-ratio: 1400 / 924;
+  min-height: 0;
 }
-@media (max-width: 600px) {
-  #main .machine-console[data-running="true"] .machine-viewport {
-    height: 820px;
+#main .machine-boot {
+  padding: 0 12px clamp(20px, 3vw, 42px);
+  justify-content: flex-end;
+  gap: 12px;
+}
+#main .machine-boot picture::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    #0c090aff,
+    #0c090adb 14%,
+    transparent 52%
+  );
+}
+#main .machine-boot > .u-meta {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  min-height: 48px;
+  padding: 13px 24px;
+  color: #271611;
+  background: #ffc268;
+  box-shadow: 0 4px #a55127;
+  border: 0;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 750;
+  letter-spacing: 0.025em;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+#main .machine-boot > .u-meta::before {
+  content: "";
+  width: 0;
+  height: 0;
+  border: 7px solid transparent;
+  border-left: 11px solid currentColor;
+  border-right: 0;
+}
+#main .machine-boot:hover > .u-meta {
+  background: #ffda90;
+  transform: translateY(-2px);
+}
+#main .machine-boot:focus-visible {
+  outline: 3px solid #ffca73;
+  outline-offset: -4px;
+}
+#main .machine-boot .machine-boot-note {
+  background: none;
+  padding: 0;
+  color: #fff3e1;
+}
+#main .machine-console .machine-links {
+  gap: 14px;
+  line-height: 1.3;
+}
+@media (max-width: 700px) {
+  #main .machine-console[data-running="false"] .machine-viewport {
+    aspect-ratio: 435/580;
+  }
+  #main .machine-boot picture::after {
+    background: linear-gradient(
+      to top,
+      #0c090aff,
+      #0c090ade 23%,
+      transparent 56%
+    );
+  }
+  #main .machine-console .machine-links {
+    font-size: 13px;
   }
 }
 
+#main .machine-console {
+  background: #181419;
+  border-color: #51453e;
+  border-radius: 14px;
+  overflow: hidden;
+  color: #fff3db;
+}
+#main .machine-links {
+  background: #221e22;
+  color: #ffc268;
+  border-color: #51453e;
+}
+#main .machine-links a {
+  color: inherit;
+}
+#main .machine-links a:hover {
+  text-decoration: underline;
+}
+#main .machine-help {
+  border-top: 1px solid #51453e;
+  color: #f3e4d5;
+}
+#main .machine-help summary {
+  padding: 14px 16px;
+  cursor: pointer;
+  font-size: 14px;
+}
+#main .machine-help summary:hover {
+  color: #ffc268;
+}
+@media (min-width: 701px) {
+  #main .machine-boot {
+    padding: 0 22.5% 3% 0;
+    justify-content: center;
+  }
+  #main .machine-boot picture::after {
+    background: linear-gradient(
+      to bottom,
+      #0d090849,
+      #0d0908b0 42%,
+      #0d09084a 70%,
+      #0d090886
+    );
+  }
+}
 .demo-preview {
   padding: 55px clamp(20px, 5vw, 80px);
   display: grid;

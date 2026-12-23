@@ -11,24 +11,6 @@ function Poster({ slug, image }: { slug: string; image?: string }) {
         <Image src={image} alt="" fill sizes={sizes} />
       </div>
     );
-  if (slug === "khanpanion")
-    return (
-      <div className="ml-poster ml-khan">
-        <Image
-          src="/work/khanpanion/logo-reverse.svg"
-          alt=""
-          width={329}
-          height={64}
-        />
-        <Image
-          src="/work/khanpanion/explore.jpg"
-          alt=""
-          width={1440}
-          height={900}
-          sizes={sizes}
-        />
-      </div>
-    );
   if (slug === "egovmed")
     return (
       <div className="ml-poster ml-gov">
@@ -63,7 +45,7 @@ export default function GalleryProjects({ all = false }: { all?: boolean }) {
     <div className="ml-projects">
       {projectNotes.slice(0, all ? projectNotes.length : 3).map((project) => (
         <article
-          className={project.image ? "ml-project ml-extra" : "ml-project"}
+          className={project.credit ? "ml-project" : "ml-project ml-extra"}
           key={project.slug}
         >
           <Poster slug={project.slug} image={project.image} />

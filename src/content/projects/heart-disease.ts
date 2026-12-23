@@ -12,7 +12,7 @@ export const heartDisease: Project = {
   did: "Data preparation, model comparison, and the browser risk instrument.",
   outcome: "0.919 holdout AUC · Random Forest recall 89.2%",
   media: {
-    src: "/work/heart/instrument.webp",
+    src: "/work/heart/simulator.webp",
     alt: "CardioSense showing real UCI inputs, signed Logistic Regression contributions and the locally computed model probability.",
   },
   built: ["Python", "scikit-learn", "pandas", "Next.js", "TypeScript"],
@@ -97,7 +97,7 @@ export const heartDisease: Project = {
       blocks: [
         {
           kind: "image",
-          src: "/work/heart/contributions.webp",
+          src: "/work/heart/simulator.webp",
           alt: "The contribution of each input to the score for one CardioSense record.",
           caption: "One record from the UCI dataset.",
         },

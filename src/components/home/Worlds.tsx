@@ -354,7 +354,7 @@ export function GlycoWorld({ project }: { project: Project }) {
       className="bg-ground text-ink gs-room scroll-mt-[4.25rem]"
     >
       {/* The instrument's own screen. */}
-      <RoomPlate src="/work/glycoswarm/home.webp" />
+      <RoomPlate src="/work/glycoswarm/atlas.webp" />
       <RoomHead project={project} />
 
       <div className="gs-top">
@@ -400,7 +400,7 @@ export function Chip8World({ project }: { project: Project }) {
       className="bg-ground text-ink c8-room scroll-mt-[4.25rem]"
     >
       {/* The debugger, running. */}
-      <RoomPlate src="/work/chip8/debugger.webp" />
+      <RoomPlate src="/work/chip8/inspector.webp" />
       <RoomHead project={project} />
 
       <div className="c8-top">

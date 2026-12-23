@@ -22,7 +22,7 @@ export const kneeMri: Project = {
   outcome: "0.843 macro AUC, strict out-of-fold",
   media: {
     // A capture of the deployed reading station. See scripts/capture-live.sh.
-    src: "/work/knee-mri/reading-room.webp",
+    src: "/work/knee-mri/viewer.webp",
     alt: "The redesigned Knee MRI station: a large sagittal preview, series navigation and held-out scores beside radiologist annotations.",
   },
   built: ["PyTorch", "DINOv2", "ONNX Runtime", "Next.js", "React"],
@@ -164,7 +164,7 @@ export const kneeMri: Project = {
         },
         {
           kind: "image",
-          src: "/work/knee-mri/reading-room.webp",
+          src: "/work/knee-mri/viewer.webp",
           alt: "The viewer with a scan preview, series navigation and a score for each finding.",
           caption: "The viewer, with the 12 scores on the right.",
         },

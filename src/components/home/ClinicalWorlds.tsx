@@ -13,7 +13,7 @@ export function KneeWorld({ project }: { project: Project }) {
       aria-labelledby="w05-title"
     >
       {/* The reading station itself, as the room it is read in. */}
-      <RoomPlate src="/work/knee-mri/station.webp" />
+      <RoomPlate src="/work/knee-mri/viewer.webp" />
       <div className="room-head">
         <span className="u-meta">05 / Knee MRI Reader</span>
         <span className="u-meta">ML · Imaging · 2026</span>
@@ -77,7 +77,7 @@ export function CardioWorld({ project }: { project: Project }) {
       aria-labelledby="w06-title"
     >
       {/* The browser instrument, as the room's ground. */}
-      <RoomPlate src="/work/heart/station.webp" />
+      <RoomPlate src="/work/heart/simulator.webp" />
       <div className="room-head">
         <span className="u-meta">06 / CardioSense</span>
         <span className="u-meta">ML · Risk attribution · 2025</span>
