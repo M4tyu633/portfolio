@@ -1,140 +1,264 @@
-"""Build the one-page portfolio resume with ReportLab and Liberation Sans.
+"""Build the one-page Harvard-style resume as an editable Word file and its PDF.
 
-Run python scripts/build-resume.py, inspect the PDF and copy the approved file
-into public/. Use --fonts for a nonstandard Liberation Sans installation.
+    python scripts/build-resume.py [--output artifacts/resume]
+
+Edit the text in RESUME below, run the script and look at the PDF before
+copying it to public/Matthew_Labrador_Resume.pdf. The Word file uses named
+styles, tab stops and a real bulleted list, so it can also be edited by hand.
+The PDF is exported by Microsoft Word (Windows only).
 """
+
 from argparse import ArgumentParser
 from pathlib import Path
-from reportlab.lib.colors import HexColor
-from reportlab.lib.pagesizes import letter
-from reportlab.lib.utils import simpleSplit
-from reportlab.pdfbase import pdfmetrics
-from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.pdfgen import canvas
+import subprocess
+
+from docx import Document
+from docx.enum.style import WD_STYLE_TYPE
+from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_LINE_SPACING, WD_TAB_ALIGNMENT
+from docx.opc.constants import RELATIONSHIP_TYPE
+from docx.oxml import OxmlElement
+from docx.oxml.ns import qn
+from docx.shared import Pt, RGBColor
 
 ROOT = Path(__file__).resolve().parents[1]
-parser = ArgumentParser()
-parser.add_argument("--output", type=Path, default=ROOT / "artifacts/Matthew_Labrador_Resume.pdf")
-parser.add_argument("--fonts", type=Path)
-args = parser.parse_args()
-dirs = [Path("C:/Windows/Fonts"), Path("/usr/share/fonts/truetype/liberation2"),
-        Path("/usr/share/fonts/truetype/liberation"), Path("/Library/Fonts")]
-fonts = args.fonts or next((d for d in dirs if (d / "LiberationSans-Regular.ttf").exists()), None)
-if not fonts:
-    parser.error("Pass --fonts with a directory containing LiberationSans-Regular.ttf and LiberationSans-Bold.ttf.")
-for face, style in [("Body", "Regular"), ("Heavy", "Bold")]:
-    pdfmetrics.registerFont(TTFont(face, str(fonts / f"LiberationSans-{style}.ttf")))
+SITE = "https://matthewlabrador.vercel.app"
+NAME = "Matthew Emmanuel T. Labrador"
+FONT = "Times New Roman"
+MARGIN, WIDTH = 54, 504  # points: 0.75 inch margins on US Letter
 
-args.output.parent.mkdir(parents=True, exist_ok=True)
-c = canvas.Canvas(str(args.output), pagesize=letter, invariant=True)
-c.setTitle("Matthew Emmanuel T. Labrador | Software Engineering")
-c.setAuthor("Matthew Emmanuel T. Labrador")
-W, H = letter
-L, R = 38, W - 38
-ink, body, blue, muted = "#141A32", "#283244", "#1E497C", "#46576F"
-url = "https://matthewlabrador.vercel.app"
-y = H - 50
+CONTACT = [
+    [("Manila, Philippines", None), ("matthewtlabrador@gmail.com", "mailto:matthewtlabrador@gmail.com")],
+    [
+        ("matthewlabrador.vercel.app", SITE),
+        ("linkedin.com/in/m4tyuuu1", "https://www.linkedin.com/in/m4tyuuu1/"),
+        ("github.com/M4tyu633", "https://github.com/M4tyu633"),
+    ],
+]
 
-def write(x, s, size=10.3, font="Body", color=body, link=None, right=False):
-    width = pdfmetrics.stringWidth(s, font, size)
-    if right:
-        x -= width
-    assert x+width <= R+0.2, s
-    c.setFillColor(HexColor(color))
-    c.setFont(font, size)
-    c.drawString(x, y, s)
-    if link:
-        c.linkURL(link, (x, y-2, x+width, y+size), relative=0, thickness=0)
-    return x + width
+# Section -> entries of (name, role, date, link, lines). A line starting with
+# "-" is a bullet. **Double asterisks** set bold text.
+RESUME = {
+    "Education": [
+        ("University of the Philippines Manila", "BS in Computer Science", "Expected May 2029", None, [
+            "University Scholar and DOST Undergraduate Scholar. Cumulative GWA of 1.0375 (1.0 is the highest grade).",
+        ]),
+        ("PAREF Southridge School", None, "May 2025", None, [
+            "Class Valedictorian, Gold Medalist and Math Team Captain. Quarterfinalist, Ateneo Peace Debate.",
+        ]),
+    ],
+    "Experience": [
+        ("PC Express", "Junior Software Engineer (Intern)", "October 2026 – Present", None, [
+            "- Build internal tools for several departments, including accounting parsers, a social media scheduler with spreadsheet imports and sales dashboards that separate missing reports from zero sales.",
+            "- Set up internal document search with Ollama and retrieval-augmented generation (RAG) on local hardware.",
+            "- Created an AI tool that reviews campaign materials and store photos, then drafts feedback for staff approval.",
+            "- Design and implement Shopify storefront features for mobile navigation, search filters and the PC builder. Prototyped product recommendations based on shopper budget and cart contents.",
+        ]),
+        ("NVIDIA Philippines", "Campus Ambassador", "October 2026 – Present", None, [
+            "- Develop local AI applications and adapt them to different use cases and a range of GeForce RTX GPUs.",
+            "- Lead talks, workshops and live demos on local AI, tailored to each audience’s technical background.",
+        ]),
+    ],
+    "Selected Projects": [
+        ("Khanpanion", "Team Lead and Developer", "2026", SITE + "/work/khanpanion", [
+            "- **Grand Champion**, Khan Academy Education Impact Challenge 2026, with a ₱200,000 team grand prize.",
+            "- Engineered a TypeScript learning engine that traces mistakes to prerequisite skills and requires two unassisted correct answers to new problems before recording progress.",
+        ]),
+        ("eGovMed", "Full-Stack Developer", "2026", SITE + "/work/egovmed", [
+            "- **Grand Champion**, eGov Hackathon PH 2026. Presented the live demo to the judges.",
+            "- Integrated eight government services into a React and Express app for patient sign-in, symptom assessment, booking and payment, with a sample mode that keeps the app usable when a service is offline.",
+        ]),
+        ("Tumbang Preso", "Sole Developer, BH Studios", "2026", SITE + "/work/tumbang-preso", [
+            "- **Grand Champion**, Gear Up NCR Esports Game Dev Challenge 2026. Selected to represent NCR at nationals.",
+            "- Programmed a four-player online game in five days with Godot and ENet. Deployed dedicated Linux servers with join codes for matches between players on different networks.",
+            "- Replaced engine collision callbacks with host-side distance checks after they missed 16 of 36 test contacts.",
+        ]),
+        ("Knee MRI Reader", "Machine Learning Project", "2026", SITE + "/work/knee-mri-reader", [
+            "- Trained a PyTorch ensemble on 4,407 MRI studies to score 12 findings and built a web viewer for comparing its scores with radiology reports. Measured 0.843 macro AUC, strict out-of-fold, on 58 expert-labeled studies.",
+        ]),
+    ],
+    "Technical Skills": [
+        ("Languages", "TypeScript, JavaScript, Python, SQL, C++, C, GDScript, Liquid"),
+        ("Web and Data", "React, Next.js, Node.js, Express, FastAPI, PostgreSQL, Redis, Shopify"),
+        ("AI and Systems", "PyTorch, scikit-learn, ONNX, LangGraph, Ollama, Godot, Linux, Git"),
+        ("Certifications", "AMD Multiagent Systems Deployment, CS50 Introduction to Computer Science"),
+    ],
+}
 
-def section(s):
-    global y
-    y -= 8
-    x = write(L, s.upper(), 10.6, "Heavy", blue)
-    c.setStrokeColor(HexColor("#B5C3D6"))
-    c.setLineWidth(.55)
-    c.line(x+12, y+3.5, R, y+3.5)
-    y -= 19
 
-def job(org, role, date, path=None):
-    global y
-    x = write(L, org, 11.6, "Heavy", blue if path else ink, url+path if path else None)
-    write(x+6, " /  "+role, 10.65, "Heavy", ink)
-    write(R, date, 9.7, color=muted, right=True)
-    y -= 15
+def set_font(style, size, bold=False, italic=False):
+    style.font.name, style.font.size = FONT, Pt(size)
+    style.font.bold, style.font.italic = bold, italic
+    style.font.color.rgb = RGBColor(0, 0, 0)
+    fonts = style.element.get_or_add_rPr().get_or_add_rFonts()
+    for key in list(fonts.attrib):
+        if "Theme" in key:
+            del fonts.attrib[key]
+    for key in ("ascii", "hAnsi", "cs", "eastAsia"):
+        fonts.set(qn("w:" + key), FONT)
 
-def bullet(s):
-    global y
-    write(L+1, "•", 10.6, "Heavy", blue)
-    for line in simpleSplit(s, "Body", 10.3, R-L-14):
-        write(L+13, line)
-        y -= 13.25
-    y -= 3
 
-def gap(n=6):
-    global y
-    y -= n
+def spacing(style, before=0, after=0, line=13.0, keep=False):
+    p = style.paragraph_format
+    p.space_before, p.space_after = Pt(before), Pt(after)
+    p.line_spacing_rule, p.line_spacing = WD_LINE_SPACING.EXACTLY, Pt(line)
+    p.keep_with_next, p.widow_control = keep, True
 
-def skill(name, tools):
-    global y
-    write(L, name, 10.15, "Heavy", ink)
-    write(L+103, tools, 10.15)
-    y -= 14.4
 
-write(L, "Matthew Emmanuel T. Labrador", 23, "Heavy", ink)
-write(R, "Manila, Philippines", 10, color=muted, right=True)
-gap(19)
-email = "matthewtlabrador@gmail.com"
-links = [(email, "mailto:"+email), ("matthewlabrador.vercel.app",url),
-         ("linkedin.com/in/m4tyuuu1", "https://www.linkedin.com/in/m4tyuuu1/"),
-         ("github.com/M4tyu633", "https://github.com/M4tyu633")]
-x = L
-for i, (label, target) in enumerate(links):
-    if i:
-        x = write(x, "    |    ", 9.5, color="#A0ACC0")
-    x = write(x, label, 9.35, color=blue, link=target)
-gap(21)
+def make_styles(doc, size, line, gap):
+    styles = doc.styles
+    set_font(styles["Normal"], size)
+    spacing(styles["Normal"], line=line)
 
-section("Experience")
-job("PC Express", "Junior Software Engineer (Intern)", "Oct 2026 – Present")
-bullet("Write accounting data parsers and build dashboards for product teams. Added checks that distinguish missing store reports from zero sales before rankings update.")
-bullet("Built a shared social media scheduler in React and TypeScript with spreadsheet imports, monthly posting rules and offline editing.")
-bullet("Run models locally with Ollama and use retrieval-augmented generation (RAG) for internal document search. Built a review tool that checks campaign images and drafts feedback for staff approval.")
-bullet("Develop Shopify storefront features for mobile navigation, search and PC configuration. Prototyped product recommendations based on shopper budgets and cart contents.")
-gap()
-job("NVIDIA Philippines", "Campus Ambassador", "Oct 2026 – Present")
-bullet("Build local AI applications on GeForce RTX 5090 GPUs and lead campus talks and workshops on running models on personal hardware.")
-gap(3)
-section("Selected projects")
-job("Khanpanion", "Team Lead and Developer", "2026", "/work/khanpanion")
-bullet("Built a Next.js and TypeScript learning engine that traces mistakes to prerequisite skills and generates fresh questions to test independent understanding.")
-bullet("Grand Champion, Khan Academy Education Impact Challenge 2026. Our team received a PHP 200,000 prize.")
-gap()
-job("eGovMed", "Full-Stack Developer", "2026", "/work/egovmed")
-bullet("Connected eight Philippine government services through React and Express for patient sign-in, assessment, appointment booking and payment. Added offline adapters for demonstrations.")
-bullet("Presented the patient workflow to the judges. Our team won Grand Champion at eGov Hackathon PH 2026.")
-gap()
-job("Tumbang Preso", "Sole Developer, BH Studios", "2026", "/work/tumbang-preso")
-bullet("Built a four-player online game in five days using Godot and ENet. Deployed dedicated Linux servers with join codes so players on different networks could play together.")
-bullet("Grand Champion, Gear Up NCR Esports Game Dev Challenge. Selected to represent NCR at the national finals.")
-gap()
-job("Knee MRI Reader", "Machine Learning Developer", "2026", "/work/knee-mri-reader")
-bullet("Built a PyTorch pipeline and web viewer for 12 knee findings across 4,407 MRI studies. The model achieved a strict out-of-fold macro AUC of 0.843.")
-gap(3)
-section("Education")
-job("University of the Philippines Manila", "BS Computer Science", "Expected May 2029")
-write(L, "University Scholar  ·  DOST Undergraduate Scholar  ·  Cumulative GWA 1.0375 (1.0 is highest)")
-gap(19)
-job("PAREF Southridge School", "Class Valedictorian and Gold Medalist", "May 2025")
-write(L, "Math team captain  ·  Competitive debater and quarterfinalist at the Ateneo Peace Debate")
-gap(19)
-section("Technical skills")
-skill("Languages", "TypeScript, JavaScript, Python, SQL, C, C++, GDScript and Liquid")
-skill("Web and data", "React, Next.js, Node.js, Express, FastAPI, PostgreSQL, Redis and Shopify")
-skill("AI and systems", "PyTorch, ONNX, LangGraph, Ollama, RAG, Godot, Linux and Git")
-skill("Certifications", "AMD Multiagent Systems Deployment and CS50 Introduction to Computer Science")
-print(f"Bottom margin: {y + 12:.1f} pt")
-if y < 15:
-    raise ValueError("Content overflows the single-page layout")
-c.showPage()
-c.save()
+    title = styles["Title"]
+    set_font(title, 18, bold=True)
+    spacing(title, after=2, line=22, keep=True)
+    title.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    for border in title.element.xpath("./w:pPr/w:pBdr"):
+        border.getparent().remove(border)
+
+    def add(name, base="Normal"):
+        s = styles.add_style(name, WD_STYLE_TYPE.PARAGRAPH)
+        s.base_style, s.quick_style = styles[base], True
+        return s
+
+    contact = add("Contact")
+    spacing(contact, line=line)
+    contact.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.CENTER
+
+    head = styles["Heading 1"]
+    set_font(head, 11.5, bold=True)
+    spacing(head, before=gap + 3, after=3.5, line=14, keep=True)
+    head.font.all_caps = True
+    border = OxmlElement("w:pBdr")
+    rule = OxmlElement("w:bottom")
+    for key, value in dict(val="single", sz="6", space="1", color="000000").items():
+        rule.set(qn("w:" + key), value)
+    border.append(rule)
+    head.element.get_or_add_pPr().insert_element_before(
+        border, "w:shd", "w:tabs", "w:spacing", "w:ind", "w:jc", "w:outlineLvl"
+    )
+
+    entry = add("Entry")
+    spacing(entry, before=gap, line=line, keep=True)
+    entry.paragraph_format.tab_stops.add_tab_stop(Pt(WIDTH), WD_TAB_ALIGNMENT.RIGHT)
+    spacing(add("Detail"), line=line)
+
+    bullet = styles["List Bullet"]
+    set_font(bullet, size)
+    spacing(bullet, after=0.75, line=line)
+    bullet.paragraph_format.left_indent = Pt(14)
+    bullet.paragraph_format.first_line_indent = Pt(-11)
+    bullet.paragraph_format.tab_stops.add_tab_stop(Pt(14))
+
+    skill = add("Skill")
+    spacing(skill, line=line)
+    skill.paragraph_format.left_indent = Pt(92)
+    skill.paragraph_format.first_line_indent = Pt(-92)
+    skill.paragraph_format.tab_stops.add_tab_stop(Pt(92))
+
+
+def link(paragraph, text, url, bold=None):
+    run = paragraph.add_run(text)
+    run.bold = bold
+    if url:
+        node = OxmlElement("w:hyperlink")
+        node.set(qn("r:id"), paragraph.part.relate_to(url, RELATIONSHIP_TYPE.HYPERLINK, is_external=True))
+        run._r.addprevious(node)
+        node.append(run._r)
+
+
+def rich(paragraph, text):
+    for i, part in enumerate(text.split("**")):
+        if part:
+            paragraph.add_run(part).bold = True if i % 2 else None
+
+
+def build(path, size, line, gap):
+    doc = Document()
+    page = doc.sections[0]
+    page.page_width, page.page_height = Pt(612), Pt(792)
+    page.left_margin = page.right_margin = Pt(MARGIN)
+    page.top_margin = page.bottom_margin = Pt(46)
+    make_styles(doc, size, line, gap)
+
+    info = doc.core_properties
+    info.title, info.author, info.last_modified_by = f"{NAME} – Résumé", NAME, NAME
+    info.subject, info.comments, info.keywords = "Software engineering résumé", "", ""
+    info.language = "en-US"
+
+    doc.add_paragraph(NAME, style="Title")
+    for row in CONTACT:
+        p = doc.add_paragraph(style="Contact")
+        for i, (text, url) in enumerate(row):
+            if i:
+                p.add_run("  |  ")
+            link(p, text, url)
+
+    for section, entries in RESUME.items():
+        doc.add_paragraph(section, style="Heading 1")
+        for n, entry in enumerate(entries):
+            if section == "Technical Skills":
+                p = doc.add_paragraph(style="Skill")
+                p.add_run(entry[0] + ":").bold = True
+                p.add_run("\t" + entry[1])
+                continue
+            name, role, date, url, lines = entry
+            p = doc.add_paragraph(style="Entry")
+            if not n:
+                p.paragraph_format.space_before = Pt(0)
+            link(p, name, url, bold=True)
+            if role:
+                p.add_run(", ")
+                p.add_run(role).italic = True
+            p.add_run("\t" + date)
+            for text in lines:
+                bulleted = text.startswith("- ")
+                rich(doc.add_paragraph(style="List Bullet" if bulleted else "Detail"), text[2:] if bulleted else text)
+    doc.save(path)
+
+
+EXPORT = r"""
+$ErrorActionPreference = 'Stop'
+$word = New-Object -ComObject Word.Application
+$doc = $null
+try {
+  $word.Visible = $false; $word.DisplayAlerts = 0; $word.AutomationSecurity = 3
+  $doc = $word.Documents.Open('%s', $false, $true, $false)
+  $doc.Repaginate()
+  'pages ' + $doc.ComputeStatistics(2)
+  $doc.ExportAsFixedFormat('%s', 17, $false, 0, 0, 1, 1, 0, $true, $true, 1, $true, $true, $false)
+} finally {
+  if ($doc) { $doc.Close([ref]0); [void][Runtime.InteropServices.Marshal]::FinalReleaseComObject($doc) }
+  $word.Quit([ref]0)
+  [void][Runtime.InteropServices.Marshal]::FinalReleaseComObject($word)
+  $doc = $null; $word = $null
+  [GC]::Collect(); [GC]::WaitForPendingFinalizers()
+}
+"""
+
+
+def main():
+    parser = ArgumentParser()
+    parser.add_argument("--output", type=Path, default=ROOT / "artifacts" / "resume")
+    parser.add_argument("--size", type=float, default=11)
+    parser.add_argument("--line", type=float, default=14.2)
+    parser.add_argument("--gap", type=float, default=7)
+    args = parser.parse_args()
+    out = args.output.resolve()
+    out.mkdir(parents=True, exist_ok=True)
+    word_file, pdf = out / "Matthew_Labrador_Resume.docx", out / "Matthew_Labrador_Resume.pdf"
+    build(word_file, args.size, args.line, args.gap)
+    result = subprocess.run(
+        ["powershell", "-NoProfile", "-NonInteractive", "-Command", EXPORT % (word_file, pdf)],
+        capture_output=True, text=True, timeout=90,
+    )
+    print(result.stdout.strip())
+    if result.returncode or result.stderr.strip():
+        raise SystemExit("Word could not finish the export:\n" + result.stderr.strip())
+    if "pages 1" not in result.stdout.splitlines():
+        raise SystemExit("The resume must be exactly one page. Cut words before changing the layout.")
+    print(word_file, pdf, sep="\n")
+
+
+if __name__ == "__main__":
+    main()
