@@ -50,7 +50,7 @@ const stories = {
     heading: "The live demo",
     paragraphs: [
       "I worked across the full stack and integrated the services, so I also gave the demo. On my phone, I took the judges from sign-in and symptoms to identity verification, booking, a queue number and payment.",
-      "A live demo depends on other people’s servers. I built a sample mode for every service, so if one went offline while I was presenting, I could still show the rest of the visit.",
+      "All eight services ran live. A live demo still depends on other people’s servers, so I built a sample mode for each one. If a service went offline while I was presenting, I could still show the rest of the visit.",
     ],
     caption: "Our team at eGov Hackathon PH 2026.",
     detail: "/work/egovmed/medals.webp",

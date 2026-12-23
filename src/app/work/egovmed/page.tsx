@@ -32,10 +32,10 @@ export default function EgovPage() {
           <div>
             <h2>Two ways to run a visit</h2>
             <p>
-              Government sandboxes weren’t always available during the
-              hackathon. I gave each of the eight services its own adapter with
-              a live mode and a sample mode, so one outage wouldn’t stop the
-              whole visit. The demo on this site runs on sample data.
+              All eight services ran live at the hackathon. I gave each one its
+              own adapter with a live mode and a sample mode, so one outage
+              wouldn’t stop the whole visit. The demo on this site runs on
+              sample data.
             </p>
             <p>
               That switch needed a safeguard. In its production configuration,

@@ -17,7 +17,6 @@ export const stamp = ["Matthew Labrador", "Manila", "Computer Science"];
 export const contact = {
   email: "matthewtlabrador@gmail.com",
   location: "Manila, Philippines",
-  github: "https://github.com/M4tyu633",
   linkedin: "https://www.linkedin.com/in/m4tyuuu1/",
   facebook: "https://www.facebook.com/matthewtlabrador",
   resume: "/Matthew_Labrador_Resume.pdf",

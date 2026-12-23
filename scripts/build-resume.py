@@ -31,7 +31,6 @@ CONTACT = [
     [
         ("matthewlabrador.vercel.app", SITE),
         ("linkedin.com/in/m4tyuuu1", "https://www.linkedin.com/in/m4tyuuu1/"),
-        ("github.com/M4tyu633", "https://github.com/M4tyu633"),
     ],
 ]
 
