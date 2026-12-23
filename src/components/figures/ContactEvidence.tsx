@@ -5,18 +5,18 @@ export default function ContactEvidence() {
     <figure className="contact-evidence">
       <Image
         src="/work/tumbang/knockdown.webp"
-        alt="A real frame from the Godot competition build, with the can knocked down on the street."
+        alt="The Godot competition build with the can knocked down on the street."
         width={1600}
         height={900}
         sizes="(min-width: 900px) 55vw, 100vw"
       />
       <figcaption>
-        <p className="u-meta">Measured with a contact probe</p>
+        <p className="u-meta">Results from the contact probe</p>
         <dl>
           {[
-            ["36", "Expected"],
-            ["20", "Observed"],
-            ["16", "Missing"],
+            ["36", "Staged"],
+            ["20", "Detected"],
+            ["16", "Missed"],
           ].map(([value, label]) => (
             <div key={label}>
               <dt>{label}</dt>
@@ -24,14 +24,14 @@ export default function ContactEvidence() {
             </div>
           ))}
         </dl>
-        <h3 className="u-display">Count the failure. Replace the check.</h3>
+        <h3 className="u-display">Measuring distance caught all 36.</h3>
         <p>
-          Collision callbacks missed 16 of 36 staged contacts. I replaced the
-          critical check with host-authoritative distance logic, so every peer
-          uses the same decision.
+          The misses clustered around certain targets. Without the probe, I
+          would have heard that one character felt unfair and tried to fix it by
+          changing a stat.
         </p>
         <small>
-          Real game frame. Counts come from the probe, not this image.
+          Frame from the competition build. The counts come from the probe.
         </small>
       </figcaption>
     </figure>

@@ -29,25 +29,26 @@ export default function GlycoPage() {
           <h2>What happens if a model goes offline?</h2>
           <div>
             <p>
-              The original prototype ran Gemma 4 26B on an AMD MI300X through
-              Ollama. If that server was down, it tried GLM 5.2 through
-              Fireworks. If both failed, the rest of the graph continued without
-              that specialist.
+              The hackathon version ran Gemma 4 26B on an AMD MI300X through
+              Ollama. If that server didn’t respond, the call went to GLM 5.2 on
+              Fireworks. If both failed, that specialist returned no result and
+              the others kept going.
             </p>
             <p>
-              I led the demo and pitch for our international team at the AMD
-              Developer Hackathon.
+              The team worked across several time zones, and I also contributed
+              to the presentation.
             </p>
           </div>
         </section>
         <section className="world-ending">
           <div>
-            <p>LangGraph → FastAPI → Next.js</p>
+            <p>LangGraph · FastAPI · Next.js</p>
             <h2>Try a sample case</h2>
             <p>
-              Select a case, explore the inputs and switch off a specialist to
-              see how the remaining results change. The demo uses fixed
-              calculations on sample data.
+              Choose a case, look through its inputs and turn off a specialist
+              to see what changes. The hackathon servers are offline, so this
+              version runs fixed calculations on sample data. Its scores aren’t
+              disease probabilities.
             </p>
           </div>
           <nav aria-label="Continue from GlycoSwarm">

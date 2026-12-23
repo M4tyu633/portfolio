@@ -17,7 +17,7 @@ export const chip8: Project = {
   world: "chip8",
   display: "mono",
   oneLiner:
-    "A CHIP-8 interpreter in C++17 with a debugger that shows the machine changing while a ROM runs.",
+    "A CHIP-8 interpreter written in C++ with a browser debugger, 106 assertions and six original ROMs. Play a game, then step through it.",
   did: "Core, debugger, web build, six ROMs.",
   outcome: "106 assertions · runs in this browser",
   media: {
@@ -56,179 +56,183 @@ export const chip8: Project = {
   sections: [
     {
       n: "01",
-      heading: "The machine",
-      standfirst: "It is right here. Load it and press a key.",
+      heading: "Playing the games",
       blocks: [
         { kind: "figure", id: "c8-machine" },
         {
           kind: "p",
-          text: "It opens on Brix, a brick breaker. **A** and **D** move the paddle. The cartridge library switches ROMs; **Tab** leaves the game. There are six: Brix, Pong (two players, 1 and Q on the left, 4 and R on the right), Catch, then Bounce, Counter and Keypad, three smaller ROMs that exercise specific instructions rather than being games.",
+          text: "The emulator opens on Brix, a brick breaker. **A** and **D** move the paddle and the game library switches ROMs. Pong takes two players, with **1** and **Q** on the left and **4** and **R** on the right. Catch is a reaction game. Bounce, Counter and Keypad are small test programs that exercise specific instructions.",
         },
         {
           kind: "p",
-          text: "The panel opens on the game alone. **H** folds the machine state in and out. None of it is needed to play, and six panels of hex handed to you unasked is a lot to walk into.",
+          text: "The debugger stays out of the way until you press **H**, so you can play first and look inside later.",
         },
         {
           kind: "ledger",
           rows: [
             { key: "Space", value: "Pause and resume" },
-            { key: "N", value: "Run exactly one instruction, while paused" },
+            { key: "N", value: "Run one instruction while paused" },
             { key: "Backspace", value: "Restart the current ROM" },
             {
               key: "[  ]",
-              value: "Instructions per frame, which is the clock speed",
-              note: "11 by default",
+              value: "Change the clock speed, in instructions per frame",
+              note: "The default is 11.",
             },
-            { key: "F1 – F5", value: "Toggle the five hardware quirks" },
+            { key: "F1 – F5", value: "Switch the five hardware quirks" },
           ],
         },
         {
           kind: "aside",
-          label: "Why the keypad panel shows two numbers",
-          text: "It reads CHIP-8 value / your key, and the two rarely agree. The original COSMAC VIP had a sixteen-key hex pad laid out 1 2 3 C / 4 5 6 D / 7 8 9 E / A 0 B F, mapped here onto the left block of a QWERTY keyboard, so pressing A lights CHIP-8 key 7. Showing only the hex value made the panel look like it was responding to the wrong key entirely.",
+          label: "Why the keypad panel shows two values",
+          text: "The original COSMAC VIP had a 16-key pad laid out 1 2 3 C, 4 5 6 D, 7 8 9 E and A 0 B F. I mapped it to the left side of a QWERTY keyboard, so pressing A lights up CHIP-8 key 7. Showing only the CHIP-8 value made it look as if the emulator had read the wrong key. The panel now shows both.",
         },
       ],
     },
     {
       n: "02",
-      heading: "The core knows nothing about a window",
+      heading: "Keeping the interpreter separate from the window",
       blocks: [
         {
           kind: "p",
-          text: "I gave the interpreter no platform dependencies and no idea what a window is. Everything it does is visible in its own state, and the front end reads that state once a frame.",
+          text: "The interpreter has no platform dependencies and doesn’t know that a window exists. It exposes its state, and the front end reads that state once per frame.",
         },
         {
           kind: "p",
-          text: "That split is what lets the test suite and a headless ASCII runner build and run in CI on a machine with no GPU and no X11 headers at all. The front end is simply switched off at configure time and nothing is fetched or linked.",
+          text: "This lets the tests and a text-only runner build in CI on a machine with no GPU or display libraries.",
         },
       ],
     },
     {
       n: "03",
-      heading: "Watching the machine instead of reading about it",
+      heading: "Making the debugger readable",
       blocks: [
         {
           kind: "image",
           src: "/work/chip8/inspection.webp",
-          alt: "The redesigned emulator in inspection mode, with actual Brix instructions, registers and memory.",
+          alt: "The emulator in inspection mode, with Brix instructions, registers and memory.",
           caption:
-            "Inspect machine reveals the running C++ state. Return to game hides it again.",
+            "Inspect machine opens the running C++ state. Return to game hides it again.",
         },
         {
           kind: "p",
-          text: "The right-hand panel is live machine state. V0 to VF in hex and decimal, with a register flashing amber for a moment after it is written. PC, I and SP, plus both timers highlighted while they count down. The call stack, which is the thing that tells you a ROM is about to overflow it. And the eight bytes around **I**, because I is almost always pointing at whatever matters next: a sprite, a BCD result, or a block of registers about to be loaded.",
+          text: "The panel on the right shows the registers in hex and decimal, and each one flashes amber when it’s written. It also shows the program counter, stack pointer, call stack and both timers. Below them are the eight bytes around **I**, the index register, which usually points to whatever the program needs next, such as a sprite.",
         },
         {
           kind: "p",
-          text: "Under the display is a live disassembly. CHIP-8 instructions are a fixed two bytes, so the listing can be walked from any even address without the usual guesswork about where an instruction actually starts.",
+          text: "Under the display is a live disassembly. Every CHIP-8 instruction is two bytes long, so the listing can start at any even address without guessing where an instruction begins.",
         },
         {
           kind: "figures",
-          caption: "Why the disassembly stopped following the program counter.",
+          caption: "Before and after I changed how the disassembly scrolls.",
           items: [
             {
               value: "110",
               unit: "/139",
-              label: "Frames on which all 18 rows were rewritten",
+              label: "Frames that rewrote all 18 rows in the first version",
               tone: "bad",
             },
             {
               value: "2",
               unit: "/s",
-              label: "Times the listing may now move",
+              label: "Maximum moves per second now",
               tone: "good",
             },
             {
               value: "3",
-              label: "Moves over fifteen seconds of play",
+              label: "Moves measured in 15 seconds of play",
               tone: "good",
             },
           ],
         },
         {
           kind: "p",
-          text: "My first instinct was to make the listing follow the program counter, and it was wrong. A single frame is eleven instructions scattered across the main loop, every subroutine it calls, and whatever busy-wait the ROM is parked in, so scrolling to wherever the PC stopped picks a different region almost every frame. That reads as a flicker and cannot be read at all.",
+          text: "My first version followed the program counter. A single frame runs 11 instructions across the main loop, its subroutines and any wait loop, so the listing jumped somewhere new almost every frame and became an unreadable flicker.",
         },
         {
           kind: "p",
-          text: "It now parks over the busiest stretch of code, measured from a decaying histogram of executed addresses. A green wash on a row means it ran recently, so the listing still shows what is executing without anything moving. Pause and it follows the PC exactly again, which is when N single-stepping needs it.",
+          text: "It now settles on the busiest stretch of code, measured with a decaying histogram of executed addresses. Rows that ran recently turn green. When you pause, the listing follows the program counter exactly so you can step with **N**.",
         },
       ],
     },
     {
       n: "04",
-      heading: "Every incompatible behaviour is a switch",
+      heading: "Supporting five incompatible behaviors",
       blocks: [
         {
           kind: "p",
-          text: "Programs back then were written against one specific interpreter, and the popular ones disagreed with each other. A ROM that renders perfectly under one set of rules can be unplayable under another, so the five contested behaviours are toggles bound to F1 through F5 rather than choices baked into the code.",
+          text: "Early CHIP-8 programs were written for a particular interpreter, and the popular ones disagreed about details. A ROM that runs perfectly under one set of rules can be unplayable under another. I made the five disputed behaviors switchable with F1 through F5.",
         },
         {
           kind: "ledger",
           rows: [
-            { key: "F1", value: "Shift opcodes read Vy, or shift in place" },
+            {
+              key: "F1",
+              value: "Shift instructions read Vy or shift Vx in place",
+            },
             { key: "F2", value: "Load and store leave I incremented" },
-            { key: "F3", value: "Bitwise ops reset VF as a side effect" },
-            { key: "F4", value: "Draws wait for vertical blank" },
-            { key: "F5", value: "Sprites clip, or wrap, at the edge" },
+            { key: "F3", value: "Bitwise operations reset VF" },
+            { key: "F4", value: "Drawing waits for the next frame" },
+            { key: "F5", value: "Sprites clip or wrap at the edge" },
           ],
         },
         {
           kind: "p",
-          text: "The defaults are original COSMAC VIP behaviour, which is what the bundled ROMs assume. Most ROMs written after about 1990 want the first two flipped.",
+          text: "The defaults match the original COSMAC VIP, which the bundled ROMs expect. Most ROMs written after about 1990 need the first two switched.",
         },
       ],
     },
     {
       n: "05",
-      heading: "Four things that are easy to get wrong",
+      heading: "Four details that are easy to get wrong",
       blocks: [
         {
           kind: "list",
           items: [
-            "**VF is written last.** Every arithmetic opcode that sets a flag computes the flag, stores the result, then writes VF. The other order is correct for fifteen of the sixteen registers and wrong for VF itself.",
-            "**Display wait rewinds the PC.** When a draw is held back to the next frame the instruction has already been fetched and the PC has already advanced, so the step rewinds it and the same draw is retried rather than skipped.",
-            "**Fx0A completes on release, not on press.** Waiting for the press is the obvious reading and it is wrong: one held key would satisfy several consecutive Fx0A instructions, which breaks any menu asking for two inputs in a row.",
-            "**Sprite positions wrap even when the body clips.** The starting coordinate is taken modulo the screen size, but a sprite that then runs off the edge is cut off. That asymmetry is real hardware behaviour rather than an oversight.",
+            "**VF has to be written last.** VF is a flag and also a regular register. Arithmetic instructions compute the flag, store the result and then write VF. Swapping the last two steps works for 15 of the 16 registers and fails for VF itself.",
+            "**A delayed draw has to run again.** By the time a draw is held for the next frame, the program counter has already moved on. The interpreter steps it back so the draw is retried.",
+            "**Fx0A finishes when the key is released.** Finishing on the press seems right until someone holds a key down. That one press would satisfy several waits in a row and break any menu that asks for two inputs.",
+            "**Sprites wrap at the start and clip at the edge.** The starting position wraps around the screen. A sprite that then runs past the edge is cut off, as it was on the original hardware.",
           ],
         },
         {
           kind: "p",
-          text: "Those three cases, plus the flag ordering, are what the 106 assertions concentrate on.",
+          text: "Most of the 106 assertions concentrate on these four cases.",
         },
       ],
     },
     {
       n: "06",
-      heading: "The ROMs are original",
+      heading: "Writing the six ROMs",
       blocks: [
         {
           kind: "p",
-          text: "I wrote all six bundled ROMs in CHIP-8 assembly and built a small assembler for them. Each program has readable, commented source alongside its compiled ROM.",
+          text: "I wrote every bundled ROM in CHIP-8 assembly, along with a small assembler to build them.",
         },
         {
           kind: "ledger",
           rows: [
             { key: "Brix", value: "Brick breaker" },
-            { key: "Pong", value: "Two players" },
+            { key: "Pong", value: "Two-player game" },
             { key: "Catch", value: "One-button reaction game" },
             {
               key: "Bounce",
-              value:
-                "Paces a ball off the display-wait quirk rather than the delay timer",
-              note: "checks its bounds by equality, since CHIP-8 has no signed comparison and a one-pixel step can only overshoot an edge by one",
+              value: "Moves a ball in time with the display",
+              note: "CHIP-8 has no signed comparison, so the ball moves one pixel at a time and checks whether it’s exactly at an edge.",
             },
             {
               key: "Counter",
-              value: "Walks 0 to 255 in decimal",
-              note: "the load instruction always reads from V0 upwards, so reading the digits back necessarily clobbers the counter",
+              value: "Counts from 0 to 255 in decimal",
+              note: "The load instruction always starts at V0, so reading the digits back overwrites the counter.",
             },
-            { key: "Keypad", value: "A test for the blocking key-wait" },
+            {
+              key: "Keypad",
+              value: "Tests the instruction that waits for a key",
+            },
           ],
         },
         {
           kind: "p",
-          text: "The web build bakes them into a data file next to the WebAssembly, so the page issues no network requests at all once it has loaded.",
+          text: "The web build packs the ROMs into a data file beside the WebAssembly, so the emulator makes no network requests once it has loaded.",
         },
       ],
     },

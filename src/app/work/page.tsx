@@ -7,7 +7,7 @@ import { technicalIndex } from "@/content/site";
 export const metadata: Metadata = {
   title: "Work",
   description:
-    "Software projects in education, civic technology, multiplayer games, systems programming and applied AI.",
+    "A study app, a hospital visit app, an online street game, a CHIP-8 emulator and three AI projects. Three of the seven were Grand Champions in 2026.",
 };
 export default function Work() {
   return (

@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   title: "Awards",
   alternates: { canonical: "/awards" },
   description:
-    "Grand Champion at Gear Up NCR, eGov Hackathon PH and the Khan Academy Education Impact Challenge. More results and scholarships.",
+    "Grand Champion at the Khan Academy Education Impact Challenge, eGov Hackathon PH and Gear Up NCR in 2026, plus scholarships and other results.",
 };
 
 const leading: string[] = champions.map((w) => w.event);

@@ -97,7 +97,8 @@ export default function SoundToggle() {
           Original game interface sounds
         </label>
         <p className="music-panel-note">
-          Music stays with you between pages and fades behind project audio.
+          Music keeps playing between pages and gets quieter when a project has
+          sound.
         </p>
         {music.error ? (
           <p className="music-error" role="status">

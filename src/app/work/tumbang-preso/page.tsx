@@ -54,17 +54,17 @@ const SHOWCASE = [
   {
     src: `${M}/event-stage.webp`,
     alt: "The BH Studios team on stage with the Tumbang Preso menu behind them.",
-    caption: "The menu, four metres wide.",
+    caption: "The menu on the big screen.",
   },
   {
     src: `${M}/event-crowd.webp`,
     alt: "A seated audience watching a presentation about the game.",
-    caption: "PC Express, Intel Gamer Days.",
+    caption: "The audience at Intel Gamer Days.",
   },
   {
     src: `${M}/event-hands.webp`,
     alt: "A player at a laptop with the game on screen.",
-    caption: "Somebody's first round.",
+    caption: "Somebody’s first round.",
   },
 ];
 
@@ -96,20 +96,21 @@ export default function TumbangPage() {
               This is a party game about hitting a can with a slipper.
             </h2>
             <p className="u-prose mt-6 text-[1.25rem]">
-              Tumbang Preso is the street game every Filipino kid knows. One
+              Tumbang preso is the street game every Filipino kid knows. One
               player is the <strong>taya</strong>, stuck inside a chalk box
-              guarding the <strong>lata</strong>. Everybody else throws a{" "}
-              <strong>tsinelas</strong> at it from outside.
+              guarding a tin can called the <strong>lata</strong>. Everybody
+              else throws a <strong>tsinelas</strong>, or slipper, to knock it
+              over.
             </p>
 
             {/* Four numbers, each on its own HUD slab. The game shows every
                 number it knows on a brown panel with a gold rule; so does this. */}
             <dl className="mt-12 grid grid-cols-2 gap-3 lg:grid-cols-4">
               {[
-                ["4", "rounds", "one per player, so everyone is taya once"],
-                ["90", "seconds", "a round"],
+                ["4", "rounds", "so everyone plays taya once"],
+                ["90", "seconds", "for each round"],
                 ["1", "taya", "against three attackers"],
-                ["+100", "points", "for a knockdown, to whoever threw"],
+                ["+100", "points", "to whoever knocks down the can"],
               ].map(([n, unit, note]) => (
                 <div key={unit} className="tp-slab">
                   <dd className="u-display text-accent text-[clamp(2.6rem,6vw,4.75rem)] leading-[0.85]">
@@ -137,10 +138,9 @@ export default function TumbangPage() {
             />
             <div className="mx-auto max-w-[92rem] px-5 py-8 sm:px-8">
               <p className="u-prose text-ink text-[1.125rem]">
-                The interesting part is not the throw. Throwing is free. Your
-                slipper lands <em>inside</em> the taya&rsquo;s box, and walking
-                in to pick it up is exactly what puts you in range of being
-                tagged.
+                Throwing is free. The trouble starts when your slipper lands{" "}
+                <em>inside</em> the taya&rsquo;s box, because walking in to pick
+                it up puts you in range of being tagged.
               </p>
             </div>
           </div>
@@ -155,18 +155,19 @@ export default function TumbangPage() {
               id="m02h"
               className="u-display text-[clamp(2rem,5.5vw,4.25rem)]"
             >
-              The team built the entry. I built the game.
+              Building the game in five days
             </h2>
             <p className="u-prose mt-6 text-[1.1875rem]">
-              Gameplay, level assembly, interface, sound integration, bots,
-              physics and multiplayer networking. I developed the game and
-              presented it to the judges, combining custom work with the
-              licensed asset kits credited in the original project.
+              I was the sole developer. I handled the gameplay, physics, bots,
+              networking, interface and sound, and assembled the levels from my
+              own work and licensed asset kits. I also presented the game to the
+              judges.
             </p>
             <p className="u-prose mt-5">
-              With five days to build, I prioritized decisions I could test:
-              reliable contact detection, clear feedback and a multiplayer flow
-              that worked in the competition room.
+              With five days to build it, I prioritized the parts that would
+              ruin a match if they failed: detecting every hit, giving clear
+              feedback and getting four players connected in the competition
+              room.
             </p>
 
             <div className="mt-12 grid gap-4 lg:grid-cols-2">
@@ -178,7 +179,8 @@ export default function TumbangPage() {
                   className="border-rule border"
                 />
                 <figcaption className="u-meta text-ink-3 mt-3 tracking-[0.04em] normal-case">
-                  Bayan Plaza. The taya has to hold the box and the can at once.
+                  Bayan Plaza. The taya has to watch the box and the can at
+                  once.
                 </figcaption>
               </figure>
               <figure className="m-0">
@@ -189,8 +191,8 @@ export default function TumbangPage() {
                   className="border-rule border"
                 />
                 <figcaption className="u-meta text-ink-3 mt-3 tracking-[0.04em] normal-case">
-                  Eskinita: a complete game environment assembled from custom
-                  work and licensed assets.
+                  Eskinita, the neighborhood street map, built from my own work
+                  and licensed assets.
                 </figcaption>
               </figure>
             </div>
@@ -198,20 +200,20 @@ export default function TumbangPage() {
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               <Plate
                 src={`${M}/original/defender-start.webp`}
-                alt="The original Tumbang Preso defender round, captured from the full game recording."
-                caption="The defender’s opening view, captured from the actual game."
+                alt="The start of a round from the taya’s point of view, with the lata in a chalk circle."
+                caption="The taya’s view at the start of a round."
               />
               <Plate
                 src={`${M}/original/setup-capture.webp`}
                 alt="The character select screen showing a player, their name and three stat meters."
-                caption="Pick a person, a lata and a tsinelas. All three reach gameplay."
+                caption="Pick a character, a lata and a tsinelas. All three affect how you play."
               />
             </div>
 
             <ThemeTrack
               src="/sound/tumbang-theme.mp3"
               label="the menu theme"
-              note="The original Godot menu track, presented in full stereo."
+              note="The menu music from the original Godot version."
             />
           </div>
         </section>
@@ -230,16 +232,16 @@ export default function TumbangPage() {
               </h2>
               <div>
                 <p className="u-prose">
-                  Each of the three carries three meters, named per tab after
-                  what they actually do, because a can does not walk and a
-                  slipper does not get stunned. The lata&rsquo;s three are three
-                  answers to the same question: STANCE refuses the knockdown,
-                  RESET shortens the recovery, REBOUND punishes you for trying.
+                  Your character, lata and tsinelas each have three stats. A can
+                  doesn&rsquo;t walk and a slipper doesn&rsquo;t get stunned, so
+                  I named the stats after what each one does. For the lata,
+                  STANCE resists the knockdown, RESET shortens the recovery and
+                  REBOUND punishes you for trying.
                 </p>
                 <p className="u-prose mt-5">
-                  I kept the spread deliberately narrow. A pick that is 40%
-                  better than the others is not a personality, it is just the
-                  right answer, and then nobody picks anything else.
+                  I kept the differences small on purpose. If one pick were 40%
+                  better, everyone would choose it and the rest might as well
+                  not exist.
                 </p>
               </div>
             </div>
@@ -247,18 +249,18 @@ export default function TumbangPage() {
             <div className="mt-12 grid gap-3 sm:grid-cols-2">
               <Stat
                 value="±10–14%"
-                label="Spread across the full range of picks"
+                label="The spread across the full range of picks."
               />
               <Stat
                 value="32%"
-                label="Collider radius difference between the four cans, which is why the scoring window is derived from the STANCE meter instead"
+                label="The difference in collider radius between the four cans. The scoring window follows the STANCE stat instead, so size doesn’t decide a match."
                 marker
               />
             </div>
             <p className="u-prose mt-6">
-              Any competitive difference between cosmetic picks has to be
-              declared. Otherwise the best-looking can is quietly the hardest to
-              hit and nothing on screen tells you.
+              If a pick gives you an advantage, the game should say so.
+              Otherwise the best-looking can might quietly be the hardest to
+              hit, with nothing on screen to tell you.
             </p>
           </div>
         </section>
@@ -281,18 +283,18 @@ export default function TumbangPage() {
               I stopped trusting the engine&rsquo;s collision callbacks.
             </h2>
             <p className="u-prose mt-6 text-[1.125rem]">
-              Tags, slipper contact and the reset ring are all decided by
-              measuring distance on the host. Not by Godot&rsquo;s area-overlap
-              callbacks, which is what I built first and what any tutorial would
-              tell you to use. I only caught it because I wrote a probe that ran
-              every contact case and counted what actually fired.
+              I first used Godot&rsquo;s area-overlap callbacks to detect tags,
+              slipper hits and the reset ring. Then I wrote a probe that staged
+              every contact case and counted how many registered. After seeing
+              the results, I had the host measure the distance between objects
+              instead.
             </p>
 
             <ContactEvidence />
             <p className="u-prose mt-5">
-              Deciding on the host also means every peer agrees. A tag that
-              lands on my screen cannot be a miss on yours. That is the whole
-              reason authority sits with the host and not with whoever threw.
+              Because the host makes the call, every player sees the same
+              result. A tag that lands on my screen can&rsquo;t be a miss on
+              yours.
             </p>
           </div>
         </section>
@@ -310,21 +312,20 @@ export default function TumbangPage() {
               id="m05h"
               className="u-display max-w-[22ch] text-[clamp(1.8rem,4.6vw,3.5rem)]"
             >
-              A host cannot reliably know its own address.
+              A host can&rsquo;t always tell you its own address.
             </h2>
             <p className="u-prose mt-6">
-              Hosts broadcast a UDP packet and the browse screen lists whatever
-              it hears. I learned the trap on my own machine: ask it for its
-              address and it offers a LAN card, a Hamachi 25.x, a Radmin 26.x
-              and a few link-local 169.254s, in no promised order. Pick wrong
-              and you send everyone to an address that only exists on the host.
+              On a local network, the host broadcasts a UDP packet and the game
+              appears in everyone&rsquo;s list. The hard part was deciding which
+              address to send. When I asked my own PC, it offered a LAN card,
+              two VPN adapters and a self-assigned address, in no promised
+              order. Pick the wrong one and nobody can join.
             </p>
             <NetworkFigure />
             <p className="u-prose">
-              LAN was never going to be enough for a game whose entire pitch is
-              the friends who moved away. Online runs on dedicated lobbies on a
-              VPS in Singapore, found with join codes over a small UDP status
-              protocol that sits separately from the game ports.
+              I also wanted the game to reach the friends who had moved away.
+              For online matches, I set up dedicated lobbies on a server in
+              Singapore that players can enter with a join code.
             </p>
           </div>
         </section>
@@ -341,7 +342,7 @@ export default function TumbangPage() {
               From the mall to UP Manila
             </h2>
             <p className="u-prose mt-5 mb-10">
-              At Intel Gamer Days, PC Express put Tumbang Preso on four booth
+              PC Express ran Tumbang Preso at Intel Gamer Days on four booth
               computers and an LED wall. I got to see which controls people
               could figure out in their first round.
             </p>
@@ -392,7 +393,7 @@ export default function TumbangPage() {
           className="bg-ground border-rule border-t"
         >
           <div className="mx-auto max-w-[42rem] px-5 py-28 text-center sm:px-8 sm:py-40">
-            <p className="u-meta text-ink-3">6 to 8 August 2026</p>
+            <p className="u-meta text-ink-3">August 6–8, 2026</p>
             <h2
               id="m07h"
               className="u-display mt-8 text-[clamp(2rem,6vw,4rem)]"
@@ -400,16 +401,14 @@ export default function TumbangPage() {
               The competition happened in the middle of a typhoon.
             </h2>
             <p className="u-prose mx-auto mt-10 text-center">
-              We waded in through knee-deep floodwater every morning, shoes
-              soaked, laptops held up over the water. Nobody on the team ever
-              raised missing a day as an option, which is not nothing when the
-              water is at your knees at 7am.
+              We waded in through knee-deep floodwater, shoes soaked and laptops
+              held above the water. Nobody on the team ever suggested missing a
+              day.
             </p>
             <p className="u-prose mx-auto mt-5 text-center">
-              I built the game alone. I did not get through those three days
-              alone. BH Studios is Paul Andrei Recio, Clarence Pagaduan, Harry
-              Gomez and Hans Xavier Lao, and they carried everything that was
-              not the codebase.
+              I built the game alone, but I didn&rsquo;t get through those three
+              days alone. Paul Andrei Recio, Clarence Pagaduan, Harry Gomez and
+              Hans Xavier Lao carried everything that wasn&rsquo;t the codebase.
             </p>
           </div>
 
@@ -439,33 +438,33 @@ export default function TumbangPage() {
                   id="m08h"
                   className="u-meta text-ink-2 mt-6 tracking-[0.05em] normal-case"
                 >
-                  Gear Up NCR Esports Game Development Challenge 2026
+                  Gear Up NCR Esports Game Dev Challenge 2026
                 </h2>
                 <p className="u-prose mt-6">
-                  BH Studios won Gear Up NCR and was selected to represent the
-                  region at the national finals in General Santos City. I built
-                  the competition version in Godot and later rewrote it in
+                  BH Studios was selected to represent NCR at the national
+                  finals in General Santos City. The gameplay on this page comes
+                  from the Godot version that won. I later rewrote the game in
                   Unity.
                 </p>
                 <Link
                   href="/achievements/gear-up-ncr"
                   className="tp-action mt-8"
                 >
-                  At the venue →
+                  Read the award story →
                 </Link>
               </div>
               <figure className="m-0">
                 <div className="border-rule relative aspect-[4/3] border">
                   <Image
                     src={`${M}/trophies.webp`}
-                    alt="The Gear Up NCR Grand Champion trophy beside the team's certificates of recognition."
+                    alt="The Gear Up NCR trophy surrounded by the team’s certificates of recognition."
                     fill
                     sizes="(min-width: 1024px) 44rem, 100vw"
                     className="object-cover"
                   />
                 </div>
                 <figcaption className="u-meta text-ink-3 mt-3 tracking-[0.04em] normal-case">
-                  The regional trophy, and seven certificates.
+                  The trophy and our certificates from Gear Up NCR.
                 </figcaption>
               </figure>
             </div>
@@ -481,7 +480,7 @@ export default function TumbangPage() {
         >
           <div className="mx-auto max-w-[92rem] px-5 py-14 sm:px-8">
             <h2 id="links" className="u-meta text-ink-3">
-              Go and look
+              Watch or play it
             </h2>
             <div className="mt-6 flex flex-wrap gap-3">
               <Ext href={p.links!.gameplay!}>Gameplay footage</Ext>

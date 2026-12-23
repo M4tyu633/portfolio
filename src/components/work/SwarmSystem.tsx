@@ -37,12 +37,14 @@ export default function SwarmSystem({ children }: { children: ReactNode }) {
         tabIndex={-1}
         className="swarm-system"
         id="s01"
-        aria-label="GlycoSwarm contract explorer"
+        aria-label="GlycoSwarm specialist explorer"
       >
         <div className="swarm-input">
           <p className="world-kicker">Specialist inputs</p>
           <h2>{agent.name}</h2>
-          <p>Measurements this specialist reads from the NHANES sample.</p>
+          <p>
+            The only values this specialist receives from the patient record.
+          </p>
           <ul>
             {agent.inputs.map((input, i) => (
               <li key={input}>
@@ -73,15 +75,15 @@ export default function SwarmSystem({ children }: { children: ReactNode }) {
           <div className="contract-fields">
             {(offline
               ? [
-                  "status: unavailable",
-                  "No substitute risk score",
-                  "Missing evidence stays missing",
+                  "risk_score · empty",
+                  "flag · empty",
+                  "reasoning · why it’s unavailable",
                 ]
               : [
-                  "risk_score · computed float",
-                  "flag · derived from score",
-                  "reasoning · values and cutoffs",
-                  "thresholds_used · explicit dict",
+                  "risk_score · result of the calculation",
+                  "flag · set from the score",
+                  "reasoning · values and cutoffs used",
+                  "thresholds_used · each cutoff by name",
                 ]
             ).map((x) => (
               <p key={x}>{x}</p>
@@ -93,8 +95,8 @@ export default function SwarmSystem({ children }: { children: ReactNode }) {
             aria-pressed={offline}
           >
             {offline
-              ? "Restore both providers"
-              : "What if neither provider responds?"}
+              ? "Bring the models back"
+              : "What if both models are down?"}
           </button>
         </div>
         <div className="swarm-synthesis">
@@ -103,8 +105,8 @@ export default function SwarmSystem({ children }: { children: ReactNode }) {
             <h3>Combining the results</h3>
             <p>
               {offline
-                ? "The other three specialists still report their results. The missing result stays empty."
-                : "Each agent writes a short Python calculation. The final step combines the results and keeps the calculation behind each one."}
+                ? "The other three specialists still report their results, and the missing one stays blank."
+                : "Each agent writes and runs a short Python calculation. The final step combines the scores and keeps the code behind each one."}
             </p>
           </div>
           <strong>
@@ -113,8 +115,7 @@ export default function SwarmSystem({ children }: { children: ReactNode }) {
           </strong>
         </div>
         <p className="world-note">
-          This walkthrough shows the original hackathon workflow. The
-          interactive demo uses fixed calculations.
+          This walkthrough follows the original hackathon workflow.
         </p>
       </section>
     </SelectBranch.Provider>

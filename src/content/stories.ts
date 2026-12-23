@@ -12,7 +12,7 @@ export const stories: Record<
   khanpanion: [
     {
       title: "Why did the student miss it?",
-      body: "A student can factor a quadratic correctly and still get the roots wrong. I built a map of the smaller skills behind each question. Step through a mistake to see how Khanpanion finds the missing skill and gives the student another try.",
+      body: "A student can factor a quadratic correctly and still write down the wrong roots. I mapped the smaller skills behind each topic so Khanpanion can find the step that went wrong. Follow this example from the first mistake to a new problem.",
       image: "/work/khanpanion/practice-1.webp",
       width: 1850,
       height: 1156,
@@ -20,7 +20,7 @@ export const stories: Record<
     },
     {
       title: "What counts as progress?",
-      body: "An answer after a hint tells us something different from an answer on the first try. I track them separately. After a lesson, the student needs to solve two fresh problems without help before the app marks that skill as learned.",
+      body: "Getting an answer right after a hint says less than getting it right alone, so I record the two separately. After a lesson, a student has to solve two new problems without help before the app counts the skill as learned.",
       image: "/work/khanpanion/lesson.jpg",
       width: 1265,
       height: 712,
@@ -28,7 +28,7 @@ export const stories: Record<
     },
     {
       title: "Picking up where you left off",
-      body: "I built the Next.js app so students can practice without creating an account. Answers save on their device as they go. If they pause a mock exam, they return to the same question and the timer excludes the break.",
+      body: "Students can start without creating an account. Answers save on their device as they work. If they pause a mock exam, it reopens at the same question and the timer leaves out the break.",
       image: "/work/khanpanion/study-view.webp",
       width: 1250,
       height: 835,
@@ -36,7 +36,7 @@ export const stories: Record<
     },
     {
       title: "Grand Champion",
-      body: "I led the team, built the learning engine and designed the interface. When I presented Khanpanion at the 2026 Khan Academy Education Impact Challenge, our team won the ₱200,000 grand prize.",
+      body: "I led the team, built the learning engine, worked on the interface and presented Khanpanion at the Khan Academy Education Impact Challenge 2026. Our team won the ₱200,000 grand prize.",
       image: "/work/khanpanion/award-stage.webp",
       width: 1600,
       height: 1200,
@@ -46,7 +46,7 @@ export const stories: Record<
   "chip-8-emulator": [
     {
       title: "Take it one instruction at a time",
-      body: "While Brix is running, use A and D to move the paddle. Press Space to pause, H to show the machine state and N to advance one instruction.",
+      body: "Start Brix and move the paddle with A and D. Press Space to pause, H to open the machine state and N to run a single instruction. You can watch one opcode change a register.",
       image: "/work/chip8/game-view.webp",
       width: 1178,
       height: 844,
@@ -54,7 +54,7 @@ export const stories: Record<
     },
     {
       title: "Checking the interpreter",
-      body: "I wrote 106 assertions for the interpreter and six ROMs to exercise the system. The debugger shows memory, register values and the current instruction beside the screen.",
+      body: "I wrote 106 assertions for the interpreter, concentrating on the cases that are easy to get wrong. I also wrote six ROMs in CHIP-8 assembly to run on it. The debugger shows memory, registers and the current instruction beside the screen.",
       image: "/work/chip8/machine-view.webp",
       width: 1178,
       height: 1056,
@@ -64,17 +64,17 @@ export const stories: Record<
   "glycoswarm-ai": [
     {
       title: "Where each result comes from",
-      body: "I built the agent workflow in LangGraph, the API in FastAPI and the interface in Next.js. Each specialist receives only the fields it needs. A final step brings their findings together.",
+      body: "I designed the LangGraph workflow and contributed to the FastAPI backend and Next.js interface. Each specialist receives only the lab values it needs, so you can trace a score back to the inputs behind it.",
       image: "/work/glycoswarm/specialists.webp",
       width: 1989,
       height: 1109,
-      alt: "3D explorer showing the four specialist outputs and input values.",
+      alt: "GlycoSwarm explorer showing a sample patient’s lab values beside the four specialist results.",
     },
   ],
   "knee-mri-reader": [
     {
       title: "Getting the views in order",
-      body: "I used DICOM orientation data to sort scans by anatomical plane. That made it possible to combine different sequences in the same order across 4,407 studies.",
+      body: "Hospitals name and order their scans differently. I used the orientation data stored in each DICOM file to sort the images by anatomical plane, so the model reads the same six types of view in the same order across 4,407 studies.",
       image: "/work/knee-mri/reading-room.webp",
       width: 1426,
       height: 990,
@@ -82,7 +82,7 @@ export const stories: Record<
     },
     {
       title: "How I evaluated the model",
-      body: "Each study was scored by a model that had not trained on it. The strict out-of-fold macro AUC was 0.843 across 12 findings. The viewer is a research demonstration.",
+      body: "Only 58 of the studies came with expert labels. I scored the model on those, using predictions from models that hadn’t trained on them, and measured a macro AUC of 0.843 across the 12 findings. An AUC of 0.5 is chance and 1.0 is a perfect ranking.",
       image: "/work/knee-mri/results-view.webp",
       width: 1250,
       height: 1161,
@@ -92,19 +92,19 @@ export const stories: Record<
   "heart-disease-prediction": [
     {
       title: "Following one prediction",
-      body: "I built a view that shows how each input moves the prediction. Edit a value and the app marks the result as a hypothetical case. All calculations run locally in the browser.",
+      body: "Choose a patient record and change a value, such as maximum heart rate. The chart shows how far each input pushes the score up or down. Once you edit a record, the app labels it as hypothetical. The calculation runs in your browser.",
       image: "/work/heart/term-view.webp",
       width: 1148,
       height: 766,
-      alt: "CardioSense chart of contributions to the model score.",
+      alt: "CardioSense chart showing how much each input raises or lowers the score.",
     },
     {
       title: "Choosing what to put in the browser",
-      body: "I used logistic regression for the interactive view because it lets me show the contribution of each input. The research comparison also includes a random forest and gradient boosting.",
+      body: "The random forest and logistic regression both reached a holdout AUC of 0.919. I put logistic regression in the browser because its score breaks down into one contribution per input, which makes every prediction possible to explain.",
       image: "/work/heart/comparison-view.webp",
       width: 1150,
       height: 498,
-      alt: "Holdout and cross-validation scores for the three models.",
+      alt: "Table of holdout and cross-validation scores for the three models.",
     },
   ],
 };

@@ -9,7 +9,7 @@ export const khanpanion: Project = {
   world: "khan",
   display: "plex",
   oneLiner:
-    "A college-prep study app that turns every wrong answer into the right next lesson.",
+    "A study app that traces a wrong answer to the skill a student missed. Grand Champion, Khan Academy Education Impact Challenge 2026.",
   did: "Developer and team lead · Learning engine, application architecture and interface.",
   outcome: "Grand Champion · Khan Academy Education Impact Challenge 2026",
   media: {
@@ -17,16 +17,9 @@ export const khanpanion: Project = {
     alt: "Khanpanion Explore: an interactive ratio problem beside a list of ideas, with the study navigation and Khan Academy link, captured from the live site.",
     fit: "contain",
   },
-  award: "Grand Champion · Khan Academy Education Impact Challenge 2026 · ₱200,000",
-  built: [
-    "Next.js",
-    "React",
-    "TypeScript",
-    "Typed prerequisite graph",
-    "Generated question families",
-    "Device-local persistence",
-    "Khan Academy integration",
-  ],
+  award:
+    "Grand Champion · Khan Academy Education Impact Challenge 2026 · ₱200,000",
+  built: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vercel"],
   related: ["khan-academy-education-impact"],
   links: { demo: "https://khanpanion.vercel.app" },
   linkLabels: { demo: "Try Khanpanion" },
@@ -54,74 +47,60 @@ export const khanpanion: Project = {
   sections: [
     {
       n: "01",
-      heading: "The prerequisite routing engine",
-      standfirst:
-        "Model the skill dependencies before deciding which screen comes next.",
+      heading: "How the app chooses the next lesson",
       blocks: [
         {
           kind: "lead",
-          text: "BACKTRACK turns an answer into a specific next step through a typed prerequisite graph.",
+          text: "The routing engine, called BACKTRACK in the app, turns a wrong answer into a specific next step.",
         },
         {
           kind: "p",
-          text: "I structured the learning flow around explicit topics, skills, question families and session phases in TypeScript. The route can move from a destination problem to a prerequisite check, a focused explanation and a return to the original goal. The policy is deterministic, so routing can be inspected and tested without a runtime language-model call.",
+          text: "Each topic is a short path of skills. To solve a quadratic, a student has to find the factors, set each one to zero and then write the solutions. If the final answer contains the right factors with the wrong signs, the engine checks the zero step first. It explains that step if the student needs it, then returns to a new version of the original problem.",
+        },
+        {
+          kind: "p",
+          text: "I wrote the routing as deterministic TypeScript, with no language model involved while a student is working. The same answers always lead to the same path, so I can test the rules and explain why the app chose a lesson.",
         },
         {
           kind: "decision",
-          situation:
-            "A correct answer after a hint is different from independent understanding.",
+          situation: "A student answers correctly after seeing a hint.",
           constraint:
-            "Replaying an exposed question must not manufacture fresh learning evidence.",
+            "The answer could have come from the hint. Repeating a problem the student has already seen wouldn’t settle the question.",
           decision:
-            "Track assisted attempts separately, generate fresh return questions and require two unassisted answers for the repair check. Keep resource opens and self-reports separate from answer evidence.",
-        },
-        {
-          kind: "image",
-          src: "/work/khanpanion/lesson.jpg",
-          alt: "Actual Khanpanion fractions lesson showing concept notes, a worked example and topic practice.",
-          caption:
-            "The current application, captured from its local production export. Original explanations connect to targeted practice and reviewed Khan Academy material.",
+            "Record assisted attempts separately, generate new problems and require two unassisted answers before the skill counts as learned.",
         },
       ],
     },
     {
       n: "02",
-      heading: "State that survives a study break",
-      standfirst: "Progress stays coherent across study sessions.",
+      heading: "Saving progress on the device",
       blocks: [
         {
           kind: "p",
-          text: "I built device-local study state so learners can leave a practice session and return to the same section and question. Answers persist immediately; active exam time is saved periodically and when the page is hidden. Pauses and section breaks are excluded from active time, and overtime is reported without taking the questions away.",
-        },
-        {
-          kind: "image",
-          src: "/work/khanpanion/backtrack.jpg",
-          alt: "The actual BACKTRACK learning session with a visual explanation and the prerequisite route alongside it.",
-          caption:
-            "A real fractions session. The explanation, current skill and destination share one learning state.",
+          text: "Answers save immediately. During a mock exam, the elapsed time also saves every eight seconds and whenever the page is hidden, so an accidentally closed tab costs very little. Pauses and section breaks don’t count. A student who runs out of time can keep answering, and the results show how far over they went.",
         },
         {
           kind: "ledger",
           rows: [
             {
-              key: "Learning state",
+              key: "Practice session",
               value:
-                "Explicit phases for checks, feedback, explanation, pause and return.",
+                "The current phase: check, feedback, lesson, pause or return.",
             },
             {
-              key: "Assessment state",
+              key: "Mock exam",
               value:
-                "Saved answers, current question, active elapsed time and result-key visibility.",
+                "Saved answers, current question, active time and whether the answer key is visible.",
             },
             {
-              key: "Study planning",
+              key: "Study plan",
               value:
-                "Goal and routine selections generate a weekly calendar with editable sessions and .ics export.",
+                "A weekly calendar built from the student’s goal and routine, with editable sessions and .ics export.",
             },
             {
-              key: "Evidence boundaries",
+              key: "Learning record",
               value:
-                "Independent answers, assisted work, resource visits and recall self-reports retain distinct meanings.",
+                "Independent answers, assisted answers, opened lessons and self-reported recall, each stored separately.",
             },
           ],
         },
@@ -129,40 +108,29 @@ export const khanpanion: Project = {
     },
     {
       n: "03",
-      heading: "Content, computation and delivery",
-      standfirst:
-        "One web application connects the reviewer, practice bank and college bridge.",
+      heading: "Keeping the app simple to deliver",
       blocks: [
         {
           kind: "p",
-          text: "The interface brings together topic review, generated practice, timed mock exams, recall cards and first-year prerequisite paths. Khan Academy Philippine curriculum units are matched to relevant topics. Question generation and answer checking live in reusable modules rather than being embedded in individual screens.",
+          text: "Khanpanion combines topic review, generated practice, timed mock exams, recall cards and first-year college preparation, with lessons matched to Khan Academy’s Philippine curriculum. Question generation and answer checking live in their own modules, so every screen follows the same rules.",
         },
         {
           kind: "p",
-          text: "The main study application ships as a static Next.js export on Vercel. Progress stays local and the core learning routes need no account or runtime generative service. Initial loading and Khan Academy content still need connectivity. Optional shared study groups use a separate backend; the browser’s private learning records stay local.",
+          text: "The study app is a static Next.js export on Vercel. It needs no account, and learning records stay on the student’s device. Loading the site and watching Khan Academy lessons still takes an internet connection. Optional study groups run on a separate backend.",
         },
         {
           kind: "p",
-          text: "The source includes checks for generated mathematics and science answers, route transitions, exposed-question handling, saved-state validation and browser flows at phone and desktop widths. That gives the learning rules a verification surface beyond the appearance of a finished screen.",
+          text: "Automated tests recompute the generated math and science answers, follow the routing from phase to phase and confirm that a question the student has already seen doesn’t count as a new one. Browser tests cover phone and desktop screens.",
         },
       ],
     },
     {
       n: "04",
-      heading: "Developer, team lead, Grand Champion",
+      heading: "The school program we proposed",
       blocks: [
         {
-          kind: "lead",
-          text: "Grand Champion · Khan Academy Education Impact Challenge 2026 · ₱200,000 prize.",
-        },
-        {
           kind: "p",
-          text: "I led the team and developed the application across the learning engine, state management and interface. I also presented the product at the competition. The engineering challenge was making a broad study companion behave like one coherent system, with a clear next action and progress that keeps its meaning across visits.",
-        },
-        {
-          kind: "aside",
-          label: "Implementation plan",
-          text: "The school rollout proposes facilitator-supported sessions and Khan Academy classes. School reach and learning gains remain implementation and evaluation targets.",
+          text: "Our competition entry also included a plan for schools, with facilitator-led sessions, Khan Academy classes and an evaluation of whether students improve. I won’t claim learning gains until that evaluation is done.",
         },
       ],
     },

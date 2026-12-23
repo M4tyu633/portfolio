@@ -26,10 +26,10 @@ export default function MachineFigure() {
       <div className="border-rule flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b px-4 py-2.5">
         <span className="u-meta text-accent">CHIP-8</span>
         <span className="u-meta text-ink-3 tracking-[0.04em] normal-case">
-          35 instructions · 4 KB · 16 registers · 64 x 32
+          35 instructions · 4 KB memory · 16 registers · 64 × 32 display
         </span>
         <span className="u-meta text-ink-3 ml-auto tracking-[0.04em] normal-case opacity-70">
-          {started ? "running" : "loads when you press play"}
+          {started ? "running" : "loads when you boot it"}
         </span>
       </div>
 
@@ -66,7 +66,7 @@ export default function MachineFigure() {
               Boot the machine
             </span>
             <span className="machine-boot-note text-ink relative max-w-sm px-6 text-center text-[0.8125rem] leading-relaxed">
-              Start Brix, then explore the registers, memory and instructions.
+              Play Brix, then open the registers, memory and instructions.
             </span>
           </button>
         )}
@@ -75,24 +75,24 @@ export default function MachineFigure() {
       {/* Two captions, one per input method. The keyboard one is meaningless on
           a phone and the keypad one is noise on a desktop. */}
       <figcaption className="border-rule text-ink-3 border-t px-4 py-3 text-[0.8125rem] leading-relaxed [@media(pointer:fine)]:hidden">
-        The 16 buttons under the screen are the CHIP-8 keypad, labelled with the
-        keys they stand in for. Brix and Catch move with <Key>A</Key> and{" "}
+        The 16 buttons under the screen are the CHIP-8 keypad, labeled with the
+        keyboard keys they replace. Brix and Catch move with <Key>A</Key> and{" "}
         <Key>D</Key>; Pong is <Key>1</Key>/<Key>Q</Key> and <Key>4</Key>/
         <Key>R</Key>. The game library switches between ROMs, and{" "}
-        <em>Inspect machine</em> reveals the machine state, though it needs a
-        wider screen to be legible.
+        <em>Inspect machine</em> opens the machine state, which is easier to
+        read on a wider screen.
       </figcaption>
 
       <figcaption className="border-rule text-ink-3 border-t px-4 py-3 text-[0.8125rem] leading-relaxed [@media(pointer:coarse)]:hidden">
-        Click the canvas so it takes the keyboard. The 16-key pad maps to{" "}
+        Click the screen to use your keyboard. The 16-key pad maps to{" "}
         <Key>1 2 3 4</Key> <Key>Q W E R</Key> <Key>A S D F</Key>{" "}
         <Key>Z X C V</Key>. Brix and Catch move with <Key>A</Key> and{" "}
         <Key>D</Key>; Pong is <Key>1</Key>/<Key>Q</Key> and <Key>4</Key>/
         <Key>R</Key>. <Key>Space</Key> pauses, <Key>N</Key> steps one
         instruction, <Key>Tab</Key> leaves the game, <Key>Backspace</Key>{" "}
-        resets, <Key>[</Key> and <Key>]</Key> change the clock, and{" "}
-        <Key>F1</Key> to <Key>F5</Key> toggle the hardware quirks. <Key>H</Key>{" "}
-        folds the debugger in and out.
+        resets, <Key>[</Key> and <Key>]</Key> change the clock speed and{" "}
+        <Key>F1</Key> to <Key>F5</Key> switch the hardware quirks. <Key>H</Key>{" "}
+        opens and closes the debugger.
       </figcaption>
     </figure>
   );

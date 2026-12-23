@@ -9,7 +9,7 @@ import { Arrow } from "@/components/ui/Signal";
 export const metadata: Metadata = {
   title: "Experience",
   description:
-    "UI design, front-end development, internal tools and local AI at PC Express. Building and demonstrating local AI as an NVIDIA Campus Ambassador.",
+    "My work as a Junior Software Engineer (Intern) at PC Express and a Campus Ambassador for NVIDIA Philippines: internal tools, UI design and local AI.",
   alternates: { canonical: "/experience" },
 };
 export default function Experience() {

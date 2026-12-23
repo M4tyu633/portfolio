@@ -1,4 +1,3 @@
-import { experience } from "./experience";
 import type { LabEntry } from "./types";
 
 /* /about and /lab: the two index-level pages whose content is not a project or
@@ -6,9 +5,9 @@ import type { LabEntry } from "./types";
 
 export const about = {
   paragraphs: [
-    "At PC Express, I work with people who plan posts, review store reports and manage products. A lot of my work starts with a spreadsheet. I ask which parts take the longest and what mistakes are hardest to catch, then build a tool around the answers.",
-    "As an NVIDIA Campus Ambassador, I build local AI applications across a range of GeForce RTX GPUs and tailor talks and demos to different audiences.",
-    "Before computer science, I spent three years in competitive debate. I still enjoy the part where someone asks a question I hadn’t thought of. It’s one reason I like presenting the software I build.",
+    "Some of my projects start with curiosity. I wanted to understand how an emulator works, so I wrote one. Others start with a team and a deadline, like the five days I had to build Tumbang Preso.",
+    "At PC Express, the starting point is usually a spreadsheet. I work with people who plan posts, review store reports and manage products. I ask which parts take the longest and which mistakes are hardest to catch, then build a tool around their answers.",
+    "I still enjoy it when someone asks a question I hadn’t thought of. It’s one reason I like presenting the software I build.",
   ],
   portrait: {
     src: "/images/profile.jpg",
@@ -21,23 +20,22 @@ export const about = {
       project: "Khanpanion",
       href: "/work/khanpanion",
       label: "Learning design",
-      problem: "How can we tell if a student can solve a problem on their own?",
-      text: "I track assisted attempts separately. After a hint, Khanpanion checks the same skill with two fresh questions before it records progress.",
+      problem: "A correct answer can hide a gap.",
+      text: "If a student needed a hint, Khanpanion records that attempt separately and checks the same skill with two new problems.",
     },
     {
       project: "eGovMed",
       href: "/work/egovmed",
       label: "Patient safety",
-      problem: "An AI triage model could under-rate a real emergency.",
-      text: "I added rules that set a minimum urgency level from the reported symptoms. The model can raise that level, but a bad response can’t lower it.",
+      problem: "An AI model could underrate an emergency.",
+      text: "I added rules that set a minimum urgency level from the reported symptoms. The model can raise that level but can’t lower it.",
     },
     {
       project: "Tumbang Preso",
       href: "/work/tumbang-preso",
       label: "Online play",
-      problem:
-        "Players on different home and mobile networks couldn’t reach each other.",
-      text: "I deployed dedicated game servers on a Linux VPS with join codes, so four players on any network can meet in the same match.",
+      problem: "Players on different networks couldn’t reach each other.",
+      text: "I set up dedicated servers on a Linux VPS with join codes, so people on different connections could meet in the same match.",
     },
   ],
   /* Short annotations for a reader outside the Philippines, who has no reason
@@ -45,15 +43,15 @@ export const about = {
   credentials: [
     {
       label: "University Scholar",
-      text: "Cumulative GWA 1.0375. On the UP scale 1.0 is the highest possible grade. Expected BSCS 2029.",
+      text: "Cumulative GWA of 1.0375, where 1.0 is the highest possible grade.",
     },
     {
       label: "DOST Undergraduate Scholar",
-      text: "A Philippine government scholarship for students in science and engineering, awarded by the Department of Science and Technology.",
+      text: "A Philippine government scholarship for science and engineering students, awarded by the Department of Science and Technology.",
     },
     {
       label: "Debate",
-      text: "NASH DC, PSDC, UP Diliman Debates, XSDC, ASDC. Quarterfinalist at the Ateneo Peace Debate.",
+      text: "Quarterfinalist at the Ateneo Peace Debate after three years of national tournaments, including NASH DC, PSDC and the UP Diliman Debates.",
     },
   ],
 };
@@ -66,17 +64,34 @@ export const timeline: {
   note?: string;
 }[] = [
   {
-    period: "2025 – present",
-    role: "BS Computer Science, University Scholar",
+    period: "2025 – Present",
+    role: "BS Computer Science",
     org: "University of the Philippines Manila",
-    note: "DOST Undergraduate Scholar. Active in Google Developer Group and UP Socomsci.",
+    note: "University Scholar and DOST Undergraduate Scholar. Active in Google Developer Group and UP Socomsci.",
   },
-  ...experience,
+  {
+    period: "Oct 2026 – Present",
+    role: "Junior Software Engineer (Intern)",
+    org: "PC Express",
+    note: "Internal tools, reporting dashboards, local AI and the Shopify storefront.",
+  },
+  {
+    period: "Oct 2026 – Present",
+    role: "Campus Ambassador",
+    org: "NVIDIA Philippines",
+    note: "Local AI applications for GeForce RTX GPUs, shown through talks, workshops and demos.",
+  },
   {
     period: "2026",
     role: "Team lead and developer",
     org: "Khanpanion",
     note: "Grand Champion, Khan Academy Education Impact Challenge 2026.",
+  },
+  {
+    period: "2026",
+    role: "Full-stack developer",
+    org: "eGovMed",
+    note: "Grand Champion, eGov Hackathon PH 2026.",
   },
   {
     period: "2026",
@@ -86,31 +101,25 @@ export const timeline: {
   },
   {
     period: "2026",
-    role: "Full-stack developer · service integrations",
-    org: "eGovMed",
-    note: "Grand Champion, eGov Hackathon PH 2026.",
-  },
-  {
-    period: "2026",
-    role: "Lead developer",
-    org: "AMD Developer Hackathon ACT II, Track 3",
-    note: "Led an international, cross-timezone team building GlycoSwarm AI.",
+    role: "Team lead",
+    org: "GlycoSwarm AI",
+    note: "AMD Developer Hackathon ACT II, Track 3, with an international team.",
   },
   {
     period: "2025 – 2026",
-    role: "AI application and LLM work",
-    org: "Independent",
-    note: "Tested local inference, built document summarizers with retrieval and compared prompts across model versions.",
+    role: "Independent AI projects",
+    org: "Self-directed",
+    note: "Ran models locally, built document summarizers with retrieval and compared prompts across model versions.",
+  },
+  {
+    period: "2022 – 2025",
+    role: "Class valedictorian and math team captain",
+    org: "PAREF Southridge School",
   },
   {
     period: "2022 – 2025",
     role: "Competitive debater",
-    org: "National tournaments, Philippines",
-  },
-  {
-    period: "2022 – 2025",
-    role: "Math team captain, class valedictorian",
-    org: "PAREF Southridge School",
+    org: "National tournaments in the Philippines",
   },
 ];
 

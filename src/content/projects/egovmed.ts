@@ -18,7 +18,7 @@ export const egovmed: Project = {
   world: "egov",
   display: "franklin",
   oneLiner:
-    "Assess and route the patient before they join the queue, on the government's own API stack.",
+    "A patient app that connects eight government services, from sign-in and symptoms to booking and payment. Grand Champion, eGov Hackathon PH 2026.",
   did: "Full-stack development, government-service adapters and patient workflows.",
   outcome: "Grand Champion · eGov Hackathon PH",
   media: {
@@ -42,7 +42,7 @@ export const egovmed: Project = {
       label: "My role",
       value: "Full-stack development · API adapters · patient workflows",
     },
-    { label: "Team", value: "BH Studios, UP Manila" },
+    { label: "Team", value: "Bisaya Hackers, UP Manila" },
     { label: "Event", value: "eGov Hackathon PH 2026" },
     { label: "Result", value: "Grand Champion" },
     { label: "Pilot target", value: "Philippine General Hospital" },

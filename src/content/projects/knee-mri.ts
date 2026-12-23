@@ -17,7 +17,7 @@ export const kneeMri: Project = {
   world: "reading",
   display: "plex",
   oneLiner:
-    "Twelve knee findings scored from a multi-series DICOM study, in a reading station with real series previews.",
+    "A PyTorch model that scores 12 knee MRI findings, with a viewer for comparing its scores to radiology reports. Macro AUC 0.843, strict out-of-fold.",
   did: "The whole chain, from raw DICOM to a browser reading station.",
   outcome: "0.843 macro AUC, strict out-of-fold",
   media: {
@@ -25,10 +25,11 @@ export const kneeMri: Project = {
     src: "/work/knee-mri/reading-room.webp",
     alt: "The redesigned Knee MRI station: a large sagittal preview, series navigation and held-out scores beside radiologist annotations.",
   },
-  built: ["PyTorch", "DINOv2", "ONNX Runtime", "Next.js 16", "React 19"],
+  built: ["PyTorch", "DINOv2", "ONNX Runtime", "Next.js", "React"],
   // ⚠ No `repo` here on purpose: M4tyu633/knee-mri-reader is PRIVATE, so a
   // source link would 404 for every visitor. Add it if the repo is opened up.
   links: { demo: "https://knee-mri-reader.vercel.app/" },
+  linkLabels: { demo: "Open the viewer" },
   facts: [
     {
       label: "Dataset",
@@ -51,118 +52,121 @@ export const kneeMri: Project = {
   sections: [
     {
       n: "01",
-      heading: "Hospitals do not hand you clean tensors",
+      heading: "Making every study line up",
       blocks: [
         {
           kind: "p",
-          text: "A single patient study contains anywhere from 3 to 12 separate image series, shot on GE, Siemens and Philips machines with arbitrary vendor series names, variable slice spacing, and mixed left and right knees. You cannot feed raw folders into a vision network and expect the axes to mean anything.",
+          text: "One study can contain 3 to 12 image series from a GE, Siemens or Philips scanner. Series names, slice spacing and the side of the body all vary. A model can’t learn much from those images until every study is arranged the same way.",
         },
         {
           kind: "p",
-          text: "The normalizer reads the directional cosine vectors out of `ImageOrientationPatient` and projects each volume into its true anatomical plane, then slots the series into six canonical buckets: SAG FS, COR FS, AX FS, SAG PD, COR T1, SAG T1. Slices are ordered anatomically, lateral to medial or superior to inferior, and right knees are mirrored so that the medial femoral condyle lands on the same coordinate in every study.",
+          text: "I read the direction vectors in the DICOM `ImageOrientationPatient` field, work out each volume’s anatomical plane and sort the series into six view types. Three are fat-suppressed, one in each plane. The others are sagittal proton density, coronal T1 and sagittal T1. Slices follow a fixed anatomical order and right knees are mirrored, so the same structure appears in the same place in every study.",
         },
       ],
     },
     {
       n: "02",
-      heading: "58 labelled studies against 4,349 free-text reports",
+      heading: "Turning written reports into labels",
       blocks: [
         {
           kind: "figures",
           items: [
-            {
-              value: "58",
-              label: "Studies with expert ground truth",
-              tone: "bad",
-            },
-            { value: "4,349", label: "With only a free-text report" },
-            { value: "9", label: "Languages those reports were written in" },
+            { value: "58", label: "Studies with expert labels" },
+            { value: "4,349", label: "Studies with only a written report" },
+            { value: "9", label: "Languages across the reports" },
           ],
         },
         {
           kind: "p",
-          text: "English, Spanish, German, Greek, Bulgarian, Turkish, Portuguese, Italian and French. A regex or a single naive model pass fails on negation (*“no evidence of ACL tear”*, *“ligaments intact”*) and on qualifiers (*“degenerative signal without surfacing tear”*), and both of those failure modes produce confidently wrong labels rather than missing ones.",
+          text: "The reports were written in English, Spanish, German, Greek, Bulgarian, Turkish, Portuguese, Italian and French. Keyword matching breaks on phrases such as *“no evidence of ACL tear”* because it finds the tear and misses the negation. That teaches the model a wrong answer with full confidence.",
         },
         {
           kind: "p",
-          text: "I prompted three distinct language models with clinical few-shot examples and took their consensus vote. Scored against the 58 gold-standard cases, consensus reached 0.89 agreement against 0.87 for a single model, and I ran a paired bootstrap test to check the gap was real rather than a lucky split.",
+          text: "I prompted three language models with clinical examples and took a majority vote. Checked against the 58 expert-labeled studies, the vote reached 0.89 agreement, compared with 0.87 for a single model. The difference held up under a paired bootstrap test.",
         },
         {
           kind: "aside",
-          label: "Where the leverage actually was",
-          text: "Clean training labels were the single highest-leverage improvement in the entire project. Nothing I did to the architecture moved the metric as much as fixing what the architecture was being told.",
+          label: "What helped most",
+          text: "Cleaner labels improved the score more than any change I made to the architecture.",
         },
       ],
     },
     {
       n: "03",
-      heading: "Twelve heads, six views, one attention pattern each",
+      heading: "Letting each finding choose its views",
       blocks: [
         {
           kind: "p",
-          text: "Different abnormalities live in different planes. An ACL tear is obvious on a sagittal fluid-sensitive cut and invisible on an axial slice. Joint effusion and popliteal cysts are diagnosed primarily on axial sequences. Cartilage loss and bone marrow lesions need coronal T1 and fluid-suppressed views. A single shared representation has to compromise across all of that.",
+          text: "Different problems show up best in different planes. ACL tears are clearest on sagittal images. Joint effusion and popliteal cysts are mainly read on axial images. Cartilage loss and bone marrow lesions need coronal T1 and fat-suppressed views.",
         },
         {
           kind: "p",
-          text: "A frozen DINOv2 extracts patch features per slice, pooled across each series volume. On top of that sits a cross-view attention module with twelve independent classification heads, so each finding learns its own weighting across the six view slots rather than inheriting one.",
+          text: "A frozen DINOv2 backbone extracts features from each slice and pools them across the series. A cross-view attention module then feeds 12 separate classification heads, so each finding learns how much weight to give each of the six views.",
         },
       ],
     },
     {
       n: "04",
-      heading: "0.997, and why I report 0.843",
+      heading: "Why I report 0.843",
       blocks: [
         {
           kind: "figures",
-          caption: "The same twenty-model ensemble, scored two ways.",
+          caption: "The same 20-model ensemble, scored two ways.",
           items: [
             {
-              value: "0.997",
-              label: "Macro AUC on its own training data",
-              tone: "bad",
+              value: "0.843",
+              label: "Macro AUC on studies the models hadn’t seen",
+              tone: "good",
             },
             {
-              value: "0.843",
-              label: "Macro AUC, strict out-of-fold",
-              tone: "good",
+              value: "0.997",
+              label: "Macro AUC on their own training data",
+              tone: "bad",
             },
           ],
         },
         {
           kind: "p",
-          text: "In clinical work, memorisation is the dangerous failure. The first number is what the model remembers. The second is what it can do on studies it has never seen, and it is the only one worth quoting.",
+          text: "The higher number mostly measures memory. For the out-of-fold score, each of the 58 expert-labeled studies is scored only by models that never trained on it, which is closer to how the ensemble would handle a new patient.",
+        },
+        {
+          kind: "p",
+          text: "AUC describes ranking. Given one knee with a finding and one without, an AUC of 0.843 means the model scores the right one higher about 84 times out of 100. It doesn’t set a cutoff for diagnosis, and 58 studies is a small test set.",
         },
         {
           kind: "ledger",
           rows: [
             { key: "Medial osteoarthritis", value: "0.96" },
+            { key: "Baker’s cyst", value: "0.95" },
             { key: "Joint effusion", value: "0.95" },
-            { key: "Baker's cyst", value: "0.95" },
-            { key: "Fracture", value: "0.90" },
-            { key: "MCL tear", value: "0.89" },
             { key: "ACL tear", value: "0.88" },
+            { key: "Lateral osteoarthritis", value: "0.71" },
+            { key: "Lateral meniscus tear", value: "0.64" },
           ],
         },
         {
           kind: "p",
-          text: "Twenty models over a 5-fold stratified split, aggregated by out-of-fold rank pooling rather than by averaging sigmoid probabilities. Logit scales differ across folds, so averaging raw probabilities introduces calibration distortion; converting to percentile ranks first optimises the thing ROC AUC actually measures.",
+          text: "Those are three of the strongest findings, one from the middle and the two weakest. The ensemble combines 20 models across a five-fold stratified split. I converted each model’s scores to percentile ranks before combining them because raw scores from different folds sit on different scales, and AUC depends only on order.",
         },
       ],
     },
     {
       n: "05",
-      heading: "The reading station",
+      heading: "Using the viewer",
       blocks: [
         {
           kind: "p",
-          text: "The reading station opens on a large real scan preview. Select a study, switch between acquired series, adjust preview zoom and contrast, and compare twelve held-out scores against radiologist annotations. The bundled cases contain one frame per series, not navigable slice stacks. The original report remains available. Upload inference parses DICOM locally and sends the derived image tensor to a single exported ONNX member, separate from the twenty-model ensemble used for the reported evaluation.",
+          text: "Choose a study, switch between its series, adjust the zoom and contrast and compare 12 held-out scores with the radiologist’s annotations and original report. The sample cases show one frame from each series.",
+        },
+        {
+          kind: "p",
+          text: "You can also upload a scan. The browser reads the DICOM file locally and sends a processed image tensor to one exported ONNX model. That model is separate from the 20-model ensemble, so the 0.843 result doesn’t describe it. The project is for research and isn’t a diagnostic tool.",
         },
         {
           kind: "image",
           src: "/work/knee-mri/reading-room.webp",
-          alt: "The reading station with a real scan preview, series navigation and per-finding model scores.",
-          caption:
-            "The station, with the twelve findings scored down the right.",
+          alt: "The viewer with a scan preview, series navigation and a score for each finding.",
+          caption: "The viewer, with the 12 scores on the right.",
         },
       ],
     },

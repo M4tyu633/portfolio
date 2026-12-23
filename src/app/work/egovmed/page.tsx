@@ -32,25 +32,25 @@ export default function EgovPage() {
           <div>
             <h2>Two ways to run a visit</h2>
             <p>
-              The demo runs the patient journey with sample data. I built
-              adapters that let each service switch to its live API
-              independently. The production configuration blocks startup if a
-              credential is missing or a sample adapter is still enabled.
+              Government sandboxes weren’t always available during the
+              hackathon. I gave each of the eight services its own adapter with
+              a live mode and a sample mode, so one outage wouldn’t stop the
+              whole visit. The demo on this site runs on sample data.
             </p>
             <p>
-              Clinical records stay off the blockchain. The system stores a
-              fingerprint of the record there so a hospital can check whether it
-              has changed.
+              That switch needed a safeguard. In its production configuration,
+              the app refuses to start if a service is missing credentials or
+              still set to sample data.
             </p>
           </div>
         </section>
 
         <section className="egov-boundaries" aria-labelledby="boundaries">
           <div className="egov-boundaries-head">
-            <h2 id="boundaries">When a service goes down</h2>
+            <h2 id="boundaries">When things go wrong</h2>
             <p>
-              Each step has a fallback. Here’s what a patient can still do
-              during an outage.
+              I decided in advance what each step should do when a service fails
+              or a request can’t be trusted.
             </p>
           </div>
           <ol data-seq="rows">
@@ -70,22 +70,22 @@ export default function EgovPage() {
             eGov Hackathon PH 2026
           </h2>
           <PhotoStrip
-            label="eGovPH Hackathon 2026"
+            label="eGov Hackathon PH 2026 photos"
             photos={[
               {
                 src: "/work/egovmed/medals.webp",
-                alt: "Ten eGovPH Hackathon 2026 medals held up in a circle by the finalists.",
-                caption: "Ten teams. Ten medals.",
+                alt: "Five eGov Hackathon PH medals held together in a circle.",
+                caption: "Our medals from the hackathon.",
               },
               {
                 src: "/work/egovmed/pitch.webp",
-                alt: "Matthew presenting eGovMed on stage at the eGovPH Hackathon.",
+                alt: "Matthew presenting eGovMed on stage at eGov Hackathon PH.",
                 caption: "Presenting the patient journey to the judges.",
               },
               {
                 src: "/work/egovmed/team.webp",
-                alt: "The eGovMed team and other finalists at the eGovPH Hackathon venue.",
-                caption: "Our team with the other finalists.",
+                alt: "The eGovMed team in a group photo at eGov Hackathon PH.",
+                caption: "Our team at the venue.",
               },
             ]}
           />
@@ -95,13 +95,14 @@ export default function EgovPage() {
             <p>eGov Hackathon PH 2026</p>
             <h2>Grand Champion</h2>
             <p>
-              I walked the judges through a visit on my phone. Our team proposed
-              Philippine General Hospital as a pilot site.
+              I gave the live demo from my phone and followed one patient from
+              sign-in to payment. Our team proposed Philippine General Hospital
+              as a pilot site.
             </p>
           </div>
           <nav aria-label="Continue from eGovMed">
             <Link href="/achievements/egov-hackathon">
-              What happened at the event
+              Read the award story
             </Link>
             {projectLinks(egovmed).map((l) => (
               <a

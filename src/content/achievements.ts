@@ -24,12 +24,12 @@ export const achievements: Achievement[] = [
     slug: "gear-up-ncr",
     title: "Gear Up NCR Esports Game Dev Challenge",
     result: "Grand Champion",
-    org: "National Capital Region",
+    org: "Team BH Studios",
     year: "2026",
     tier: "A",
     project: "tumbang-preso",
     summary:
-      "I built Tumbang Preso for BH Studios. Our game was selected to represent NCR at the national finals in General Santos City.",
+      "I was the sole developer of Tumbang Preso for BH Studios. The game was selected to represent NCR at the national finals.",
     lede: "We waded in through knee-deep floodwater on the first morning. On the third, the game was going to nationals.",
     facts: [
       { label: "Event", value: "Gear Up NCR Esports Game Dev Challenge" },
@@ -105,12 +105,12 @@ export const achievements: Achievement[] = [
     slug: "egov-hackathon",
     title: "eGov Hackathon PH",
     result: "Grand Champion",
-    org: "Bisaya Hackers",
+    org: "Team Bisaya Hackers",
     year: "2026",
     tier: "A",
     project: "egovmed",
     summary:
-      "eGovMed connects patient intake, identity, booking and payment through eight government services. I built across the React interface, Express backend and service adapters.",
+      "I worked across the full stack, integrated eight government services and gave the live demo to the judges.",
     lede: "Grand Champion.",
     facts: [
       { label: "Event", value: "eGov Hackathon PH 2026" },
@@ -180,24 +180,24 @@ export const achievements: Achievement[] = [
     title: "AMD Developer Hackathon ACT II",
     result: "Entrant, Track 3",
     org: "Team Snowfall",
-    context: "Track 3: Unicorn. International, remote. No placement awarded.",
+    context: "Online international hackathon. We entered Track 3, Unicorn.",
     year: "2026",
     tier: "B",
     project: "glycoswarm-ai",
     summary:
-      "Lead developer on GlycoSwarm AI for an international, cross-timezone team. Four specialist agents in parallel over NHANES lab panels, served live on an MI300X through Ollama with failover to a hosted provider. I designed and delivered the demo and the deck. No placement was awarded to the team, and this is here as an entry rather than as a result.",
+      "I led an international team building GlycoSwarm AI, a research prototype that sends lab values to four specialist agents. It ran on an AMD MI300X, with a hosted model as backup.",
   },
   {
     n: "04",
     slug: "kaspersky-ctf",
     title: "Kaspersky International CTF 2026",
     result: "42nd in Asia & Oceania",
-    org: "BHackers · 1,263 points",
-    context: "International cybersecurity capture-the-flag competition.",
+    org: "Team BHackers · 1,263 points",
+    context: "An international cybersecurity competition.",
     year: "2026",
     tier: "B",
     summary:
-      "My first international benchmark: a 24-hour regional competition alongside Clarence S. Pagaduan as BHackers. We were invited to represent UP Manila and the Philippines in a field that included experienced CTF players and professionals. We finished 42nd in Asia & Oceania with 1,263 points.",
+      "This was my first international capture-the-flag competition. Clarence Pagaduan and I were invited to represent UP Manila and the Philippines, and we spent 24 hours working through challenges against teams that included security professionals.",
   },
   {
     n: "05",
@@ -206,8 +206,8 @@ export const achievements: Achievement[] = [
     result: "Scholar",
     org: "Department of Science and Technology",
     context:
-      "Philippine government scholarship for students in science and engineering.",
-    year: "2025 – present",
+      "A Philippine government scholarship for science and engineering students.",
+    year: "2025 – Present",
     tier: "C",
   },
   {
@@ -217,8 +217,8 @@ export const achievements: Achievement[] = [
     result: "GWA 1.0375",
     org: "University of the Philippines Manila",
     context:
-      "UP honours standing. On the UP grading scale 1.0 is the highest possible grade.",
-    year: "2025 – present",
+      "An academic honor at UP, where 1.0 is the highest possible grade.",
+    year: "2025 – Present",
     tier: "C",
   },
   {
@@ -227,7 +227,7 @@ export const achievements: Achievement[] = [
     title: "Olymphysics NCR",
     result: "Top 5 Finalist",
     org: "National Capital Region",
-    context: "Regional physics olympiad. NCR is Metro Manila.",
+    context: "A physics olympiad for schools in Metro Manila.",
     year: "2025",
     tier: "C",
   },
@@ -237,7 +237,8 @@ export const achievements: Achievement[] = [
     title: "Philippine Statistics Quiz",
     result: "5th Place",
     org: "National Capital Region",
-    context: "National competition run by the Philippine Statistics Authority.",
+    context:
+      "A statistics competition run by the Philippine Statistics Authority.",
     year: "2025",
     tier: "C",
   },
@@ -247,7 +248,7 @@ export const achievements: Achievement[] = [
     title: "UPLB Code Wars",
     result: "Competitor",
     org: "Shadow-coding competition",
-    context: "Competitive programming, hosted by UP Los Banos.",
+    context: "A competitive programming event hosted by UP Los Baños.",
     year: "2025",
     tier: "C",
   },
@@ -260,30 +261,30 @@ export const achievements: Achievement[] = [
     year: "2025",
     tier: "B",
     summary:
-      "Class Valedictorian and Gold Medalist. Captained the math team, ran tutoring sessions and mentored peers for local competitions.",
+      "I graduated as class valedictorian and gold medalist. I also captained the math team, ran tutoring sessions and helped classmates prepare for local competitions.",
   },
   {
     n: "11",
     slug: "competitive-debate",
-    title: "Competitive debate",
+    title: "Competitive Debate",
     result: "Quarterfinalist, Ateneo Peace Debate",
     org: "National tournaments",
     year: "2022 – 2025",
     tier: "B",
     summary:
-      "Three years on the national circuit: NASH DC at DLSU, PSDC at Ateneo, UP Diliman Debates, XSDC and ASDC, with a quarterfinal at the Ateneo Peace Debate. It is still the most useful thing I have done for explaining a technical system to people who were not there while I built it.",
+      "I spent three years on the national circuit, including NASH DC, PSDC, the UP Diliman Debates, XSDC and ASDC, and reached the quarterfinals of the Ateneo Peace Debate. It’s still the best training I’ve had for explaining a technical system to someone who wasn’t there when I built it.",
   },
   {
     n: "12",
     slug: "khan-academy-education-impact",
     title: "Khan Academy Education Impact Challenge",
     result: "Grand Champion",
-    org: "Enactus Philippines · KEIC 2026 · ₱200,000 prize",
+    org: "Enactus Philippines · ₱200,000 grand prize",
     year: "2026",
     tier: "A",
     project: "khanpanion",
     summary:
-      "I led the team, built the learning engine and presented Khanpanion to the judges. We won the ₱200,000 team prize.",
+      "I led the team, built the learning engine, worked on the interface and presented Khanpanion to the judges.",
   },
 ];
 

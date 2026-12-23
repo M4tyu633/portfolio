@@ -3143,3 +3143,40 @@ html:has(.exhibit dialog[open]) {
     transform: scale(0.94);
   }
 }
+
+/* Align the Tumbang Preso sections with its opening, the way the eGovMed and
+   GlycoSwarm pages already are. */
+@media (min-width: 741px) {
+  .tp-world > section > .mx-auto.max-w-\[92rem\],
+  .tp-world > section > [data-surface] > .mx-auto.max-w-\[92rem\] {
+    max-width: none;
+    padding-inline: max(6.5vw, (100% - 1360px) / 2);
+  }
+}
+/* The footer and project details share the measure of the page above them. */
+body:has(.exhibit) :is(.ml-footer, #main) > .ml-wrap {
+  width: min(87%, 1360px);
+}
+@media (max-width: 970px) {
+  body:has(.exhibit) :is(.ml-footer, #main) > .ml-wrap {
+    width: 90%;
+  }
+}
+@media (max-width: 740px) {
+  body:has(.exhibit) :is(.ml-footer, #main) > .ml-wrap {
+    width: 88%;
+  }
+}
+/* Two-digit markers stay on one line inside .note-body, which allows breaks
+   anywhere. */
+.note-body li > span[aria-hidden] {
+  flex: none;
+  overflow-wrap: normal;
+}
+@media (min-width: 1001px) {
+  .egov-page .egov-boundaries li {
+    grid-template-columns:
+      minmax(0, 7rem) minmax(0, 1fr) minmax(0, 1.4fr)
+      minmax(0, 13.5rem);
+  }
+}

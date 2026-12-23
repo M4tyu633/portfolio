@@ -9,7 +9,7 @@ import { Arrow } from "@/components/ui/Signal";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Junior Software Engineer (Intern) at PC Express, NVIDIA Campus Ambassador and BS Computer Science student at UP Manila.",
+    "Computer science student at UP Manila, software engineering intern at PC Express and NVIDIA Campus Ambassador. My education, experience and certifications.",
 };
 
 export default function AboutPage() {
@@ -29,15 +29,16 @@ export default function AboutPage() {
                   <span className="ml-point" />
                 </h1>
                 <p>
-                  I study computer science at UP Manila. I design interfaces and
-                  build tools at PC Express. As an NVIDIA Campus Ambassador, I
-                  show people what they can do with AI on their own hardware.
+                  I study computer science at UP Manila and work as a software
+                  engineering intern at PC Express. As an NVIDIA Campus
+                  Ambassador, I show people what they can do with AI on their
+                  own hardware.
                 </p>
                 <p>
-                  I spent three years in competitive debate before entering
-                  hackathons. At eGov Hackathon PH, I got to write the code
-                  connecting eight government services and then give the live
-                  demo to the judges.
+                  I spent three years in competitive debate before my first
+                  hackathon, and it got me used to hard questions about my own
+                  work. At eGov Hackathon PH, I integrated eight government
+                  services and then gave the live demo to the judges.
                 </p>
                 <div className="ml-links">
                   <Link href="/experience" className="textlink">
@@ -52,7 +53,7 @@ export default function AboutPage() {
                 <Image
                   className="onstage"
                   src="/work/egovmed/pitch.webp"
-                  alt="Matthew presenting eGovMed"
+                  alt="Matthew presenting eGovMed on stage"
                   width={559}
                   height={730}
                   preload
@@ -81,8 +82,10 @@ export default function AboutPage() {
                   />
                   <h2>University of the Philippines Manila</h2>
                 </div>
-                <p>BS Computer Science, expected May 2029</p>
-                <p>{about.paragraphs[0]}</p>
+                <p>BS Computer Science, expected graduation May 2029</p>
+                {about.paragraphs.map((text) => (
+                  <p key={text}>{text}</p>
+                ))}
               </div>
               <aside aria-label="Education and debate">
                 {about.credentials.map((c) => (

@@ -4,61 +4,61 @@ export const patientStages = [
   {
     name: "Sign in",
     service: "eGovPH SSO",
-    sees: "One account, with a profile that carries through the visit.",
+    sees: "The patient signs in with an eGovPH account and their profile fills in automatically.",
     decision:
-      "Every integration has an explicit mock/live adapter. Production can refuse to start with mocks enabled.",
+      "eGovPH handles the login. Without its live credentials, the production app won’t start, so a sample identity can’t stand in for a real one.",
     failure: "Missing live credentials",
-    outcome: "Startup refused. No mock identity silently substituted.",
+    outcome: "The app refuses to start and names the missing service.",
     path: "config/env.js",
   },
   {
     name: "Triage",
     service: "eGov AI",
-    sees: "Describe symptoms in English, Tagalog or Taglish before joining a queue.",
+    sees: "They describe symptoms in English, Tagalog or Taglish and receive a suggested department and urgency level.",
     decision:
-      "A rule-based urgency floor sits beneath the model. The classifier cannot lower the urgency it sets.",
-    failure: "Model downgrades urgency",
-    outcome: "The rule-based floor remains. Urgency can only rise.",
+      "A language model reads the description. A separate set of rules sets the minimum urgency, and the model can only raise it.",
+    failure: "Model underrates an emergency",
+    outcome: "The rules keep the higher urgency level.",
     path: "integrations/egovAi.js",
   },
   {
     name: "Verify",
     service: "Face Liveness + eVerify",
-    sees: "Consent, a liveness capture, then a demographic match.",
+    sees: "With the patient’s consent, the app checks for a live person and matches their details with the national ID system.",
     decision:
-      "A patient-bound session expires after ten minutes. Redis atomically claims it before upstream verification.",
-    failure: "Replay the same session",
-    outcome: "One claim succeeds. The second request is rejected.",
+      "Each session belongs to one patient, works once and expires after ten minutes. Redis claims it in a single step, so two requests can’t both use it.",
+    failure: "Someone replays a session",
+    outcome: "The first request succeeds and the second is rejected.",
     path: "services/identityService.js",
   },
   {
     name: "Book",
     service: "eGovChain",
-    sees: "A booked appointment and records whose fingerprints can be checked.",
+    sees: "The patient picks a time. Each medical record gets a digital fingerprint that reveals any later change.",
     decision:
-      "The chain receives a hash and minimal metadata. Clinical payloads stay off-chain.",
-    failure: "Chain verification unavailable",
-    outcome: "Show unverified. An RPC error cannot become a green badge.",
+      "The blockchain stores the fingerprint, record type and time. Names and clinical details stay off it.",
+    failure: "The blockchain can’t be reached",
+    outcome: "The record shows as unverified until a check succeeds.",
     path: "integrations/egovChain.js",
   },
   {
     name: "Queue",
     service: "eMessage",
-    sees: "A queue number with an SMS confirmation.",
+    sees: "The app issues a queue number and sends a confirmation by SMS.",
     decision:
-      "Booking and notification have different failure boundaries. A message is useful; it is not the appointment.",
+      "The booking doesn’t depend on the text message. If the SMS fails, the app logs the problem and keeps the appointment.",
     failure: "SMS delivery fails",
-    outcome: "The booking survives. Notification failure does not undo it.",
+    outcome: "The appointment stays booked and the failure is logged.",
     path: "services/appointmentService.js",
   },
   {
     name: "Pay",
     service: "eGovPay + eReport",
-    sees: "A bill, estimated demo benefits, checkout and a reporting route.",
+    sees: "The patient reviews the bill with estimated benefits, pays online and can file a report about the visit.",
     decision:
-      "An unsigned callback is not proof of payment. The authenticated status path checks the gateway.",
-    failure: "Forge a paid callback",
-    outcome: "202 Accepted. Zero writes. The bill is not marked paid.",
+      "Anyone could send a fake payment notice, so the app never relies on one. It asks the payment gateway for the real status.",
+    failure: "A fake payment notice arrives",
+    outcome: "The server answers 202 and saves nothing. The bill stays unpaid.",
     path: "routes/payments.routes.js",
   },
 ];
@@ -70,25 +70,25 @@ export const specialistContracts = [
     inputs: ["eGFR", "UACR", "Creatinine"],
     fields: ["egfr", "uacr_mg_g", "creatinine_mg_dl"],
     responsibility:
-      "Look for early kidney stress in filtration and albumin measurements.",
+      "Checks filtration and albumin values for early signs of kidney stress.",
   },
   {
     name: "Retinal",
     id: "retinal",
     colour: "var(--gs-retinal)",
-    inputs: ["Systolic BP", "Diabetes duration"],
+    inputs: ["Systolic BP", "Years with diabetes"],
     fields: ["systolic_bp", "years_with_diabetes"],
     responsibility:
-      "Assess the retinal-risk signal available from blood pressure and diabetes duration. No retinal images are read.",
+      "Estimates retinal risk from blood pressure and years with diabetes. It doesn’t read eye images.",
   },
   {
     name: "Neuropathy",
     id: "neuropathy",
     colour: "var(--gs-neuro)",
-    inputs: ["Diabetes duration", "HbA1c"],
+    inputs: ["Years with diabetes", "HbA1c"],
     fields: ["years_with_diabetes", "a1c_percent"],
     responsibility:
-      "Use duration and HbA1c as the available nerve-risk inputs. Single-visit survey data does not provide day-to-day glucose variability.",
+      "Estimates nerve risk from HbA1c and years with diabetes. A single survey visit can’t show how glucose changes from day to day.",
   },
   {
     name: "Cardiovascular",
@@ -97,7 +97,7 @@ export const specialistContracts = [
     inputs: ["LDL", "HDL", "Triglycerides"],
     fields: ["ldl_mg_dl", "hdl_mg_dl", "triglycerides_mg_dl"],
     responsibility:
-      "Inspect the lipid panel independently of the other specialists.",
+      "Checks the cholesterol and triglyceride values for cardiovascular risk.",
   },
 ];
 /* ---------------------------------------------------------------------------

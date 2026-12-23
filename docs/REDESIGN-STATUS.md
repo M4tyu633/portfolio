@@ -1,3 +1,19 @@
+# Editorial pass and résumé, December 23, 2026
+
+The owner approved a full wording and formatting pass over every page, plus a new one-page résumé. The visual design is unchanged. Four scoped fixes sit at the end of src/app/css/exhibits.css: the Tumbang Preso gutters, the footer alignment on project and award pages, the CHIP-8 list numerals and the file name column in the eGovMed table.
+
+The résumé uses Times New Roman, black text on white and US Letter. Edit the text in scripts/build-resume.py, run `python scripts/build-resume.py` on Windows with Microsoft Word installed, then check artifacts/resume before copying the PDF to public/Matthew_Labrador_Resume.pdf. The script stops if the résumé runs past one page. The earlier blue sans-serif design and scripts/resume-template.docx are no longer used.
+
+Facts to keep:
+
+- Knee MRI: the 0.843 macro AUC was measured on the 58 expert-labeled studies. The 4,407 studies are the training set.
+- eGovMed: each of the eight services has a live mode and a sample mode. Do not say all eight ran live at the hackathon.
+- GlycoSwarm: Gemma 4 ran on the AMD MI300X. GLM 5.2 was the hosted fallback on Fireworks.
+- CardioSense: random forest and logistic regression both reached a 0.919 holdout AUC. The browser model is logistic regression.
+- The Gear Up NCR photo shows a trophy reading First Place. The owner confirmed Grand Champion as the title.
+
+---
+
 # Project pages and award stories, December 23, 2026
 
 Work, Experience, About and Awards are separate routes. Keep /achievements available for existing links. The award index and the case study headers share the three verified 2026 Grand Champion titles in src/content/champions.ts. Gear Up is the NCR win. The UP Manila tournament and Intel Gamer Days photos show separate showcases.

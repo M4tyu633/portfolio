@@ -30,48 +30,48 @@ export async function generateMetadata({
 const stories = {
   khanpanion: {
     intro:
-      "I wanted the judges to see what happened after a student got a question wrong.",
-    heading: "The missing step",
+      "I wanted the judges to see what happens after a student gets a question wrong.",
+    heading: "One wrong answer",
     paragraphs: [
-      "A student can struggle with ratios because they missed something much earlier, like equivalent fractions. I built a map of those connections so Khanpanion can work backward from a mistake to a lesson.",
-      "I led the team, wrote the learning engine and designed the interface. I also presented Khanpanion at the challenge.",
+      "The challenge was part of the Enactus Philippines National Competition and Innovation Summit on October 9 and 10, 2026.",
+      "A student can struggle with ratios because of something they missed much earlier, like equivalent fractions. Khanpanion is built around that connection, and it was the part I most wanted the judges to understand.",
+      "I led the team, built the learning engine, worked on the interface and presented the product.",
     ],
     caption: "Our team with the ₱200,000 grand prize.",
     detail: "/work/khanpanion/award-trophy.webp",
-    detailAlt: "The Khan Academy Education Impact Challenge trophy.",
-    outcome: "A second try",
+    detailAlt: "The Khanpanion team taking a selfie on stage with the trophy.",
+    outcome: "After the competition",
     after:
-      "After the lesson, Khanpanion gives the student two fresh problems. A hint can help someone through the lesson. Solving the next problems independently is what changes their progress.",
+      "Khanpanion is online and free to use. We also proposed a program for schools, with facilitator-led sessions and an evaluation of whether it helps students improve.",
   },
   egovmed: {
     intro:
       "I had to show how eight services fit into one patient’s hospital visit.",
     heading: "The live demo",
     paragraphs: [
-      "I wrote the patient interface and the adapters connecting eight government services. I walked the judges from sign-in through assessment, identity verification, booking, a queue number and payment on a phone.",
-      "I also built a separate simulation for each service. If a sandbox went offline during the presentation, I could still demonstrate the rest of the visit.",
+      "I worked across the full stack and integrated the services, so I also gave the demo. On my phone, I took the judges from sign-in and symptoms to identity verification, booking, a queue number and payment.",
+      "A live demo depends on other people’s servers. I built a sample mode for every service, so if one went offline while I was presenting, I could still show the rest of the visit.",
     ],
-    caption: "Our team at eGov Hackathon PH.",
+    caption: "Our team at eGov Hackathon PH 2026.",
     detail: "/work/egovmed/medals.webp",
-    detailAlt: "Finalists holding their medals together at eGov Hackathon PH.",
+    detailAlt: "Five eGov Hackathon PH medals held together in a circle.",
     outcome: "Before the queue",
     after:
-      "We moved the assessment to the start of the visit so a patient could find the right department before leaving home. Our team proposed Philippine General Hospital as a pilot site.",
+      "Our idea was to assess patients before they line up, so they could find the right department before leaving home. We proposed Philippine General Hospital as a pilot site.",
   },
   "tumbang-preso": {
-    intro:
-      "The first morning, we waded through knee-deep water with our laptops over our heads.",
-    heading: "Building through a typhoon",
+    intro: "We waded through knee-deep water with our laptops over our heads.",
+    heading: "Three days in a typhoon",
     paragraphs: [
       "The competition ran through a typhoon. Paul Andrei Recio, Clarence Pagaduan, Harry Gomez, Hans Xavier Lao and I entered as BH Studios.",
-      "I spent five days building the game. Then we spent three days on site, playing matches with visitors and answering the judges’ questions.",
+      "I had five days to build the game. After that came three days on site, playing matches with visitors and answering the judges’ questions.",
     ],
     caption: "BH Studios on stage after winning Gear Up NCR.",
     detail: "/work/tumbang/trophies.webp",
-    detailAlt: "The trophies from Gear Up NCR.",
-    outcome: "NCR’s entry at nationals",
+    detailAlt: "The Gear Up NCR trophy surrounded by the team’s certificates.",
+    outcome: "Representing NCR",
     after:
-      "Tumbang Preso became NCR’s entry for the national finals. I built the winning version in Godot and later rewrote it in Unity.",
+      "Tumbang Preso was selected to represent NCR at the national finals in General Santos City. People have also played it at PC Express’s Intel Gamer Days booth and in a tournament at UP Manila.",
   },
 };
 

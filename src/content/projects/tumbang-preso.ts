@@ -17,7 +17,7 @@ export const tumbangPreso: Project = {
   world: "tumbang",
   display: "daruma",
   oneLiner:
-    "A four-player networked take on the Filipino street game, built alone in five days.",
+    "A four-player online version of the Filipino street game, built solo in five days. Grand Champion, Gear Up NCR Esports Game Dev Challenge 2026.",
   did: "I built the whole game.",
   outcome: "Grand Champion · Gear Up NCR 2026",
   media: {
@@ -47,12 +47,12 @@ export const tumbangPreso: Project = {
       "https://drive.google.com/file/d/1zadxFIYe46-x3y5XQiFOI0cB80uuZlGs/view?usp=drive_link",
   },
   facts: [
-    { label: "Role", value: "Lead developer, built it solo" },
+    { label: "Role", value: "Sole developer" },
     { label: "Team", value: "BH Studios" },
-    { label: "Event", value: "Gear Up NCR, 6 to 8 August 2026" },
-    { label: "Result", value: "Grand Champion, representing NCR at Nationals" },
-    { label: "Nationals", value: "General Santos City, Mindanao" },
-    { label: "Built in", value: "Five days, empty project to shipped build" },
+    { label: "Event", value: "Gear Up NCR, August 6–8, 2026" },
+    { label: "Result", value: "Grand Champion" },
+    { label: "Nationals", value: "Selected to represent NCR" },
+    { label: "Built in", value: "Five days" },
   ],
 
   home: {

@@ -11,7 +11,7 @@ export const glycoswarm: Project = {
   world: "glyco",
   display: "plex",
   oneLiner:
-    "Four specialist agents score a patient in parallel, then hand their evidence to a synthesis agent.",
+    "A research prototype in which four AI agents assess different diabetes-related risks from the same lab results. Built for the AMD Developer Hackathon.",
   did: "Lead developer. I designed the graph.",
   outcome: "AMD Developer Hackathon · Track 3",
   media: {

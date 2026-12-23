@@ -20,7 +20,11 @@ export default function PatientSystem() {
   const [screen, label] = screens[stage];
 
   return (
-    <section className="visit" aria-label="What one visit crosses" id="s01">
+    <section
+      className="visit"
+      aria-label="Walkthrough of a sample visit"
+      id="s01"
+    >
       <div className="visit-top">
         <figure className="visit-device">
           <div className={"visit-screen" + (stage ? " original-screen" : "")}>
@@ -98,7 +102,7 @@ export default function PatientSystem() {
 
               {pulled ? (
                 <p className="visit-outcome" role="status">
-                  <span className="u-meta">Contained</span>
+                  <span className="u-meta">What happens</span>
                   {active.outcome}
                 </p>
               ) : null}

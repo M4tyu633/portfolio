@@ -2,23 +2,24 @@ import type { Project } from "../types";
 export const heartDisease: Project = {
   n: "06",
   slug: "heart-disease-prediction",
-  title: "Heart Disease Prediction",
+  title: "CardioSense",
   category: "ML / Clinical",
   year: "2025",
   world: "cardio",
   display: "plex",
   oneLiner:
-    "Change a biomarker and follow its signed contribution through to a locally computed model probability.",
+    "A research demo comparing three heart disease models on 920 patient records. Change a measurement and see how much it moves the score.",
   did: "Data preparation, model comparison, and the browser risk instrument.",
   outcome: "0.919 holdout AUC · Random Forest recall 89.2%",
   media: {
     src: "/work/heart/instrument.webp",
     alt: "CardioSense showing real UCI inputs, signed Logistic Regression contributions and the locally computed model probability.",
   },
-  built: ["Python", "scikit-learn", "Next.js 16", "TypeScript"],
+  built: ["Python", "scikit-learn", "pandas", "Next.js", "TypeScript"],
   links: {
     demo: "https://cardiosense-app.vercel.app",
   },
+  linkLabels: { demo: "Open CardioSense" },
   facts: [
     {
       label: "Dataset",
@@ -46,65 +47,78 @@ export const heartDisease: Project = {
   sections: [
     {
       n: "01",
-      heading: "Four hospitals, inconsistent records",
+      heading: "Combining records from four hospitals",
       blocks: [
         {
           kind: "p",
-          text: "The dataset combines Cleveland, Hungary, Switzerland and Long Beach. The pipeline imputes numeric values with training-set medians, standardizes them, and one-hot encodes categorical findings. Preprocessing is fitted inside the training pipeline; the saved transform is reused by browser inference.",
+          text: "The data comes from Cleveland, Hungary, Switzerland and Long Beach. The pipeline fills missing numbers with the training-set median, standardizes them and one-hot encodes the categories. I fit those steps on the training data only, so nothing leaks in from the test set. The browser reuses the same saved values.",
         },
       ],
     },
     {
       n: "02",
-      heading: "Keep the evaluation labels attached",
+      heading: "Comparing the three models",
       blocks: [
         {
           kind: "figures",
+          caption: "Holdout AUC on the 20% of records set aside for testing.",
           items: [
-            { value: "0.919", label: "Random Forest holdout ROC AUC" },
-            { value: "89.2", unit: "%", label: "Random Forest holdout recall" },
+            { value: "0.919", label: "Random forest" },
+            { value: "0.919", label: "Logistic regression" },
+            { value: "0.917", label: "Gradient boosting" },
+          ],
+        },
+        {
+          kind: "ledger",
+          rows: [
             {
-              value: "0.891",
-              unit: "±0.019",
-              label: "Random Forest five-fold CV AUC",
+              key: "Random forest",
+              value: "89.2% holdout recall, 0.891 ± 0.019 cross-validated AUC",
+            },
+            {
+              key: "Logistic regression",
+              value: "88.2% holdout recall, 0.884 ± 0.015 cross-validated AUC",
+            },
+            {
+              key: "Gradient boosting",
+              value: "90.2% holdout recall, 0.881 ± 0.016 cross-validated AUC",
             },
           ],
         },
         {
           kind: "p",
-          text: "Random Forest, Gradient Boosting and Logistic Regression are compared separately. The browser uses the exported Logistic Regression model, whose holdout AUC is 0.919 and recall is 88.2%; its five-fold CV AUC is 0.884 ± 0.015. Those are historical cohort results, not clinical validation of the interface.",
+          text: "With scores this close, I chose the browser model by how well I could explain it. The results describe a historical dataset and haven’t been validated for clinical use.",
         },
       ],
     },
     {
       n: "03",
-      heading: "Input → attribution → risk",
+      heading: "How a score breaks down",
       blocks: [
         {
           kind: "image",
           src: "/work/heart/contributions.webp",
-          alt: "The actual signed coefficient contributions for the selected CardioSense record.",
-          caption:
-            "A real UCI example. Once edited, the interface labels the inputs as a hypothetical variation.",
+          alt: "The contribution of each input to the score for one CardioSense record.",
+          caption: "One record from the UCI dataset.",
         },
         {
           kind: "p",
-          text: "The browser applies the saved numeric means and scales, looks up the active categorical coefficients, and adds all thirteen terms to the intercept. A sigmoid converts the sum to the displayed probability. Every signed term stays visible, including values that lower the score.",
+          text: "The browser standardizes each number, looks up the coefficient for each category and adds all 13 terms to an intercept. A sigmoid turns that total into a probability. Every term stays visible, including the ones that lower the score.",
         },
         {
           kind: "aside",
-          label: "What the explanation means",
-          text: "These are additive Logistic Regression terms in log-odds, not SHAP values and not causal effects. The export stores coefficients rounded to four decimals. No tree model, remote inference call, or fabricated ECG is involved.",
+          label: "Reading the chart",
+          text: "Each bar is one of the model’s own terms, measured in log-odds, so the chart needs no approximation such as SHAP. It explains how the model reached its score. It doesn’t show what causes heart disease.",
         },
       ],
     },
     {
       n: "04",
-      heading: "A research instrument with clear limits",
+      heading: "Trying your own values",
       blocks: [
         {
           kind: "p",
-          text: "The initial examples are records 1 and 5 from the repository's UCI dataset. Reset restores the selected record, and the score change is shown in percentage points. The tool demonstrates a model on a historical cohort; it does not diagnose, prescribe treatment, or estimate future cardiac events.",
+          text: "The app opens with two records from the dataset. Changes appear in percentage points and Reset restores the original record. It’s a way to see how a model responds to its inputs, and it doesn’t offer medical advice.",
         },
       ],
     },

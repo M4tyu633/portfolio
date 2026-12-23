@@ -7,7 +7,7 @@ export const site = {
   title: "Matthew Labrador · Software Engineer in Manila",
   titleTemplate: "%s · Matthew Labrador",
   description:
-    "Software engineering intern at PC Express and NVIDIA Campus Ambassador in Manila. Explore my work in retail software, local AI, education and multiplayer games.",
+    "Software engineering intern at PC Express, NVIDIA Campus Ambassador and computer science student at UP Manila. Projects in education, health care, games and machine learning.",
   locale: "en_PH",
 };
 
@@ -56,74 +56,76 @@ export const technicalIndex: {
   slugs: string[];
 }[] = [
   {
+    name: "Next.js · React · TypeScript",
+    where: "Khanpanion, the Knee MRI and CardioSense viewers and this site",
+    slugs: ["khanpanion", "knee-mri-reader", "heart-disease-prediction"],
+  },
+  {
+    name: "Python",
+    where: "Data processing, model training and the GlycoSwarm backend",
+    slugs: [],
+  },
+  {
     name: "Shopify · Liquid · JavaScript",
-    where: "Storefront navigation, product discovery and PC configuration",
+    where:
+      "PC Express storefront navigation, search filters and the PC builder",
     slugs: [],
   },
   {
     name: "FastAPI · PostgreSQL",
-    where: "Imports and dashboards for PC Express product teams",
+    where: "Data imports and dashboards at PC Express",
     slugs: [],
   },
   {
-    name: "Python",
-    where: "Data pipelines, model training and the GlycoSwarm backend",
-    slugs: [],
+    name: "Node.js · Express · Redis",
+    where: "eGovMed’s API, service adapters and single-use identity sessions",
+    slugs: ["egovmed"],
   },
   {
-    name: "C / C++",
-    where: "CHIP-8 interpreter, Raylib debugger, Emscripten build",
-    slugs: ["chip-8-emulator"],
+    name: "Ollama · local models",
+    where:
+      "Document search at PC Express and Gemma 4 on an AMD MI300X for GlycoSwarm",
+    slugs: ["glycoswarm-ai"],
   },
   {
-    name: "Godot 4 · GDScript",
-    where: "Tumbang Preso, engine to shipped build",
-    slugs: ["tumbang-preso"],
-  },
-  {
-    name: "LangGraph · LangChain",
-    where: "GlycoSwarm's four-specialist agent graph",
+    name: "LangGraph",
+    where: "GlycoSwarm’s four parallel agents and synthesis step",
     slugs: ["glycoswarm-ai"],
   },
   {
     name: "PyTorch · ONNX",
-    where: "Knee MRI Reader, training through serverless inference",
+    where: "Knee MRI Reader, from training to serverless inference",
     slugs: ["knee-mri-reader"],
   },
   {
-    name: "Next.js · React · TypeScript",
-    where: "Khanpanion learning engine, clinical tools and this portfolio",
-    slugs: ["khanpanion", "knee-mri-reader", "heart-disease-prediction"],
+    name: "scikit-learn · pandas",
+    where: "CardioSense model comparison and Knee MRI label processing",
+    slugs: ["heart-disease-prediction", "knee-mri-reader"],
   },
   {
-    name: "Node · Express · Redis",
-    where: "eGovMed's services and its single-use identity sessions",
-    slugs: ["egovmed"],
+    name: "C++ · Raylib · WebAssembly",
+    where: "CHIP-8 interpreter, debugger and browser build",
+    slugs: ["chip-8-emulator"],
   },
   {
-    name: "ENet authoritative-host netcode",
-    where: "Four-player play, LAN discovery and dedicated lobbies",
+    name: "Godot 4 · GDScript",
+    where: "Tumbang Preso, from an empty project to the competition build",
+    slugs: ["tumbang-preso"],
+  },
+  {
+    name: "ENet multiplayer",
+    where: "Four-player matches, LAN discovery and dedicated lobbies",
     slugs: ["tumbang-preso"],
   },
   {
     name: "Blender",
-    where: "Game asset work for Tumbang Preso",
+    where: "Game assets for Tumbang Preso",
     slugs: ["tumbang-preso"],
   },
   {
-    name: "Linux VPS · Vercel",
-    where: "Dedicated game lobbies and web application hosting",
+    name: "Linux · Vercel",
+    where: "Dedicated game servers and web deployments",
     slugs: [],
-  },
-  {
-    name: "scikit-learn · pandas",
-    where: "Heart disease model, and the weak-label pipeline",
-    slugs: ["heart-disease-prediction"],
-  },
-  {
-    name: "Ollama · self-hosted models",
-    where: "Gemma and GLM served on an MI300X with hosted failover",
-    slugs: ["glycoswarm-ai"],
   },
 ];
 

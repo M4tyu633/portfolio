@@ -89,7 +89,7 @@ export default function Home() {
               </div>
               <div className="ml-duties">
                 <h3>{job.role}</h3>
-                <p>{job.note}</p>
+                <p>{job.summary}</p>
                 <Link className="ml-more" href={`/experience#${job.id}`}>
                   My work at {job.id === "pcx" ? "PC Express" : "NVIDIA"}{" "}
                   <Arrow icon="right" />
@@ -104,25 +104,24 @@ export default function Home() {
               src="/work/egovmed/pitch.webp"
               width={559}
               height={730}
-              alt="Matthew presenting eGovMed at the eGov Hackathon PH"
+              alt="Matthew presenting eGovMed on stage at eGov Hackathon PH"
               sizes="(min-width: 761px) 30vw, 85vw"
             />
             <figcaption>
-              Presenting eGovMed at eGov Hackathon PH, 2026
+              Presenting eGovMed at eGov Hackathon PH 2026
             </figcaption>
           </figure>
           <div>
             <h2 id="bio-title">About me</h2>
             <p>
               I study computer science at UP Manila, where I’m a University
-              Scholar and a DOST scholar. Before I started competing in
-              hackathons, I spent three years in debate.
+              Scholar and a DOST Undergraduate Scholar. Before I started
+              entering hackathons, I spent three years in competitive debate.
             </p>
             <p>
               I still like being the one who gets up to explain how something
-              works. These days that might mean walking students through a local
-              AI setup or showing a room full of judges how to play a Filipino
-              street game online.
+              works, whether that’s a local AI setup for a room of students or a
+              Filipino street game for a panel of judges.
             </p>
             <Link className="ml-more" href="/about">
               More about me <Arrow icon="right" />

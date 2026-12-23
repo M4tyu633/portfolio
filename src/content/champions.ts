@@ -13,7 +13,7 @@ export const champions = [
     name: "eGovMed",
     title: "eGov Hackathon PH",
     photo: "/work/egovmed/team.webp",
-    alt: "The eGovMed team with their medals at the hackathon.",
+    alt: "The eGovMed team in a group photo at eGov Hackathon PH.",
   },
   {
     slug: "tumbang-preso",
@@ -21,7 +21,7 @@ export const champions = [
     name: "Tumbang Preso",
     title: "Gear Up NCR Esports Game Dev Challenge",
     photo: "/work/tumbang/team-stage.webp",
-    alt: "BH Studios on stage at Gear Up NCR.",
+    alt: "BH Studios on stage holding their certificates at Gear Up NCR.",
   },
 ] as const;
 

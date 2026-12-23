@@ -38,8 +38,8 @@ The reader should quickly learn who Matthew is, what he can build, what he perso
 - Position Matthew as a software developer and BS Computer Science student at UP Manila. Do not invent employment, seniority, availability dates, clients, testimonials or business impact.
 - Use first-person, concrete, confident copy. Remove self-deprecation, inflated claims, meta commentary about the page, and repeated explanations of why the portfolio is honest.
 - Lead project summaries with the user problem, personal contribution and substantiated result. Keep detailed caveats where they affect interpretation.
-- Tumbang Preso: sole developer of the competition game; BH Studios is the team; 1st Place at Gear Up NCR. Do not claim an unverified national result.
-- Latest owner correction, October 17, 2026: eGovMed is Grand Champion at eGov Hackathon PH 2026; PHP 100,000 prize; eight government integrations. PGH remains a pilot target, not a confirmed deployment.
+- Tumbang Preso: sole developer of the competition game; BH Studios is the team; Grand Champion at the Gear Up NCR Esports Game Dev Challenge 2026, owner-confirmed. Selected to represent NCR at the national finals. Do not claim a national result.
+- Latest owner correction, October 17, 2026: eGovMed is Grand Champion at eGov Hackathon PH 2026; eight government integrations. The PHP 100,000 was a finalist grant, so do not present it as the winning prize. The team was Bisaya Hackers. PGH remains a pilot target, not a confirmed deployment.
 - Khanpanion: Grand Champion, Khan Academy Education Impact Challenge 2026, confirmed by the owner October 17. Treat school implementation targets as planned outcomes.
 - Current roles, owner-confirmed: Campus Ambassador at NVIDIA Philippines and Intern at PC Express, both 2026–present. Do not invent duties or metrics.
 - GlycoSwarm: AMD hackathon entry, not an award. It is a preserved prototype, not a production clinical service.

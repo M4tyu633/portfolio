@@ -5,7 +5,7 @@ export const projectNotes = [
     slug: "khanpanion",
     name: "Khanpanion",
     description:
-      "I led the team and built the learning engine that traces a wrong answer back to a missing skill, then gives the student fresh practice.",
+      "I led the team and built the learning engine that traces a student’s mistake to the earlier skill they need to practice.",
     credit: championFor("khanpanion")?.title,
     stack: "Next.js · TypeScript",
   },
@@ -13,7 +13,7 @@ export const projectNotes = [
     slug: "egovmed",
     name: "eGovMed",
     description:
-      "I connected eight government services so patients could verify their identity, book a visit and pay in one app.",
+      "I worked across the full stack and integrated eight government services, so one app can take a patient from sign-in to payment.",
     credit: championFor("egovmed")?.title,
     stack: "React · Express · Redis",
   },
@@ -21,7 +21,7 @@ export const projectNotes = [
     slug: "tumbang-preso",
     name: "Tumbang Preso",
     description:
-      "I built a four-player version of the Filipino street game in five days, from the physics of a slipper throw to the online lobbies.",
+      "I built this four-player version of the Filipino street game by myself in five days, including the physics, bots and online play.",
     credit: championFor("tumbang-preso")?.title,
     stack: "Godot · GDScript · ENet",
   },
