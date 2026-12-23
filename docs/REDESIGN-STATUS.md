@@ -12,6 +12,8 @@ Facts to keep:
 - CardioSense: random forest and logistic regression both reached a 0.919 holdout AUC. The browser model is logistic regression.
 - The Gear Up NCR photo shows a trophy reading First Place. The owner confirmed Grand Champion as the title.
 
+Verification: ESLint, TypeScript and the production build pass. All 216 layout checks pass in Chromium and in WebKit, with 101 Chromium interaction checks and 54 media checks in each browser. Commit f7efb75 was pushed to main and deployed by Vercel. The 16 live pages matched the tested build and the live résumé matched the approved file. In WebKit the interaction script can report an animation as not playing when the PC is busy. Checking those pages directly shows the animation and its pause button work.
+
 ---
 
 # Project pages and award stories, December 23, 2026
