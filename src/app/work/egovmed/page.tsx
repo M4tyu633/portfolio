@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/content/metadata";
 import ProjectHero from "@/components/work/ProjectHero";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -10,11 +11,11 @@ import PatientSystem from "@/components/work/PatientSystem";
 import { projectLinks } from "@/components/work/ProjectLinkRail";
 import { egovmed } from "@/content/projects/egovmed";
 import { patientStages } from "@/content/worlds";
-export const metadata: Metadata = {
-  title: "eGovMed",
-  description: egovmed.oneLiner,
-  alternates: { canonical: "/work/egovmed" },
-};
+export const metadata: Metadata = pageMetadata(
+  "/work/egovmed",
+  "eGovMed",
+  egovmed.oneLiner,
+);
 export default function EgovPage() {
   return (
     <div

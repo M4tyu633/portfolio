@@ -48,6 +48,13 @@ export default function PhotoStrip({
     <section aria-label={label} className="photoset relative">
       <ul
         ref={railRef}
+        tabIndex={0}
+        aria-label={label}
+        onKeyDown={(event) => {
+          if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+          event.preventDefault();
+          nudge(event.key === "ArrowRight" ? 1 : -1);
+        }}
         className="flex snap-x snap-mandatory [scrollbar-width:none] gap-4 overflow-x-auto pb-4 [&::-webkit-scrollbar]:hidden"
       >
         {photos.map((p) => (

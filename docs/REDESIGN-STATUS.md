@@ -1,3 +1,15 @@
+# Hiring review, December 26, 2026
+
+This pass keeps the Manila skyline and individual project scenes. The home page links to all three wins and to the practice, service and collision examples. Work explains the purpose of each project. Experience uses two fictional branch reports in a local illustration. It reads no company data. About replaces the repeated timeline with speaking topics and keeps AMD AI Academy separate from other training. Awards remain grouped by type.
+
+The Tumbang Preso case study compares the recorded probe totals (20 of 36 and 36 of 36). The toggle illustrates the data and does not run a game engine. The networking and game design notes still expand. The typhoon story is on the Gear Up award page. The eGovMed case study introduces the failure cases as questions. The games, demo applications and résumé are unchanged.
+
+Page metadata lives in src/content/metadata.ts. To refresh the JPGs in public/share, run node scripts/share-cards.mjs against a local production preview on port 3826 or set PORTFOLIO_PREVIEW to the loopback server address. Keep the home Open Graph image in src/app. The site uses Latin WOFF2 subsets for the display and monospaced faces. The original font files and licenses remain available. Old gallery styles stay in the repository but are no longer imported as a bundle. The shared emulator and clip styles are in surfaces.css.
+
+Local release checks before publication included lint, the Next production build, all 15 pages at 320, 390, 768, 1024 and 1440 px, metadata, 85 distinct internal destinations, 164 Chromium checks and 72 WebKit checks. Automated axe checks found no WCAG A or AA violations in the 30 desktop and phone page states tested. Manual screen reader testing remains open.
+
+---
+
 # Awards page, December 25, 2026
 
 The three Grand Champion wins lead the page and are not repeated below. Other results are grouped by type through `awardGroups` in src/content/achievements.ts: other competitions, scholarships and school, then training. Do not go back to grouping by year or hiding the text behind expandable rows.

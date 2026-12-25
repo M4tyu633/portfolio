@@ -1,14 +1,15 @@
+import { pageMetadata } from "@/content/metadata";
 import type { Metadata } from "next";
 import Nav from "@/components/chrome/Nav";
 import Catalog from "@/components/scenes/Catalog";
 import { Artwork } from "@/components/scenes/Artwork";
 import { scenes } from "@/content/scenes";
 import { technicalIndex } from "@/content/site";
-export const metadata: Metadata = {
-  title: "Work",
-  description:
-    "A study app, a hospital visit app, an online street game, a CHIP-8 emulator and three AI projects. Three of the seven were Grand Champions in 2026.",
-};
+export const metadata: Metadata = pageMetadata(
+  "/work",
+  "Work",
+  "A study app, a hospital visit app, an online street game, a CHIP-8 emulator and three AI projects. Three of the seven were Grand Champions in 2026.",
+);
 export default function Work() {
   return (
     <>

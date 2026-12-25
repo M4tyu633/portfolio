@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/content/metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Evidence from "@/components/home/Evidence";
@@ -6,12 +7,11 @@ import { Arrow } from "@/components/ui/Signal";
 import { achievements, awardGroups } from "@/content/achievements";
 import type { Achievement } from "@/content/types";
 
-export const metadata: Metadata = {
-  title: "Awards",
-  alternates: { canonical: "/awards" },
-  description:
-    "Grand Champion at the Khan Academy Education Impact Challenge, eGov Hackathon PH and Gear Up NCR in 2026, plus other competitions, scholarships and AMD AI Academy training.",
-};
+export const metadata: Metadata = pageMetadata(
+  "/awards",
+  "Awards",
+  "Grand Champion at the Khan Academy Education Impact Challenge, eGov Hackathon PH and Gear Up NCR in 2026, plus other competitions, scholarships and AMD AI Academy training.",
+);
 
 export default function AchievementsPage() {
   return (

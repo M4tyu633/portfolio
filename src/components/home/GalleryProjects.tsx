@@ -66,6 +66,16 @@ export default function GalleryProjects({ all = false }: { all?: boolean }) {
                 </span>
               </div>
             )}
+            {project.example && (
+              <Link
+                className="ml-example"
+                prefetch={false}
+                href={"/work/" + project.slug + "#" + project.example.anchor}
+              >
+                {project.example.label}
+                <Arrow icon="right" />
+              </Link>
+            )}
           </div>
         </article>
       ))}

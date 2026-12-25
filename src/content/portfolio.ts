@@ -7,6 +7,7 @@ export const projectNotes = [
     image: "/work/khanpanion/desk.webp",
     description:
       "I led the team and built the learning engine that traces a student’s mistake to the earlier skill they need to practice.",
+    example: { label: "Follow a wrong answer", anchor: "s01" },
     credit: championFor("khanpanion")?.title,
     stack: "Next.js · TypeScript",
   },
@@ -15,6 +16,7 @@ export const projectNotes = [
     name: "eGovMed",
     description:
       "I worked across the full stack and integrated eight government services, so one app can take a patient from sign-in to payment.",
+    example: { label: "Try a service outage", anchor: "s01" },
     credit: championFor("egovmed")?.title,
     stack: "React · Express · Redis",
   },
@@ -23,6 +25,7 @@ export const projectNotes = [
     name: "Tumbang Preso",
     description:
       "I built this four-player version of the Filipino street game by myself in five days, including the physics, bots and online play.",
+    example: { label: "Compare the hit tests", anchor: "s03" },
     credit: championFor("tumbang-preso")?.title,
     stack: "Godot · GDScript · ENet",
   },

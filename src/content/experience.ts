@@ -8,7 +8,7 @@ export const experience = [
     image: "/work/roles/pc-express.webp",
     summary:
       "I build internal tools for teams across PC Express, from accounting parsers and sales dashboards to local AI that helps staff search documents and review store campaigns. I also design and build parts of the Shopify storefront.",
-    note: "I build software for teams across PC Express. Most of it takes on repetitive steps such as cleaning up files, checking reports and drafting feedback, so people can handle more work and keep their attention on the decisions. They review and approve what the tools produce.",
+    note: "I ask teams across PC Express which tasks take the most time and which errors are hardest to catch. Then I build tools to check files, plan posts and draft feedback. Staff review the results and decide what to do.",
     details: [
       {
         title: "Reporting and data tools",
@@ -36,7 +36,7 @@ export const experience = [
     image: "/work/roles/nvidia.svg",
     summary:
       "I develop local AI applications for a range of GeForce RTX GPUs and demonstrate them through talks and workshops tailored to each audience.",
-    note: "I develop local AI applications for different GeForce RTX GPUs and show people what they can do with them. Some audiences have never run a model on their own PC. Others want to know how the application was built. I plan each talk, workshop or demo around the people in the room.",
+    note: "I build local AI applications for different GeForce RTX GPUs and present them at talks and workshops. I choose the model and the task around the hardware people have and what they want to do with it.",
     details: [
       {
         title: "Developing for different GPUs",

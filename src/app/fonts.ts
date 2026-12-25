@@ -51,10 +51,10 @@ export const newsreader = Newsreader({
   display: "swap",
 });
 
-// Exact font file referenced by assets/ui/tumbang_preso.tres in the Godot build.
+// Latin subset of the display font used in the Godot build.
 // Distributed with its SIL Open Font License in public/fonts.
 export const daruma = localFont({
-  src: "../../public/fonts/DarumadropOne-Regular.ttf",
+  src: "../../public/fonts/DarumadropOne-Latin.woff2",
   variable: "--font-daruma",
   weight: "400",
   display: "swap",

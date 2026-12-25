@@ -3,25 +3,19 @@
 /* Composition sheets. globals.css owns the palette, the type primitives, the
  * materials and the motion vocabulary; anything that is the layout of ONE
  * surface lives beside it under css/ so this file stays readable. */
-@import "./css/opening.css";
-@import "./css/home.css";
-@import "./css/tail.css";
 @import "./css/work.css";
-@import "./css/freeze.css";
 @import "./css/egov.css";
-@import "./css/receipts.css";
 @import "./css/motion.css";
 @import "./css/finish.css";
 @import "./css/rooms.css";
 @import "./css/tumbang.css";
-@import "./css/gallery.css";
+@import "./css/surfaces.css";
 @import "./css/audio.css";
-@import "./css/studio.css";
-@import "./css/presentation.css";
 @import "./css/hiring.css";
 @import "./css/calm.css";
 @import "./css/manila.css";
 @import "./css/exhibits.css";
+@import "./css/portfolio.css";
 
 /* Shared gallery tokens. Each project world overrides its own palette.
    Current art direction: docs/RESEARCH-AND-ART-DIRECTION.md. */

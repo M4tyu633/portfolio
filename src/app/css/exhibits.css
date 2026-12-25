@@ -21,13 +21,8 @@
   font-display: swap;
 }
 @font-face {
-  font-family: Tump;
-  src: url("/fonts/DarumadropOne-Regular.ttf");
-  font-display: swap;
-}
-@font-face {
   font-family: Mono;
-  src: url("/chip8/JetBrainsMono-Regular.ttf");
+  src: url("/fonts/JetBrainsMono-Latin.woff2");
   font-display: swap;
 }
 .exhibit .shell {
@@ -334,7 +329,9 @@
 }
 .exhibit .tump .tag,
 .exhibit .tump .launch {
-  font: 400 20px Tump;
+  font:
+    400 20px var(--font-daruma),
+    sans-serif;
   letter-spacing: 0.01em;
 }
 .exhibit .tump .brief p {

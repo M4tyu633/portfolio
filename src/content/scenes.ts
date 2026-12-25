@@ -4,6 +4,7 @@ export type Scene = {
   subject: string;
   filter: string;
   tag: string;
+  preview: string;
   intro: string;
   action: string;
   facts: string[];
@@ -16,6 +17,7 @@ export const scenes: Record<string, Scene> = {
     subject: "Education",
     filter: "Apps",
     tag: "Team lead and developer",
+    preview: "Find the skill behind a wrong answer and practice it.",
     intro:
       "When a student gets a problem wrong, Khanpanion works backward to the skill they missed. I led the team and built the learning engine.",
     action: "Try Khanpanion",
@@ -32,6 +34,7 @@ export const scenes: Record<string, Scene> = {
     subject: "Civic technology",
     filter: "Apps",
     tag: "Full-stack developer",
+    preview: "Book a hospital visit and pay from one phone.",
     intro:
       "Patients can sign in, describe symptoms, book a hospital visit and pay from one phone. I worked across the full stack and integrated the eight government services behind it.",
     action: "Try a sample visit",
@@ -48,6 +51,7 @@ export const scenes: Record<string, Scene> = {
     subject: "Multiplayer",
     filter: "Games",
     tag: "Sole developer",
+    preview: "Play the Filipino street game online with four players.",
     intro:
       "The Filipino street game, rebuilt for four players online. I made it alone in five days, from the slipper physics to the multiplayer servers.",
     action: "Watch gameplay",
@@ -60,6 +64,7 @@ export const scenes: Record<string, Scene> = {
     subject: "Systems programming",
     filter: "Games",
     tag: "C++  /  WebAssembly",
+    preview: "Run a game and step through its instructions.",
     intro:
       "I wrote the interpreter in C++ and compiled it to WebAssembly. Play a game, freeze it and step through the instructions that drew the screen.",
     action: "Run the emulator",
@@ -72,6 +77,7 @@ export const scenes: Record<string, Scene> = {
     subject: "Multi-agent systems",
     filter: "AI & data",
     tag: "AMD Developer Hackathon  ·  Research prototype",
+    preview: "Trace a lab report through four specialist agents.",
     intro:
       "Four agents each read part of a lab report and assess a different diabetes-related risk. I led the team and designed the workflow so the others can finish if one is unavailable.",
     action: "Explore a sample case",
@@ -84,6 +90,7 @@ export const scenes: Record<string, Scene> = {
     subject: "Computer vision",
     filter: "AI & data",
     tag: "Machine learning  /  Research viewer",
+    preview: "Compare 12 model scores with a radiologist’s report.",
     intro:
       "I trained a model that scores 12 findings from six MRI views, then built a viewer for comparing those scores with the original radiology reports.",
     action: "Open the viewer",
@@ -96,6 +103,7 @@ export const scenes: Record<string, Scene> = {
     subject: "Machine learning",
     filter: "AI & data",
     tag: "Machine learning  /  Research demo",
+    preview: "Change a measurement and see how the model responds.",
     intro:
       "I compared three models on 920 patient records from four hospitals. The browser version shows how much each measurement moves the score.",
     action: "Try the model",

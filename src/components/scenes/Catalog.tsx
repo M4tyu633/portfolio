@@ -62,6 +62,7 @@ export default function Catalog({ art }: { art: Record<string, ReactNode> }) {
               {item.name}
               <Arrow />
             </h2>
+            <p className="cover-purpose">{item.preview}</p>
           </Link>
         ))}
       </div>

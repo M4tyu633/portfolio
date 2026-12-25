@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/content/metadata";
 import ProjectHero from "@/components/work/ProjectHero";
 import type { Metadata } from "next";
 import Story, { ProjectExit } from "@/components/scenes/Story";
@@ -6,11 +7,11 @@ import WorldSync from "@/components/chrome/WorldSync";
 import { projectLinks } from "@/components/work/ProjectLinkRail";
 import SwarmSystem from "@/components/work/SwarmSystem";
 import { glycoswarm } from "@/content/projects/glycoswarm";
-export const metadata: Metadata = {
-  title: "GlycoSwarm AI",
-  description: glycoswarm.oneLiner,
-  alternates: { canonical: "/work/glycoswarm-ai" },
-};
+export const metadata: Metadata = pageMetadata(
+  "/work/glycoswarm-ai",
+  "GlycoSwarm AI",
+  glycoswarm.oneLiner,
+);
 export default function GlycoPage() {
   return (
     <div

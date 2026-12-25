@@ -4,6 +4,15 @@ import Image from "next/image";
 import { useState } from "react";
 import { patientStages } from "@/content/worlds";
 
+const questions = [
+  "What if sign-in credentials are missing?",
+  "What if the model misses an emergency?",
+  "What if someone reuses a session?",
+  "What if the blockchain is offline?",
+  "What if the text message fails?",
+  "What if someone fakes a payment notice?",
+];
+
 const screens = [
   ["screen-home", "Patient home"],
   ["intake", "Symptom entry"],
@@ -95,14 +104,12 @@ export default function PatientSystem() {
                 onClick={() => setPulled((v) => !v)}
                 aria-expanded={pulled}
               >
-                {pulled
-                  ? "Restore service"
-                  : `Test failure · ${active.failure}`}
+                {pulled ? "Return to the normal visit" : questions[stage]}
               </button>
 
               {pulled ? (
                 <p className="visit-outcome" role="status">
-                  <span className="u-meta">What happens</span>
+                  <span className="u-meta">In this simulation</span>
                   {active.outcome}
                 </p>
               ) : null}

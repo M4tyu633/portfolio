@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/content/metadata";
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
@@ -13,6 +14,7 @@ import Footer from "@/components/chrome/Footer";
 import { SoundProvider } from "@/lib/sound";
 import { contact, site } from "@/content/site";
 
+const home = pageMetadata("/", site.title, site.description);
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: site.title, template: site.titleTemplate },
@@ -32,19 +34,9 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: site.name, url: site.url }],
   creator: site.name,
-  openGraph: {
-    title: site.title,
-    description: site.description,
-    url: site.url,
-    siteName: site.name,
-    locale: site.locale,
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: site.title,
-    description: site.description,
-  },
+  openGraph: home.openGraph,
+  twitter: home.twitter,
+  alternates: home.alternates,
   robots: { index: true, follow: true },
 };
 

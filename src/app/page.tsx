@@ -3,7 +3,7 @@ import Link from "next/link";
 import Nav from "@/components/chrome/Nav";
 import GalleryProjects from "@/components/home/GalleryProjects";
 import ManilaScene from "@/components/home/ManilaScene";
-import { Arrow, Flag } from "@/components/ui/Signal";
+import { Arrow, Flag, Cup } from "@/components/ui/Signal";
 import { contact } from "@/content/site";
 import { experience } from "@/content/experience";
 import { projects } from "@/content/projects";
@@ -31,9 +31,13 @@ export default function Home() {
                 <Link href="/experience#nvidia">
                   NVIDIA Campus&nbsp;Ambassador
                 </Link>
-                . I design interfaces, build internal tools and develop local AI
-                applications.
+                . I design interfaces, build tools for retail teams and teach
+                people to run AI locally.
               </p>
+              <Link href="/awards" className="ml-wins">
+                <Cup />
+                Three Grand Champion wins in 2026 <Arrow />
+              </Link>
               <div className="ml-links">
                 <Link className="ml-button ml-primary" href="/work">
                   View work <Arrow icon="right" />
@@ -101,15 +105,12 @@ export default function Home() {
         <section className="ml-profile ml-wrap" aria-labelledby="bio-title">
           <figure>
             <Image
-              src="/work/egovmed/pitch.webp"
-              width={559}
-              height={730}
-              alt="Matthew presenting eGovMed on stage at eGov Hackathon PH"
-              sizes="(min-width: 761px) 30vw, 85vw"
+              src="/images/profile.jpg"
+              width={900}
+              height={900}
+              alt="Matthew Labrador"
+              sizes="(max-width:740px) 144px, 298px"
             />
-            <figcaption>
-              Presenting eGovMed at eGov Hackathon PH 2026
-            </figcaption>
           </figure>
           <div>
             <h2 id="bio-title">About me</h2>
@@ -119,9 +120,9 @@ export default function Home() {
               entering hackathons, I spent three years in competitive debate.
             </p>
             <p>
-              I still like being the one who gets up to explain how something
-              works, whether that’s a local AI setup for a room of students or a
-              Filipino street game for a panel of judges.
+              I also give talks and hands-on workshops about local AI. At eGov
+              Hackathon PH, I presented a patient’s visit from sign-in to
+              payment.
             </p>
             <Link className="ml-more" href="/about">
               More about me <Arrow icon="right" />

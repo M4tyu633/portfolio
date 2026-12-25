@@ -1,17 +1,19 @@
+import { pageMetadata } from "@/content/metadata";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Nav from "@/components/chrome/Nav";
+import Link from "next/link";
+import ReportExample from "@/components/work/ReportExample";
 import Mainboard from "@/components/scenes/Mainboard";
 import { ScenePause } from "@/components/scenes/SceneControls";
 import { experience } from "@/content/experience";
 import { contact } from "@/content/site";
 import { Arrow } from "@/components/ui/Signal";
-export const metadata: Metadata = {
-  title: "Experience",
-  description:
-    "My work as a Junior Software Engineer (Intern) at PC Express and a Campus Ambassador for NVIDIA Philippines: internal tools, UI design and local AI.",
-  alternates: { canonical: "/experience" },
-};
+export const metadata: Metadata = pageMetadata(
+  "/experience",
+  "Experience",
+  "I build retail tools and interfaces as a Junior Software Engineer (Intern) at PC Express and demonstrate local AI as an NVIDIA Campus Ambassador.",
+);
 export default function Experience() {
   return (
     <>
@@ -51,23 +53,29 @@ export default function Experience() {
                     )}
                   </h2>
                   <p>{job.note}</p>
-                  {job.details.map((item, i) => (
-                    <details key={item.title} open={i === 0}>
-                      <summary>{item.title}</summary>
-                      <div>{item.text}</div>
-                    </details>
-                  ))}
-                </div>
-                <div
-                  className={job.id === "pcx" ? "hardware pc" : "hardware nv"}
-                  aria-hidden="true"
-                >
-                  {job.id === "pcx" ? (
-                    <Mainboard />
-                  ) : (
-                    <div className="processor">RTX</div>
+                  {job.id === "pcx" && <ReportExample />}
+                  <div className="job-details">
+                    {job.details.map((item, i) => (
+                      <details
+                        key={item.title}
+                        open={i === 0 && job.id === "pcx"}
+                      >
+                        <summary>{item.title}</summary>
+                        <div>{item.text}</div>
+                      </details>
+                    ))}
+                  </div>
+                  {job.id === "nvidia" && (
+                    <Link className="ml-more" href="/about#speaking">
+                      Talks and workshops <Arrow icon="right" />
+                    </Link>
                   )}
                 </div>
+                {job.id === "nvidia" && (
+                  <div className="hardware nv" aria-hidden="true">
+                    <Mainboard />
+                  </div>
+                )}
               </section>
             ))}
             <a className="ml-more" href={contact.resume} download>

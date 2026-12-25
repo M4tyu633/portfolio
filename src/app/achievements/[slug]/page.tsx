@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/content/metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -6,7 +7,6 @@ import Image from "next/image";
 import { achievementBySlug, achievementPages } from "@/content/achievements";
 import { champions } from "@/content/champions";
 import { Cup } from "@/components/ui/Signal";
-import { site } from "@/content/site";
 
 export function generateStaticParams() {
   return achievementPages.map((a) => ({ slug: a.slug }));
@@ -20,11 +20,11 @@ export async function generateMetadata({
   const { slug } = await params;
   const a = achievementBySlug(slug);
   if (!a) return {};
-  return {
-    title: `${a.title}: ${a.result}`,
-    description: a.summary,
-    alternates: { canonical: `${site.url}/achievements/${a.slug}` },
-  };
+  return pageMetadata(
+    "/achievements/" + a.slug,
+    a.result + " · " + a.title,
+    a.summary ?? a.title,
+  );
 }
 
 const stories = {

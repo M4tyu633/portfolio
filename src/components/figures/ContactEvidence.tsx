@@ -1,39 +1,50 @@
-import Image from "next/image";
+"use client";
+
+import { useState } from "react";
+
+const runs = [
+  { method: "Overlap callbacks", hits: 20 },
+  { method: "Host distance", hits: 36 },
+] as const;
+const total = 36;
 
 export default function ContactEvidence() {
+  const [index, select] = useState(0);
+  const { hits } = runs[index];
   return (
-    <figure className="contact-evidence">
-      <Image
-        src="/work/tumbang/knockdown.webp"
-        alt="The Godot competition build with the can knocked down on the street."
-        width={1600}
-        height={900}
-        sizes="(min-width: 900px) 55vw, 100vw"
-      />
-      <figcaption>
-        <p className="u-meta">Results from the contact probe</p>
-        <dl>
-          {[
-            ["36", "Staged"],
-            ["20", "Detected"],
-            ["16", "Missed"],
-          ].map(([value, label]) => (
-            <div key={label}>
-              <dt>{label}</dt>
-              <dd>{value}</dd>
-            </div>
-          ))}
-        </dl>
-        <h3 className="u-display">Measuring distance caught all 36.</h3>
-        <p>
-          The misses clustered around certain targets. Without the probe, I
-          would have heard that one character felt unfair and tried to fix it by
-          changing a stat.
-        </p>
-        <small>
-          Frame from the competition build. The counts come from the probe.
-        </small>
-      </figcaption>
+    <figure className="hit-board">
+      <figcaption>Contacts detected</figcaption>
+      <fieldset>
+        <legend className="sr-only">Compare collision detection methods</legend>
+        {runs.map((run, i) => (
+          <label key={run.method}>
+            <input
+              type="radio"
+              name="contact-method"
+              checked={index === i}
+              onChange={() => select(i)}
+            />
+            <span>{run.method}</span>
+          </label>
+        ))}
+      </fieldset>
+      <div className="hit-count" aria-live="polite" aria-atomic="true">
+        <b>
+          {hits}
+          <small> / {total}</small>
+        </b>
+        <span>{total - hits} missed</span>
+      </div>
+      <div className="hit-marks" aria-hidden="true">
+        {Array.from({ length: total }, (_, i) => (
+          <i
+            key={i}
+            data-hit={i < hits}
+            style={{ transitionDelay: Math.max(0, i - 20) * 18 + "ms" }}
+          />
+        ))}
+      </div>
+      <p>Each mark represents one staged contact, grouped by result.</p>
     </figure>
   );
 }

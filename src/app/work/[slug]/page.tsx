@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/content/metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -8,7 +9,6 @@ import Story, { ProjectExit } from "@/components/scenes/Story";
 import ProjectHero from "@/components/work/ProjectHero";
 import { achievementBySlug } from "@/content/achievements";
 import { projectBySlug, projects } from "@/content/projects";
-import { site } from "@/content/site";
 import type { DisplayId, Project } from "@/content/types";
 
 /* ⚠ Projects with a BESPOKE route are excluded here. A flagship world cannot be
@@ -39,17 +39,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const project = projectBySlug(slug);
   if (!project) return {};
-  return {
-    title: project.title,
-    description: project.oneLiner,
-    alternates: { canonical: `${site.url}/work/${project.slug}` },
-    openGraph: {
-      title: `${project.title} · ${site.name}`,
-      description: project.oneLiner,
-      url: `${site.url}/work/${project.slug}`,
-      type: "article",
-    },
-  };
+  return pageMetadata("/work/" + project.slug, project.title, project.oneLiner);
 }
 
 /** The page's one display family, applied at the root. Two of the six projects

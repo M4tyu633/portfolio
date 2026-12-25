@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/content/metadata";
 import { ProjectExit } from "@/components/scenes/Story";
 import ProjectHero from "@/components/work/ProjectHero";
 import type { Metadata } from "next";
@@ -14,19 +15,12 @@ import GameClip from "@/components/media/GameClip";
 import PhotoStrip from "@/components/media/PhotoStrip";
 import ThemeTrack from "@/components/media/ThemeTrack";
 import { tumbangPreso as p } from "@/content/projects/tumbang-preso";
-import { site } from "@/content/site";
 
-export const metadata: Metadata = {
-  title: "Tumbang Preso",
-  description: p.oneLiner,
-  alternates: { canonical: `${site.url}/work/tumbang-preso` },
-  openGraph: {
-    title: `Tumbang Preso · ${site.name}`,
-    description: p.oneLiner,
-    url: `${site.url}/work/tumbang-preso`,
-    type: "article",
-  },
-};
+export const metadata: Metadata = pageMetadata(
+  "/work/tumbang-preso",
+  "Tumbang Preso",
+  p.oneLiner,
+);
 
 const M = "/work/tumbang";
 
@@ -78,436 +72,196 @@ export default function TumbangPage() {
       <WorldSync world="tumbang" />
       <Nav tick={{ n: p.n, title: p.title }} overlay />
 
-      <main id="main" className="tp-world flex-1">
+      <main id="main" className="tp-world match-story flex-1">
         <ProjectHero project={p} />
 
-        {/* =================================================================
-         * 01 — what the game actually is. Short. The numbers are set in the
-         * game's own face at poster scale rather than dropped into a six-cell
-         * dossier.
-         * ============================================================== */}
-        <section
-          id="m01"
-          aria-labelledby="m01h"
-          className="scroll-mt-[4.25rem]"
-        >
-          <div className="mx-auto max-w-[92rem] px-5 py-16 sm:px-8 sm:py-24">
-            <h2 id="m01h" className="u-display text-[clamp(2rem,5vw,3.75rem)]">
-              This is a party game about hitting a can with a slipper.
-            </h2>
-            <p className="u-prose mt-6 text-[1.25rem]">
-              Tumbang preso is the street game every Filipino kid knows. One
-              player is the <strong>taya</strong>, stuck inside a chalk box
-              guarding a tin can called the <strong>lata</strong>. Everybody
-              else throws a <strong>tsinelas</strong>, or slipper, to knock it
-              over.
-            </p>
-
-            {/* Four numbers, each on its own HUD slab. The game shows every
-                number it knows on a brown panel with a gold rule; so does this. */}
-            <dl className="mt-12 grid grid-cols-2 gap-3 lg:grid-cols-4">
-              {[
-                ["4", "rounds", "so everyone plays taya once"],
-                ["90", "seconds", "for each round"],
-                ["1", "taya", "against three attackers"],
-                ["+100", "points", "to whoever knocks down the can"],
-              ].map(([n, unit, note]) => (
-                <div key={unit} className="tp-slab">
-                  <dd className="u-display text-accent text-[clamp(2.6rem,6vw,4.75rem)] leading-[0.85]">
-                    {n}
-                    <span className="tp-label max-sm:mt-2 max-sm:block sm:ml-2 sm:align-middle">
-                      {unit}
-                    </span>
-                  </dd>
-                  <dt className="text-ink-2 mt-3 text-[0.9375rem] leading-snug">
-                    {note}
-                  </dt>
-                </div>
-              ))}
-            </dl>
-          </div>
-
-          {/* The retrieval rule, over a full-bleed round in progress. */}
-          <div data-surface="stage" className="bg-ground">
-            <GameClip
-              src={`${M}/match.mp4`}
-              poster={`${M}/match-poster.webp`}
-              alt="A round of Tumbang Preso in first person: the scoreboard, the timer, the lata standing in the road."
-              ratio="16 / 9"
-              className="max-h-[76vh] w-full"
-            />
-            <div className="mx-auto max-w-[92rem] px-5 py-8 sm:px-8">
-              <p className="u-prose text-ink text-[1.125rem]">
-                Throwing is free. The trouble starts when your slipper lands{" "}
-                <em>inside</em> the taya&rsquo;s box, because walking in to pick
-                it up puts you in range of being tagged.
+        <div className="game-column">
+          <section
+            id="m01"
+            className="game-pair"
+            aria-labelledby="street-rules"
+          >
+            <div>
+              <h2 id="street-rules">One can, four players</h2>
+              <p>
+                One player, the <em>taya</em>, guards a tin can inside a chalk
+                box. The other three throw slippers at the can. If yours lands
+                in the box, you have to dodge the guard to get it back.
+              </p>
+              <p>
+                I had five days to build the competition version in Godot. My
+                biggest worry was a hit that counted on one player’s screen and
+                missed on another’s.
               </p>
             </div>
-          </div>
-        </section>
-
-        {/* =================================================================
-         * 02 — two more clips, and the one line about ownership.
-         * ============================================================== */}
-        <section aria-labelledby="m02h" className="border-rule border-t">
-          <div className="mx-auto max-w-[92rem] px-5 py-16 sm:px-8 sm:py-24">
-            <h2
-              id="m02h"
-              className="u-display text-[clamp(2rem,5.5vw,4.25rem)]"
-            >
-              Building the game in five days
-            </h2>
-            <p className="u-prose mt-6 text-[1.1875rem]">
-              I was the sole developer. I handled the gameplay, physics, bots,
-              networking, interface and sound, and assembled the levels from my
-              own work and licensed asset kits. I also presented the game to the
-              judges.
-            </p>
-            <p className="u-prose mt-5">
-              With five days to build it, I prioritized the parts that would
-              ruin a match if they failed: detecting every hit, giving clear
-              feedback and getting four players connected in the competition
-              room.
-            </p>
-
-            <div className="mt-12 grid gap-4 lg:grid-cols-2">
-              <figure className="m-0">
-                <GameClip
-                  src={`${M}/taya.mp4`}
-                  poster={`${M}/taya-poster.webp`}
-                  alt="The taya defending the lata in the plaza while an attacker closes in."
-                  className="border-rule border"
-                />
-                <figcaption className="u-meta text-ink-3 mt-3 tracking-[0.04em] normal-case">
-                  Bayan Plaza. The taya has to watch the box and the can at
-                  once.
-                </figcaption>
-              </figure>
-              <figure className="m-0">
-                <GameClip
-                  src={`${M}/plaza.mp4`}
-                  poster={`${M}/plaza-poster.webp`}
-                  alt="A wide view of the Eskinita street map during a match."
-                  className="border-rule border"
-                />
-                <figcaption className="u-meta text-ink-3 mt-3 tracking-[0.04em] normal-case">
-                  Eskinita, the neighborhood street map, built from my own work
-                  and licensed assets.
-                </figcaption>
-              </figure>
-            </div>
-
-            <div className="mt-4 grid gap-4 sm:grid-cols-2">
-              <Plate
-                src={`${M}/original/defender-start.webp`}
-                alt="The start of a round from the taya’s point of view, with the lata in a chalk circle."
-                caption="The taya’s view at the start of a round."
-              />
-              <Plate
-                src={`${M}/original/setup-capture.webp`}
-                alt="The character select screen showing a player, their name and three stat meters."
-                caption="Pick a character, a lata and a tsinelas. All three affect how you play."
-              />
-            </div>
-
-            <ThemeTrack
-              src="/sound/tumbang-theme.mp3"
-              label="the menu theme"
-              note="The menu music from the original Godot version."
+            <GameClip
+              src={M + "/match.mp4"}
+              poster={M + "/match-poster.webp"}
+              alt="A first-person view of a match, with the can standing in the road."
+              ratio="16 / 9"
+              className="game-footage"
             />
-          </div>
-        </section>
+          </section>
 
-        {/* =================================================================
-         * 03 — the picks, and the honesty rule under them.
-         * ============================================================== */}
-        <section aria-labelledby="m03h" className="border-rule border-t">
-          <div className="mx-auto max-w-[92rem] px-5 py-16 sm:px-8 sm:py-24">
-            <div className="grid gap-x-14 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
-              <h2
-                id="m03h"
-                className="u-display text-[clamp(1.8rem,4vw,3.25rem)]"
-              >
-                The picks change how you play, but only a little.
-              </h2>
-              <div>
-                <p className="u-prose">
-                  Your character, lata and tsinelas each have three stats. A can
-                  doesn&rsquo;t walk and a slipper doesn&rsquo;t get stunned, so
-                  I named the stats after what each one does. For the lata,
-                  STANCE resists the knockdown, RESET shortens the recovery and
-                  REBOUND punishes you for trying.
-                </p>
-                <p className="u-prose mt-5">
-                  I kept the differences small on purpose. If one pick were 40%
-                  better, everyone would choose it and the rest might as well
-                  not exist.
-                </p>
-              </div>
+          <section id="s03" className="game-test" aria-labelledby="hits">
+            <div>
+              <p className="game-label">Multiplayer collision tests</p>
+              <h2 id="hits">Why did 16 hits go missing?</h2>
+              <p>
+                I staged 36 contacts to check tags, slipper hits and the reset
+                ring. Godot’s overlap callbacks missed 16 of them. The misses
+                clustered around certain targets, which made the issue look like
+                a character balance problem.
+              </p>
+              <p>
+                I switched to measuring distance on the host. All 36 registered,
+                and every player got the same call.
+              </p>
             </div>
-
-            <div className="mt-12 grid gap-3 sm:grid-cols-2">
-              <Stat
-                value="±10–14%"
-                label="The spread across the full range of picks."
-              />
-              <Stat
-                value="32%"
-                label="The difference in collider radius between the four cans. The scoring window follows the STANCE stat instead, so size doesn’t decide a match."
-                marker
-              />
-            </div>
-            <p className="u-prose mt-6">
-              If a pick gives you an advantage, the game should say so.
-              Otherwise the best-looking can might quietly be the hardest to
-              hit, with nothing on screen to tell you.
-            </p>
-          </div>
-        </section>
-
-        {/* =================================================================
-         * 04 — THE COLLISION LAB. The one abstract movement, and it says so.
-         * ============================================================== */}
-        <section
-          id="s03"
-          aria-labelledby="m04h"
-          data-surface="stage"
-          className="bg-ground scroll-mt-[4.25rem]"
-        >
-          <div className="mx-auto max-w-[92rem] px-5 py-16 sm:px-8 sm:py-24">
-            <p className="u-meta text-accent">Multiplayer collision tests</p>
-            <h2
-              id="m04h"
-              className="u-display mt-4 max-w-[20ch] text-[clamp(2rem,5.5vw,4.25rem)]"
-            >
-              I stopped trusting the engine&rsquo;s collision callbacks.
-            </h2>
-            <p className="u-prose mt-6 text-[1.125rem]">
-              I first used Godot&rsquo;s area-overlap callbacks to detect tags,
-              slipper hits and the reset ring. Then I wrote a probe that staged
-              every contact case and counted how many registered. After seeing
-              the results, I had the host measure the distance between objects
-              instead.
-            </p>
-
             <ContactEvidence />
-            <p className="u-prose mt-5">
-              Because the host makes the call, every player sees the same
-              result. A tag that lands on my screen can&rsquo;t be a miss on
-              yours.
-            </p>
-          </div>
-        </section>
+          </section>
 
-        {/* =================================================================
-         * 05 — networking.
-         * ============================================================== */}
-        <section
-          id="s05"
-          aria-labelledby="m05h"
-          className="scroll-mt-[4.25rem]"
-        >
-          <div className="mx-auto max-w-[92rem] px-5 py-16 sm:px-8 sm:py-24">
-            <h2
-              id="m05h"
-              className="u-display max-w-[22ch] text-[clamp(1.8rem,4.6vw,3.5rem)]"
-            >
-              A host can&rsquo;t always tell you its own address.
-            </h2>
-            <p className="u-prose mt-6">
-              On a local network, the host broadcasts a UDP packet and the game
-              appears in everyone&rsquo;s list. The hard part was deciding which
-              address to send. When I asked my own PC, it offered a LAN card,
-              two VPN adapters and a self-assigned address, in no promised
-              order. Pick the wrong one and nobody can join.
-            </p>
-            <NetworkFigure />
-            <p className="u-prose">
-              I also wanted the game to reach the friends who had moved away.
-              For online matches, I set up dedicated lobbies on a server in
-              Singapore that players can enter with a join code.
-            </p>
+          <section id="s05" className="game-pair" aria-labelledby="lobbies">
+            <Image
+              src={M + "/knockdown.webp"}
+              width={1600}
+              height={900}
+              sizes="(min-width: 900px) 44vw, 92vw"
+              alt="A knocked-down can in the Godot competition build."
+            />
+            <div>
+              <h2 id="lobbies">Joining a match</h2>
+              <p>
+                My PC offered four different network addresses. Instead of
+                guessing which one to broadcast, I sent the port and let each
+                player’s game read the sender’s address from the packet.
+              </p>
+              <p>
+                For friends on different networks, I ran dedicated lobbies on a
+                Linux server in Singapore. Players joined with a code.
+              </p>
+            </div>
+          </section>
+          <div className="game-notes">
+            <details>
+              <summary>Try the network setup</summary>
+              <NetworkFigure />
+            </details>
+            <details>
+              <summary>Game balance, maps and sound</summary>
+              <p>
+                Each player gets one 90-second round as the guard. Knocking down
+                the can earns 100 points. Players choose a character, a can and
+                a slipper.
+              </p>
+              <p>
+                The four can models differed in collider radius by 32%. I based
+                the scoring window on the visible STANCE stat so a player could
+                tell what would affect a hit.
+              </p>
+              <div className="game-gallery">
+                <Plate
+                  src={M + "/original/setup-capture.webp"}
+                  alt="Character selection and three stats."
+                  caption="Each pick changes how you play."
+                />
+                <Plate
+                  src={M + "/original/defender-start.webp"}
+                  alt="The can inside a chalk circle."
+                  caption="The guard’s view of the chalk box."
+                />
+                <GameClip
+                  src={M + "/taya.mp4"}
+                  poster={M + "/taya-poster.webp"}
+                  alt="Guarding the can in Bayan Plaza."
+                />
+                <GameClip
+                  src={M + "/plaza.mp4"}
+                  poster={M + "/plaza-poster.webp"}
+                  alt="Playing on the Eskinita map."
+                />
+              </div>
+              <p>
+                I assembled the levels from my own work and licensed assets.
+              </p>
+              <ThemeTrack
+                src="/sound/tumbang-theme.mp3"
+                label="the menu theme"
+                note="The menu music from the original Godot version."
+              />
+            </details>
           </div>
-        </section>
-
-        {/* =================================================================
-         * 06 — it left the room. Real photographs of real people playing it.
-         * ============================================================== */}
-        <section aria-labelledby="m06h" className="border-rule border-t">
-          <div className="mx-auto max-w-[92rem] px-5 py-16 sm:px-8 sm:py-24">
-            <h2
-              id="m06h"
-              className="u-display text-[clamp(1.8rem,4.6vw,3.5rem)]"
-            >
-              From the mall to UP Manila
-            </h2>
-            <p className="u-prose mt-5 mb-10">
-              PC Express ran Tumbang Preso at Intel Gamer Days on four booth
-              computers and an LED wall. I got to see which controls people
-              could figure out in their first round.
-            </p>
-            <PhotoStrip photos={SHOWCASE} label="The PC Express showcase" />
-            <section className="upm-photos" aria-labelledby="upm-title">
-              <h3 id="upm-title" className="u-display">
-                The UP Manila tournament
-              </h3>
-              <figure data-seq="exhibit" className="upm-stage">
+          <section className="game-finale" aria-labelledby="result">
+            <div className="game-pair">
+              <div>
+                <p className="game-label">Gear Up NCR 2026</p>
+                <h2 id="result">Grand Champion</h2>
+                <p>
+                  BH Studios won the regional challenge and was selected to
+                  represent NCR at the national finals. I built the game and
+                  presented it to the judges. Paul Andrei Recio, Clarence
+                  Pagaduan, Harry Gomez and Hans Xavier Lao handled the work
+                  outside the code.
+                </p>
+                <Link href="/achievements/gear-up-ncr" className="game-link">
+                  Read the competition story →
+                </Link>
+              </div>
+              <figure>
                 <Image
                   src={M + "/upm-match.webp"}
                   width={1800}
                   height={818}
-                  alt="Two players at the UP Manila tournament with the game projected behind them."
-                  sizes="(max-width: 740px) 92vw, (min-width:1440px) 1360px, 94vw"
+                  sizes="(min-width: 900px) 46vw, 94vw"
+                  alt="Two players competing in front of the projected game in the UP Manila auditorium."
                 />
+                <figcaption>Players at the UP Manila tournament</figcaption>
               </figure>
-              <PhotoStrip
-                photos={[
-                  {
-                    src: M + "/upm-players.webp",
-                    alt: "Tumbang Preso at the front of the UP Manila auditorium, viewed from the players’ table.",
-                    caption: "The players’ view of the match.",
-                  },
-                  {
-                    src: M + "/upm-demo.webp",
-                    alt: "The Tumbang Preso tournament setup with a monitor showing the game.",
-                    caption: "Setting up the game.",
-                  },
-                  {
-                    src: M + "/upm-crowd.webp",
-                    alt: "Students gathered in the auditorium during the tournament.",
-                    caption: "Between matches at UP Manila.",
-                  },
-                ]}
-                label="UP Manila tournament photos"
-              />
-            </section>
-          </div>
-        </section>
-
-        {/* =================================================================
-         * 07 — THE FLOOD. The rhythm break. Almost nothing on screen.
-         * ============================================================== */}
-        <section
-          aria-labelledby="m07h"
-          data-surface="stage"
-          className="bg-ground border-rule border-t"
-        >
-          <div className="mx-auto max-w-[42rem] px-5 py-28 text-center sm:px-8 sm:py-40">
-            <p className="u-meta text-ink-3">August 6–8, 2026</p>
-            <h2
-              id="m07h"
-              className="u-display mt-8 text-[clamp(2rem,6vw,4rem)]"
-            >
-              The competition happened in the middle of a typhoon.
-            </h2>
-            <p className="u-prose mx-auto mt-10 text-center">
-              We waded in through knee-deep floodwater, shoes soaked and laptops
-              held above the water. Nobody on the team ever suggested missing a
-              day.
+            </div>
+            <p>
+              PC Express put the game on four computers and an LED wall at Intel
+              Gamer Days. I got to watch which controls people could figure out
+              in their first round.
             </p>
-            <p className="u-prose mx-auto mt-5 text-center">
-              I built the game alone, but I didn&rsquo;t get through those three
-              days alone. Paul Andrei Recio, Clarence Pagaduan, Harry Gomez and
-              Hans Xavier Lao carried everything that wasn&rsquo;t the codebase.
-            </p>
-          </div>
-
-          <div className="relative aspect-[16/10] w-full sm:aspect-[21/9]">
-            <Image
-              src={`${M}/team-stage.webp`}
-              alt="BH Studios on stage at the Gear Up NCR awarding, holding their certificates."
-              fill
-              sizes="100vw"
-              className="object-cover"
+            <PhotoStrip
+              label="Matches at Intel Gamer Days and UP Manila"
+              photos={[
+                ...SHOWCASE,
+                {
+                  src: M + "/upm-players.webp",
+                  alt: "The players’ table at UP Manila.",
+                  caption: "The view from the front row.",
+                },
+                {
+                  src: M + "/upm-demo.webp",
+                  alt: "A monitor at the UP Manila tournament.",
+                  caption: "The tournament setup.",
+                },
+                {
+                  src: M + "/upm-crowd.webp",
+                  alt: "The UP Manila audience.",
+                  caption: "Watching the match.",
+                },
+              ]}
             />
-          </div>
-        </section>
-
-        {/* =================================================================
-         * 08 — the result, with the actual trophy on the table.
-         * ============================================================== */}
-        <section aria-labelledby="m08h">
-          <div className="mx-auto max-w-[92rem] px-5 py-16 sm:px-8 sm:py-24">
-            <div className="grid gap-x-14 gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center">
-              <div>
-                <p className="u-display text-accent text-[clamp(3.5rem,11vw,8rem)] leading-[0.82]">
-                  Grand Champion
-                </p>
-                <span aria-hidden className="tp-bunting mt-6 block" />
-                <h2
-                  id="m08h"
-                  className="u-meta text-ink-2 mt-6 tracking-[0.05em] normal-case"
-                >
-                  Gear Up NCR Esports Game Dev Challenge 2026
-                </h2>
-                <p className="u-prose mt-6">
-                  BH Studios was selected to represent NCR at the national
-                  finals in General Santos City. The gameplay on this page comes
-                  from the Godot version that won. I later rewrote the game in
-                  Unity.
-                </p>
-                <Link
-                  href="/achievements/gear-up-ncr"
-                  className="tp-action mt-8"
-                >
-                  Read the award story →
-                </Link>
-              </div>
-              <figure className="m-0">
-                <div className="border-rule relative aspect-[4/3] border">
-                  <Image
-                    src={`${M}/trophies.webp`}
-                    alt="The Gear Up NCR trophy surrounded by the team’s certificates of recognition."
-                    fill
-                    sizes="(min-width: 1024px) 44rem, 100vw"
-                    className="object-cover"
-                  />
-                </div>
-                <figcaption className="u-meta text-ink-3 mt-3 tracking-[0.04em] normal-case">
-                  The trophy and our certificates from Gear Up NCR.
-                </figcaption>
-              </figure>
-            </div>
-          </div>
-        </section>
-
-        {/* =================================================================
-         * Links and colophon.
-         * ============================================================== */}
-        <section
-          aria-labelledby="links"
-          className="border-rule bg-ground-2 border-t"
-        >
-          <div className="mx-auto max-w-[92rem] px-5 py-14 sm:px-8">
-            <h2 id="links" className="u-meta text-ink-3">
-              Watch or play it
-            </h2>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Ext href={p.links!.gameplay!}>Gameplay footage</Ext>
-              <Ext href={p.links!.trailer!}>Trailer</Ext>
-              <Ext href={p.links!.download!}>Download the build</Ext>
-            </div>
-            <dl className="border-rule mt-12 grid gap-x-10 gap-y-4 border-t pt-6 sm:grid-cols-2 lg:grid-cols-3">
-              {p.facts.map((f) => (
-                <div key={f.label} className="flex gap-4">
-                  <dt className="u-meta text-ink-3 w-24 shrink-0">{f.label}</dt>
-                  <dd className="text-[0.9375rem] leading-snug">{f.value}</dd>
-                </div>
-              ))}
-            </dl>
-            <p className="u-meta text-ink-3 mt-8 tracking-[0.04em] normal-case">
-              Built with {p.built.join(" · ")}
+          </section>
+          <section id="links" className="game-links" aria-label="Watch or play">
+            <p>
+              These clips show the Godot version that won. I later rewrote the
+              game in Unity.
             </p>
-          </div>
-        </section>
-
+            <div>
+              <Ext href={p.links!.download!}>Download the build</Ext>
+              <Ext href={p.links!.trailer!}>Trailer</Ext>
+              <Ext href={p.links!.gameplay!}>Full match</Ext>
+            </div>
+          </section>
+        </div>
         <ProjectExit slug={p.slug} />
       </main>
     </div>
   );
 }
-
-/* ------------------------------------------------------------------------ */
 
 function Plate({
   src,
@@ -533,32 +287,6 @@ function Plate({
         {caption}
       </figcaption>
     </figure>
-  );
-}
-
-function Stat({
-  value,
-  label,
-  marker,
-}: {
-  value: string;
-  label: string;
-  marker?: boolean;
-}) {
-  return (
-    <div className="tp-plaque">
-      <p
-        className="u-display text-[clamp(1.75rem,4vw,2.75rem)] leading-none"
-        style={{
-          color: marker ? "var(--tp-persimmon)" : "var(--tp-gold)",
-        }}
-      >
-        {value}
-      </p>
-      <p className="mt-3 max-w-[38ch] text-[0.9375rem] leading-relaxed text-[#e9cba6]">
-        {label}
-      </p>
-    </div>
   );
 }
 

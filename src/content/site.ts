@@ -7,7 +7,7 @@ export const site = {
   title: "Matthew Labrador · Software Engineer in Manila",
   titleTemplate: "%s · Matthew Labrador",
   description:
-    "Software engineering intern at PC Express, NVIDIA Campus Ambassador and computer science student at UP Manila. Projects in education, health care, games and machine learning.",
+    "Software engineering intern at PC Express, NVIDIA Campus Ambassador and computer science student at UP Manila. Three Grand Champion wins in 2026 for education, health care and game development.",
   locale: "en_PH",
 };
 
@@ -21,7 +21,7 @@ export const contact = {
   facebook: "https://www.facebook.com/matthewtlabrador",
   resume: "/Matthew_Labrador_Resume.pdf",
   heading: "Contact",
-  body: "Email me about software engineering roles, research or a project you’d like to work on together.",
+  body: "Email me about software engineering roles, a project or a speaking invitation.",
 };
 
 /* A bare `mailto:` silently does nothing on a machine with no mail client
@@ -129,7 +129,6 @@ export const technicalIndex: {
 ];
 
 export const certifications = [
-  "AMD Multiagent Systems Deployment",
   "CS50 Introduction to Computer Science",
   "AI Prompt Engineering",
   "Python",
