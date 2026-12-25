@@ -7,16 +7,31 @@ import type { Achievement } from "./types";
  * Updated results come from Matthew, most recently October 17, 2026. The AMD entry is
  * listed with the placement it actually has, which is none.
  *
- * Three tiers, chosen by how much real material exists:
- *   A  its own page, because the result on its own does not say what happened
- *   B  expands in place inside the archive
- *   C  a row, and nothing more
+ * Tier A results have their own page and lead the Awards page as photo cards.
+ * Tier B results are listed below them in the order of `awardGroups`, with
+ * the full text always visible.
  * ======================================================================== */
 
-export const receipts = {
-  title: "Awards",
-  standfirst: "Competition results, scholarships and the projects behind them.",
-};
+
+/** Sections of the Awards page below the three wins, in reading order. */
+export const awardGroups = [
+  {
+    id: "competitions",
+    title: "Other competitions",
+    intro:
+      "I didn’t take first place in these, but each one shaped how I work.",
+  },
+  {
+    id: "school",
+    title: "Scholarships and school",
+    intro: "My academic record, from high school to UP Manila.",
+  },
+  {
+    id: "training",
+    title: "Training",
+    intro: "Certified courses I’ve finished outside my degree.",
+  },
+] as const;
 
 export const achievements: Achievement[] = [
   {
@@ -178,101 +193,130 @@ export const achievements: Achievement[] = [
     n: "03",
     slug: "amd-developer-hackathon",
     title: "AMD Developer Hackathon ACT II",
-    result: "Entrant, Track 3",
+    result: "Track 3 entry",
     org: "Team Snowfall",
-    context: "Online international hackathon. We entered Track 3, Unicorn.",
     year: "2026",
     tier: "B",
+    group: "competitions",
     project: "glycoswarm-ai",
     summary:
-      "I led an international team building GlycoSwarm AI, a research prototype that sends lab values to four specialist agents. It ran on an AMD MI300X, with a hosted model as backup.",
+      "I led an international team working across several time zones. We built GlycoSwarm AI, where four agents each check a different diabetes-related risk in the same lab report. I designed it so that if one agent goes down, the others still finish. I plan for failure like this in most of what I build, including eGovMed’s sample mode and Khanpanion’s saved exams.",
   },
   {
     n: "04",
     slug: "kaspersky-ctf",
     title: "Kaspersky International CTF 2026",
     result: "42nd in Asia & Oceania",
-    org: "Team BHackers · 1,263 points",
-    context: "An international cybersecurity competition.",
+    org: "Team Bisaya Hackers",
     year: "2026",
     tier: "B",
+    group: "competitions",
     summary:
-      "This was my first international capture-the-flag competition. Clarence Pagaduan and I were invited to represent UP Manila and the Philippines, and we spent 24 hours working through challenges against teams that included security professionals.",
+      "Clarence Pagaduan and I were invited to represent UP Manila and the Philippines. We spent 24 hours on security challenges against teams that included working professionals and finished with 1,263 points. It was my first international CTF. I learn fastest when the people around me know more than I do.",
   },
   {
     n: "05",
-    slug: "dost-scholar",
-    title: "DOST Undergraduate Scholarship",
-    result: "Scholar",
-    org: "Department of Science and Technology",
-    context:
-      "A Philippine government scholarship for science and engineering students.",
-    year: "2025 – Present",
-    tier: "C",
-  },
-  {
-    n: "06",
-    slug: "university-scholar",
-    title: "University Scholar",
-    result: "GWA 1.0375",
-    org: "University of the Philippines Manila",
-    context:
-      "An academic honor at UP, where 1.0 is the highest possible grade.",
-    year: "2025 – Present",
-    tier: "C",
-  },
-  {
-    n: "07",
-    slug: "olymphysics-ncr",
-    title: "Olymphysics NCR",
-    result: "Top 5 Finalist",
-    org: "National Capital Region",
-    context: "A physics olympiad for schools in Metro Manila.",
-    year: "2025",
-    tier: "C",
-  },
-  {
-    n: "08",
-    slug: "philippine-statistics-quiz",
-    title: "Philippine Statistics Quiz",
-    result: "5th Place",
-    org: "National Capital Region",
-    context:
-      "A statistics competition run by the Philippine Statistics Authority.",
-    year: "2025",
-    tier: "C",
-  },
-  {
-    n: "09",
-    slug: "uplb-code-wars",
-    title: "UPLB Code Wars",
-    result: "Competitor",
-    org: "Shadow-coding competition",
-    context: "A competitive programming event hosted by UP Los Baños.",
-    year: "2025",
-    tier: "C",
-  },
-  {
-    n: "10",
-    slug: "paref-southridge",
-    title: "PAREF Southridge School",
-    result: "Valedictorian",
-    org: "Gold Medalist · Math Team Captain",
-    year: "2025",
-    tier: "B",
-    summary:
-      "I graduated as class valedictorian and gold medalist. I also captained the math team, ran tutoring sessions and helped classmates prepare for local competitions.",
-  },
-  {
-    n: "11",
     slug: "competitive-debate",
     title: "Competitive Debate",
     result: "Quarterfinalist, Ateneo Peace Debate",
     org: "National tournaments",
     year: "2022 – 2025",
     tier: "B",
+    group: "competitions",
     summary:
-      "I spent three years on the national circuit, including NASH DC, PSDC, the UP Diliman Debates, XSDC and ASDC, and reached the quarterfinals of the Ateneo Peace Debate. It’s still the best training I’ve had for explaining a technical system to someone who wasn’t there when I built it.",
+      "I spent three years on the national circuit, including NASH DC, PSDC, the UP Diliman Debates, XSDC and ASDC. Debate taught me to defend a decision, take hard questions and change my explanation when it isn’t landing. I rely on that every time I present software to judges or a room of students.",
+  },
+  {
+    n: "06",
+    slug: "uplb-code-wars",
+    title: "UPLB Code Wars",
+    result: "Competitor",
+    org: "UP Los Baños",
+    year: "2025",
+    tier: "B",
+    group: "competitions",
+    summary:
+      "A full day of shadow coding, which means solving algorithm problems in Notepad with no compiler, internet or AI help. I had to trace every line in my head because I couldn’t run any of it. That practice still helps when I’m reading code I can’t run yet.",
+  },
+  {
+    n: "07",
+    slug: "philippine-statistics-quiz",
+    title: "Philippine Statistics Quiz",
+    result: "5th Place, NCR",
+    org: "Philippine Statistics Authority",
+    year: "2025",
+    tier: "B",
+    group: "competitions",
+    summary:
+      "I placed fifth in the National Capital Region. I use the same subject now to check whether a model’s score means anything. It’s why I report 0.843 for the Knee MRI Reader instead of the 0.997 it scored on its own training data.",
+  },
+  {
+    n: "08",
+    slug: "olymphysics-ncr",
+    title: "Olymphysics NCR",
+    result: "Top 5 Finalist",
+    org: "National Capital Region",
+    year: "2025",
+    tier: "B",
+    group: "competitions",
+    summary:
+      "A physics olympiad for schools in Metro Manila. I got to use that physics again when I wrote the slipper throws in Tumbang Preso.",
+  },
+  {
+    n: "09",
+    slug: "university-scholar",
+    title: "University Scholar",
+    result: "GWA 1.0375",
+    org: "University of the Philippines Manila",
+    year: "2025 – Present",
+    tier: "B",
+    group: "school",
+    summary:
+      "An academic honor at UP, where 1.0 is the highest possible grade. I’ve kept my cumulative GWA at 1.0375 while building projects and entering competitions.",
+  },
+  {
+    n: "10",
+    slug: "dost-scholar",
+    title: "DOST Undergraduate Scholarship",
+    result: "Scholar",
+    org: "Department of Science and Technology",
+    year: "2025 – Present",
+    tier: "B",
+    group: "school",
+    summary:
+      "A Philippine government scholarship for science and engineering students. It supports my computer science degree at UP Manila.",
+  },
+  {
+    n: "11",
+    slug: "paref-southridge",
+    title: "PAREF Southridge School",
+    result: "Class Valedictorian",
+    org: "Gold Medalist and Math Team Captain",
+    year: "2025",
+    tier: "B",
+    group: "school",
+    summary:
+      "I captained the math team, ran tutoring sessions and helped classmates prepare for competitions. Finding where a classmate got stuck is the same problem Khanpanion works on.",
+  },
+  {
+    n: "13",
+    slug: "amd-ai-academy",
+    title: "AMD AI Academy",
+    result: "6 courses completed",
+    org: "Certificates of completion",
+    year: "July 2026",
+    tier: "B",
+    group: "training",
+    summary:
+      "Courses on running AI models on AMD hardware. I use the parts on agents, prompting and quantization when I work with local models.",
+    courses: [
+      "AI on AMD",
+      "Introduction to AI on AMD AI PC",
+      "Hugging Face on AMD",
+      "Introduction to AI Agents",
+      "Introduction to Prompting",
+      "Introduction to Quantization",
+    ],
   },
   {
     n: "12",
@@ -284,7 +328,7 @@ export const achievements: Achievement[] = [
     tier: "A",
     project: "khanpanion",
     summary:
-      "I led the team, built the learning engine, worked on the interface and presented Khanpanion to the judges.",
+      "I led the team, built the learning engine and presented Khanpanion to the judges. We won the ₱200,000 grand prize.",
   },
 ];
 

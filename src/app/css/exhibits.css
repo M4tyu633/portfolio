@@ -1124,6 +1124,15 @@
   letter-spacing: -0.035em;
   color: #ffe6b7;
 }
+.exhibit .honors-intro {
+  max-width: 46ch;
+  margin: -24px auto 52px;
+  color: #e6d9cb;
+  font-size: clamp(17px, 1.35vw, 21px);
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: balance;
+}
 .exhibit .podium {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1150,8 +1159,13 @@
   font-size: clamp(22px, 2.2vw, 40px);
   letter-spacing: -0.04em;
   line-height: 1.2;
-  margin: 0.4em 0 0.7em;
+  margin: 0.4em 0 0.5em;
   text-wrap: balance;
+}
+.exhibit .award p {
+  color: #d3d0dc;
+  margin-bottom: 18px;
+  text-wrap: pretty;
 }
 .exhibit .awardname {
   color: #ffdfa6;
@@ -1800,7 +1814,7 @@
   color: #ffd591;
 }
 .exhibit .honors .ml-results {
-  margin-block: 60px 0;
+  margin-block: 84px 0;
 }
 .exhibit .career .ml-more {
   color: #afd1f8;
@@ -2388,7 +2402,6 @@ main:has(.scene.gov) {
   }
   .exhibit .role details[open] div,
   .exhibit details[open] > .note-body,
-  .ml-results details[open] p,
   .ml-top .music-panel:not([hidden]),
   .ml-navlinks.ml-open,
   .exhibit dialog[open] {
@@ -2420,7 +2433,7 @@ main:has(.scene.gov) {
   .ml-role[data-in],
   .ml-profile[data-in],
   .ml-tech dl > div[data-in],
-  .ml-results li[data-in],
+  .ml-results > ul > li[data-in],
   .career-row[data-in] > .role,
   .ml-footer[data-in] .ml-contact,
   .egov-page [data-in].visit,

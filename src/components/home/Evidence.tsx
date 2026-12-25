@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Cup, Arrow } from "@/components/ui/Signal";
+import { achievementBySlug } from "@/content/achievements";
 import { champions } from "@/content/champions";
 function Laurel() {
   return (
@@ -40,6 +41,10 @@ export default function Evidence() {
         <h1>Awards</h1>
         <Laurel />
       </header>
+      <p className="honors-intro">
+        Three Grand Champion wins in 2026, then my other competitions,
+        scholarships and training.
+      </p>
       <div className="podium">
         {champions.map((p) => (
           <Link
@@ -59,6 +64,7 @@ export default function Evidence() {
               <Cup /> Grand Champion · 2026
             </span>
             <h2>{p.title}</h2>
+            <p>{achievementBySlug(p.event)?.summary}</p>
             <span className="awardname">
               {p.name}
               <Arrow />

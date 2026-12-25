@@ -185,15 +185,15 @@ export type Achievement = {
   /** "1st Place", "Winner, 1 of 10", "5th Place". */
   result: string;
   org: string;
-  /** A few words for a reader who has no reason to know what this is: what
-   *  kind of competition it was, or what a Philippine credential means. Never
-   *  a sentence, and only where the title does not already say it. */
-  context?: string;
   year: string;
-  /** Tier A gets a page, B expands in place, C is a row and nothing more. */
-  tier: "A" | "B" | "C";
-  /** Tier B's expandable body. Tier A's page opener. */
+  /** Tier A has its own page. Tier B is listed on the Awards page. */
+  tier: "A" | "B";
+  /** Tier B: the Awards page section it belongs to. */
+  group?: "competitions" | "school" | "training";
+  /** What I did and why it matters. */
   summary?: string;
+  /** Course titles, exactly as printed on the certificates. */
+  courses?: string[];
   /** Tier A only. */
   lede?: string;
   sections?: Section[];
