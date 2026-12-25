@@ -7,6 +7,8 @@ The three Grand Champion wins lead the page and are not repeated below. Other re
 - The Philippine Statistics Quiz was in 2025. Commit 39222f3 already corrected an older 2024 date.
 - The Kaspersky CTF team was Bisaya Hackers, as printed on the certificate.
 
+Verification: ESLint, TypeScript and the production build pass. The Awards page has no overflow or clipped text in Chromium or WebKit from 320 to 1920 pixels. Commits 2c2bbe0 and dd9ac40 are on main and deployed, and the live page shows the new text.
+
 ---
 
 # Interactive demos and portfolio media, December 23, 2026
