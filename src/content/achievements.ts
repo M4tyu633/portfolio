@@ -29,7 +29,7 @@ export const awardGroups = [
   {
     id: "training",
     title: "Training",
-    intro: "Certified courses I’ve finished outside my degree.",
+    intro: "What I’ve studied outside my degree.",
   },
 ] as const;
 
@@ -302,21 +302,13 @@ export const achievements: Achievement[] = [
     n: "13",
     slug: "amd-ai-academy",
     title: "AMD AI Academy",
-    result: "6 courses completed",
-    org: "Certificates of completion",
-    year: "July 2026",
+    result: "Full program completed",
+    org: "AMD",
+    year: "2026",
     tier: "B",
     group: "training",
     summary:
-      "Courses on running AI models on AMD hardware. I use the parts on agents, prompting and quantization when I work with local models.",
-    courses: [
-      "AI on AMD",
-      "Introduction to AI on AMD AI PC",
-      "Hugging Face on AMD",
-      "Introduction to AI Agents",
-      "Introduction to Prompting",
-      "Introduction to Quantization",
-    ],
+      "I finished AMD’s full AI training program. It covers building with AI models and running them efficiently on AMD hardware. I use what I learned when I build local AI applications.",
   },
   {
     n: "12",

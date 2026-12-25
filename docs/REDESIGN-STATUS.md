@@ -3,7 +3,7 @@
 The three Grand Champion wins lead the page and are not repeated below. Other results are grouped by type through `awardGroups` in src/content/achievements.ts: other competitions, scholarships and school, then training. Do not go back to grouping by year or hiding the text behind expandable rows.
 
 - Each result the owner did not win says what the event was and how it connects to his work now.
-- AMD AI Academy lists six courses using the titles printed on the certificates. Do not publish the certificates themselves.
+- AMD AI Academy is described as a whole because the owner finished the full program. Do not list individual courses or publish the certificates.
 - The Philippine Statistics Quiz was in 2025. Commit 39222f3 already corrected an older 2024 date.
 - The Kaspersky CTF team was Bisaya Hackers, as printed on the certificate.
 

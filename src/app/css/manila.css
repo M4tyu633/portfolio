@@ -1575,17 +1575,6 @@ body .ml-profile figcaption {
 .ml-results .ml-more {
   margin-top: 8px;
 }
-.ml-courses {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 32px;
-  margin-top: 20px;
-}
-.ml-courses li {
-  padding: 13px 0;
-  border-top: 1px solid var(--ml-rule);
-  font-size: 16px;
-}
 .ml-proof a:hover,
 .ml-results a:hover {
   color: var(--ml-sun);
@@ -1653,9 +1642,6 @@ body .ml-profile figcaption {
   }
   .ml-medal {
     flex-direction: column;
-  }
-  .ml-courses {
-    grid-template-columns: 1fr;
   }
   .ml-proof {
     grid-template-columns: 1fr;

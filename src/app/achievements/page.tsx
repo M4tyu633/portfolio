@@ -58,13 +58,6 @@ function Row({ item: a }: { item: Achievement }) {
         {a.year} · {a.org}
       </small>
       <p>{a.summary}</p>
-      {a.courses && (
-        <ul className="ml-courses" aria-label={`${a.title} courses`}>
-          {a.courses.map((course) => (
-            <li key={course}>{course}</li>
-          ))}
-        </ul>
-      )}
       {a.project && (
         <Link className="ml-more" href={`/work/${a.project}`}>
           View project <Arrow />

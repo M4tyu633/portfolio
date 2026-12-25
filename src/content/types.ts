@@ -192,8 +192,6 @@ export type Achievement = {
   group?: "competitions" | "school" | "training";
   /** What I did and why it matters. */
   summary?: string;
-  /** Course titles, exactly as printed on the certificates. */
-  courses?: string[];
   /** Tier A only. */
   lede?: string;
   sections?: Section[];
