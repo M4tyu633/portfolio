@@ -41,9 +41,7 @@ export default function Evidence() {
         <h1>Awards</h1>
         <Laurel />
       </header>
-      <p className="honors-intro">
-        Three winning entries in education, health care and game development.
-      </p>
+      <p className="honors-intro">Three Grand Champion wins in 2026.</p>
       <div className="podium">
         {champions.map((p) => (
           <Link
@@ -61,7 +59,7 @@ export default function Evidence() {
                 sizes="(max-width: 740px) 88vw, 30vw"
               />
             </div>
-            <span className="tag win-line">Grand Champion · 2026</span>
+            <span className="tag win-line">Grand Champion</span>
             <h2>{p.title}</h2>
             <p>{achievementBySlug(p.event)?.summary}</p>
             <span className="awardname">

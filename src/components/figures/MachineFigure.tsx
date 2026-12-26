@@ -123,10 +123,10 @@ export default function MachineFigure() {
               <img {...desktop} alt="" className="object-cover object-top" />
             </picture>
             <span className="u-meta border-accent text-accent group-hover:bg-accent group-hover:text-accent-ink relative border px-4 py-2 transition-colors">
-              Boot the machine
+              Play Brix
             </span>
             <span className="machine-boot-note text-ink relative max-w-sm px-6 text-center text-[0.8125rem] leading-relaxed">
-              Start Brix and open the debugger at any time.
+              Use A and D or the on-screen controls to move.
             </span>
           </button>
         )}
@@ -135,34 +135,49 @@ export default function MachineFigure() {
       <figcaption>
         <details className="machine-help">
           <summary>Controls and shortcuts</summary>
-          <div className="border-rule text-ink-3 border-t px-4 py-3 text-[0.8125rem] leading-relaxed [@media(pointer:fine)]:hidden">
-            Open the 16-key pad. Move in Brix and Catch with <Key>A</Key> and{" "}
-            <Key>D</Key>. Pong uses <Key>1</Key>/<Key>Q</Key> and <Key>4</Key>/
-            <Key>R</Key>. Pick a cartridge to change games.{" "}
-            <em>Inspect machine</em> opens the live Code and Registers views.
-          </div>
 
-          <div className="border-rule text-ink-3 border-t px-4 py-3 text-[0.8125rem] leading-relaxed [@media(pointer:coarse)]:hidden">
-            Click the screen to use the keyboard. The 16 keys are{" "}
-            <Key>1 2 3 4</Key> <Key>Q W E R</Key> <Key>A S D F</Key>{" "}
-            <Key>Z X C V</Key>. Brix and Catch move with <Key>A</Key> and{" "}
-            <Key>D</Key>. Pong uses <Key>1</Key>/<Key>Q</Key> and <Key>4</Key>/
-            <Key>R</Key>. <Key>Space</Key> pauses, <Key>N</Key> steps one
-            instruction, <Key>Tab</Key> leaves the game, <Key>Backspace</Key>{" "}
-            resets, <Key>[</Key> and <Key>]</Key> change the clock speed and{" "}
-            <Key>F1</Key> to <Key>F5</Key> switch the hardware quirks.{" "}
-            <Key>H</Key> opens and closes the debugger.
+          <div className="control-guide">
+            <p>
+              Tap a cartridge to change programs. On a phone, use the controls
+              below the screen or open the 16-key pad.
+            </p>
+            <dl>
+              {[
+                ["Brix and Catch", "A / D"],
+                ["Pong, player 1", "1 / Q"],
+                ["Pong, player 2", "4 / R"],
+                ["Pause or resume", "Space"],
+                ["Step one instruction", "N"],
+                ["Toggle debugger", "H"],
+                ["Restart program", "Backspace"],
+                ["Change clock speed", "[ / ]"],
+                ["Compatibility switches", "F1 – F5"],
+                ["Leave game controls", "Tab"],
+              ].map(([action, key]) => (
+                <div key={action}>
+                  <dt>{action}</dt>
+                  <dd>
+                    <kbd>{key}</kbd>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <p>
+              Click the screen to play with a keyboard. The virtual keypad maps
+              to these four rows.
+            </p>
+            <div className="key-map" aria-label="Keypad mapping">
+              {["1234", "QWER", "ASDF", "ZXCV"].map((row) => (
+                <span key={row}>
+                  {[...row].map((key) => (
+                    <kbd key={key}>{key}</kbd>
+                  ))}
+                </span>
+              ))}
+            </div>
           </div>
         </details>
       </figcaption>
     </figure>
-  );
-}
-
-function Key({ children }: { children: React.ReactNode }) {
-  return (
-    <kbd className="border-rule bg-ground text-ink border px-1.5 py-0.5 font-mono text-[0.72rem]">
-      {children}
-    </kbd>
   );
 }

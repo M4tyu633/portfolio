@@ -1,3 +1,15 @@
+# Portfolio review, December 26, 2026
+
+The eight projects open on a specific contribution and offer a named interaction. The project pages keep their individual illustrations and typography. Competition pages lead with photos of the actual event. Keep the Gear Up stage and Intel Gamer Days booth photos separate. The On stage view links to each award.
+
+On a phone, the eGovMed and Tumbang Preso galleries show one photo at a time. Swiping, the arrow buttons and the keyboard all navigate the same set. Selecting an image opens the full photo. Escape closes it. Check the caption, focus and count after switching orientation.
+
+Run the production build on port 3826. Use `node scripts/check-examples.mjs http://127.0.0.1:3826` for all eight interactions, including a sign change in Khanpanion and the displayed percentage-point difference in CardioSense. Use `node scripts/check-motion.mjs http://127.0.0.1:3826 --webkit` to check playback, filters, navigation and reduced motion. The Forecasting Bot example uses fictional results. Keep the forecasting method and source private.
+
+The production build, ESLint and TypeScript passed locally. Before publication, 16 pages passed layout checks at 22 widths from 320 to 1920 pixels. The 94 interaction checks covered the demos, galleries and engineering notes. WebKit motion and pause checks passed across all eight projects. The desktop and mobile accessibility scans reported no violations in the tested states. The local preview matches the linked résumé and the forecasting project omits source links.
+
+---
+
 # Team leadership, gallery navigation and motion, December 26, 2026
 
 Matthew led the teams and presented all three Grand Champion entries. This supersedes the earlier two-project wording. The About page puts those projects and GlycoSwarm AI together. For eGovMed, use Team Lead and Full-Stack Developer. Keep Lead Developer for Tumbang Preso and state team leadership in the description. The website and one-page résumé read project titles from src/content/project-roles.json. The editable Word export and linked PDF were checked together.

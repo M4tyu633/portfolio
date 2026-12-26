@@ -40,24 +40,21 @@ export default function NetworkFigure() {
       <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
         {/* -------- the candidates -------- */}
         <div className="border-rule border-b p-4 sm:p-5 lg:border-r lg:border-b-0">
-          <h3 className="u-meta text-ink-3">
-            Which address can a player reach?
-          </h3>
+          <h3 className="u-meta text-ink-3">Network adapters</h3>
           <p className="text-ink-3 mt-2 text-[0.8125rem] leading-relaxed">
-            Choose an interface on this sample host.
+            Select an address to see who can join.
           </p>
 
           <ul
             className="mt-4 space-y-px"
-            role="listbox"
+
             aria-label="Network addresses on the host"
           >
             {INTERFACES.map((iface, i) => (
               <li key={iface.prefix}>
                 <button
                   type="button"
-                  role="option"
-                  aria-selected={selected === i}
+                  aria-pressed={selected === i}
                   onClick={() => setSelected(i)}
                   className={`flex w-full items-baseline gap-3 border px-3 py-2.5 text-left transition-colors ${
                     selected === i
@@ -88,7 +85,6 @@ export default function NetworkFigure() {
             aria-live="polite"
             className="border-rule text-ink-2 mt-4 border-t pt-4 text-[0.875rem] leading-relaxed"
           >
-            <span className="u-meta text-focus mr-2">Reachability</span>
             {chosen.verdict}
           </p>
         </div>
@@ -102,16 +98,14 @@ export default function NetworkFigure() {
               {"{ port: 8910 }"}
             </div>
             <p className="text-ink-2 text-[0.875rem] leading-relaxed">
-              A host can broadcast its game port. The receiving device gets the
-              source address from the packet and can use it to join.
+              A host can broadcast its game port. Other devices can read the
+              sender’s address directly from the packet.
             </p>
           </div>
 
           <hr className="u-rule my-5" />
 
-          <h3 className="u-meta text-ink-3">
-            Playing across different networks
-          </h3>
+          <h3 className="u-meta text-ink-3">Joining over the internet</h3>
           <pre className="text-ink-2 mt-3 overflow-x-auto font-mono text-xs leading-[1.7]">
             {`traceroute
   1   192.168.1.1     the router

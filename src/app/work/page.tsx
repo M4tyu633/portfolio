@@ -25,7 +25,7 @@ const toolGroups = [
 export const metadata: Metadata = pageMetadata(
   "/work",
   "Work",
-  "Eight projects with working examples, from a multiplayer collision test to a browser debugger and a machine learning model you can inspect.",
+  "Eight software projects with playable demos, interactive examples and notes on how I built them.",
 );
 export default function Work() {
   return (

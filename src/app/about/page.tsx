@@ -19,28 +19,28 @@ const leadership = [
     name: "Khanpanion",
     event: "Khan Academy Education Impact Challenge",
     photo: "khanpanion/award-stage",
-    note: "I led the team and wrote the learning engine. When a student gets a problem wrong, it finds the missing skill and gives them a new question to try.",
+    note: "I wrote the learning engine and pitched the app. It checks whether a student can solve a new problem on their own after a guided lesson.",
   },
   {
     slug: "egovmed",
     name: "eGovMed",
     event: "eGov Hackathon PH",
     photo: "egovmed/team",
-    note: "I connected eight government services and took the judges through a hospital visit, from signing in to paying for the appointment. All eight services ran live.",
+    note: "I built the booking flow and demonstrated all eight government integrations live. Each service also had a fallback I could use if it went offline.",
   },
   {
     slug: "tumbang-preso",
     name: "Tumbang Preso",
     event: "Gear Up NCR Esports Game Dev Challenge",
     photo: "tumbang/team-stage",
-    note: "We had five days to build a four-player game. I led development and handled the throwing physics, computer opponents and online matches.",
+    note: "I led development and presented our four-player game at Gear Up NCR. We had five days to get the throwing physics and online matches working.",
   },
   {
     slug: "glycoswarm-ai",
     name: "GlycoSwarm AI",
     event: "AMD Developer Hackathon",
     photo: "glycoswarm/atlas",
-    note: "I coordinated an international team across time zones. I defined the data each of our four AI agents would send and receive so we could build them in parallel.",
+    note: "Our team worked across time zones. I set the input and output format for all four AI agents so we could develop them in parallel.",
   },
 ] as const;
 
@@ -212,21 +212,20 @@ export default function AboutPage() {
                 </p>
                 <h3>Preparing a live demo for an outage</h3>
                 <p>
-                  I can use eGovMed to show how to switch one integration to
-                  sample data, keep the rest of the demo running and prevent
-                  test data from entering a live system.
+                  In eGovMed, I built a fallback for each service. The
+                  walkthrough shows what happens when a login fails or a
+                  confirmation text never arrives.
                 </p>
                 <Link className="ml-more" href="/work/egovmed#s01">
-                  Try the service walkthrough <Arrow icon="right" />
+                  See the six steps <Arrow icon="right" />
                 </Link>
               </div>
             </section>
             <section className="ml-cert">
               <h2>Training</h2>
               <p>
-                Alongside my degree, I completed AMD AI Academy and{" "}
-                {certifications[0]}. My other coursework covers{" "}
-                {certifications.slice(1, -1).join(", ")} and{" "}
+                I completed AMD AI Academy and {certifications[0]}. My other
+                coursework covers {certifications.slice(1, -1).join(", ")} and{" "}
                 {certifications.at(-1)}.
               </p>
             </section>

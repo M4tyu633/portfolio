@@ -119,7 +119,7 @@ export default function GalleryProjects({ count }: { count: number }) {
                       : "/work/" + project.slug + "#" + project.example.anchor
                   }
                 >
-                  {stage ? "Read the competition story" : project.example.label}
+                  {stage ? "View award" : project.example.label}
                   <Arrow icon="right" />
                 </Link>
               )}

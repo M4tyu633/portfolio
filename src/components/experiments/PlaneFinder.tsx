@@ -75,11 +75,10 @@ export default function PlaneFinder() {
       aria-labelledby="plane-title"
     >
       <div className="orientation-intro">
-        <h2 id="plane-title">Which way was the scan taken?</h2>
+        <h2 id="plane-title">Finding the scan plane</h2>
         <p>
-          I use two directions stored in each DICOM file to calculate the axis
-          perpendicular to the image. The largest component tells me which plane
-          is closest.
+          Each DICOM file records the direction of its rows and columns. I use
+          those directions to work out which way the image faces.
         </p>
       </div>
       <div className="orientation-deck">
@@ -208,8 +207,8 @@ export default function PlaneFinder() {
         </div>
       </div>
       <p className="orientation-note">
-        Tilt past 45° to switch planes. The angle is simulated. Each plane has a
-        fixed reference image.
+        Tilt past 45° to switch the reference image. The diagram rotates a
+        sample plane, while the images show three fixed views.
       </p>
     </section>
   );

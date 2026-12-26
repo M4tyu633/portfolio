@@ -1,4 +1,4 @@
-import ProjectMedal from "@/components/scenes/ProjectMedal";
+import { Arrow } from "@/components/ui/Signal";
 import { pageMetadata } from "@/content/metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -30,52 +30,52 @@ export async function generateMetadata({
 const stories = {
   khanpanion: {
     intro:
-      "I led the team behind Khanpanion, a free entrance exam reviewer for Grade 12 students.",
-    heading: "A study plan for Grade 12",
+      "I led the team and pitched Khanpanion, a free entrance exam app for Grade 12 students. We won the ₱200,000 grand prize.",
+    caption: "Our team at the awards ceremony, October 2026",
+    heading: "A week of exam prep",
     paragraphs: [
-      "Students choose the exam they’re preparing for and the days they can study. Khanpanion turns those choices into a weekly plan with practice questions and mock exams.",
-      "I built the part that follows a wrong answer back to an earlier skill and connects it to a lesson. I also presented Khanpanion at the competition.",
+      "Students choose an exam and the days they can study. Khanpanion builds a weekly schedule of lessons, practice questions and mock exams.",
+      "I wrote the rules for choosing the next question. If a student factors a quadratic correctly but reverses the signs of the roots, the app isolates that step for practice.",
     ],
-    caption: "Our team received the ₱200,000 grand prize.",
     detail: "/work/khanpanion/award-trophy.webp",
-    detailAlt: "The Khanpanion team celebrating on stage with the trophy.",
-    detailCaption: "Khan Academy Education Impact Challenge, October 2026",
-    outcome: "A plan for schools",
+    detailAlt:
+      "Our team holding the Khan Academy Education Impact Challenge trophy.",
+    outcome: "Our proposal for schools",
     after:
-      "Khanpanion is free to use. Our school proposal pairs guided study sessions with Khan Academy lessons and includes an evaluation of student progress.",
+      "We proposed guided study sessions using Khan Academy lessons and a way for schools to measure student progress.",
+    cta: "See how practice works",
   },
   egovmed: {
     intro:
-      "I led the eGovMed team and demonstrated all eight government integrations live at eGov Hackathon PH.",
-    heading: "One hospital visit",
+      "I led the team and presented the live patient app to the judges. All eight government integrations ran together during the demo.",
+    caption: "Our team after the eGov Hackathon PH finals",
+    heading: "Booking a hospital visit",
     paragraphs: [
-      "I built the patient workflow across the front end and backend. A patient can describe symptoms, verify their identity and book an appointment, then get a queue number and pay through the app.",
-      "The public demo uses sample data. You can follow the same steps without an ID or a payment.",
+      "We wanted patients to know which department to visit before they joined a queue. I built the screens and services that connect symptom assessment, identity verification, booking and payment.",
+      "For the public demo I used sample records. You can walk through the same visit without submitting an ID or making a payment.",
     ],
-    caption: "After the eGov Hackathon PH finals.",
     detail: "/work/egovmed/medals.webp",
-    detailAlt: "Five eGov Hackathon PH medals held together.",
-    detailCaption: "Grand Champion medals, eGov Hackathon PH",
-    outcome: "Before leaving home",
+    detailAlt: "Our five eGov Hackathon medals.",
+    outcome: "The proposed pilot",
     after:
-      "We wanted patients to know which department to visit before joining a queue. We proposed Philippine General Hospital as a pilot site.",
+      "We proposed Philippine General Hospital as a pilot site. The version shown here is the hackathon prototype.",
+    cta: "Follow a sample visit",
   },
   "tumbang-preso": {
     intro:
-      "I led development of Tumbang Preso and presented the game to the judges.",
-    heading: "Four players, one can",
+      "I led development and presented the game at Gear Up NCR. We won the regional title and were selected to represent NCR at the national finals in General Santos City.",
+    caption: "The Tumbang Preso team at the regional awards, August 2026",
+    heading: "Five days to build the game",
     paragraphs: [
-      "In the street game, players throw slippers at a tin can and try to get them back without being tagged. I built a four-player version with online matches and computer-controlled opponents.",
-      "The game has also been played at PC Express’s Intel Gamer Days booth and in a tournament at UP Manila.",
+      "Our entry was a four-player version of the Filipino street game. One guards a tin can while the others throw slippers and try to retrieve them without getting tagged.",
+      "I programmed the throwing physics, controls and multiplayer networking in Godot. Bots fill the other three spots in a solo match.",
     ],
-    caption:
-      "A visitor playing Tumbang Preso at PC Express’s Intel Gamer Days booth.",
     detail: "/work/tumbang/trophies.webp",
     detailAlt: "The Gear Up NCR trophy, medals and certificates.",
-    detailCaption: "Gear Up NCR, August 2026",
-    outcome: "Representing NCR",
+    outcome: "After the regional finals",
     after:
-      "Tumbang Preso won the regional game development challenge and was selected to represent the National Capital Region at the national finals in General Santos City.",
+      "Players competed in a tournament at UP Manila. At Intel Gamer Days, visitors played at the PC Express booth while the matches ran on the LED wall.",
+    cta: "See the game",
   },
 };
 
@@ -94,55 +94,70 @@ export default async function AchievementPage({
     <>
       <Nav />
       <main id="main" className={"event-story event-" + win.slug}>
-        <header className="event-heading">
-          <Link href="/awards">← Awards</Link>
-          <ProjectMedal slug={win.slug} />
-          <p className="win-line">Grand Champion</p>
-          <h1>{win.name}</h1>
-          <p>{win.title} 2026</p>
-        </header>
-        <figure className="event-cover">
-          <Image
-            src={win.photo}
-            alt={win.alt}
-            width={win.slug === "egovmed" ? 1163 : 1600}
-            height={win.slug === "egovmed" ? 776 : 1200}
-            sizes="(max-width: 740px) 100vw, 85vw"
-            preload
-          />
-          <figcaption>{story.caption}</figcaption>
-        </figure>
-        <section className="event-account">
-          <p className="event-pull">{story.intro}</p>
-          <div>
-            <h2>{story.heading}</h2>
-            {story.paragraphs.map((p) => (
-              <p key={p}>{p}</p>
-            ))}
+        <div className="event-layout">
+          <Link className="event-back" href="/awards">
+            <Arrow icon="right" />
+            All awards
+          </Link>
+          <div className="event-intro">
+            <header className="event-heading">
+              <p className="win-line">
+                Grand Champion <span>2026</span>
+              </p>
+              <h1>{win.name}</h1>
+              <p className="event-name">{win.title}</p>
+              <p className="event-lead">{story.intro}</p>
+              <Link
+                className="event-action"
+                href={"/work/" + win.slug}
+                prefetch={false}
+              >
+                {story.cta}
+                <Arrow icon="right" />
+              </Link>
+            </header>
+            <figure className="event-cover">
+              <Image
+                src={win.photo}
+                alt={win.alt}
+                width={win.slug === "egovmed" ? 1163 : 1600}
+                height={win.slug === "egovmed" ? 776 : 1200}
+                sizes="(max-width:820px) 88vw, 48vw"
+                preload
+              />
+              <figcaption>{story.caption}</figcaption>
+            </figure>
           </div>
-        </section>
-        <section className="event-account event-last">
-          <figure className="event-trophy">
-            <Image
-              src={story.detail}
-              alt={story.detailAlt}
-              width={win.slug === "egovmed" ? 651 : 1200}
-              height={win.slug === "egovmed" ? 688 : 1600}
-              sizes="(max-width:740px) 79vw, 35vw"
-            />
-            <figcaption>{story.detailCaption}</figcaption>
-          </figure>
-          <div>
-            <h2>{story.outcome}</h2>
-            <p>{story.after}</p>
-            <Link className="scene-link" href={"/work/" + win.slug}>
-              Explore {win.name} ↗
+          <section className="event-account">
+            <figure className="event-detail">
+              <Image
+                src={story.detail}
+                alt={story.detailAlt}
+                width={win.slug === "egovmed" ? 651 : 1200}
+                height={win.slug === "egovmed" ? 688 : 1600}
+                sizes="(max-width:820px) 76vw, 30vw"
+              />
+            </figure>
+            <div>
+              <h2>{story.heading}</h2>
+              {story.paragraphs.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+              <h2>{story.outcome}</h2>
+              <p>{story.after}</p>
+            </div>
+          </section>
+          <nav className="event-next" aria-label="More work">
+            <Link href={"/work/" + win.slug}>
+              View {win.name}
+              <Arrow />
             </Link>
-            <Link className="scene-link" href={"/achievements/" + next.event}>
-              Next award · {next.name} →
+            <Link href={"/achievements/" + next.event}>
+              Next award <strong>{next.name}</strong>
+              <Arrow icon="right" />
             </Link>
-          </div>
-        </section>
+          </nav>
+        </div>
       </main>
     </>
   );

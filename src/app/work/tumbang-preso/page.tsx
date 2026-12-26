@@ -31,16 +31,6 @@ const SHOWCASE = [
     caption: "A match at the PC Express booth.",
   },
   {
-    src: M + "/gamer-days-menu.webp",
-    alt: "Tumbang Preso on two PCs beside the Intel Gamer Days tournament sign.",
-    caption: "The game on the tournament PCs.",
-  },
-  {
-    src: `${M}/event-playing.webp`,
-    alt: "Students playing Tumbang Preso on gaming PCs at a mall booth.",
-    caption: "A first look at the controls.",
-  },
-  {
     src: `${M}/event-wall.webp`,
     alt: "The game running on a large LED wall with a crowd watching.",
     caption: "The game on the LED wall.",
@@ -49,11 +39,6 @@ const SHOWCASE = [
     src: `${M}/event-crowd.webp`,
     alt: "A seated audience watching a presentation about the game.",
     caption: "The audience at Intel Gamer Days.",
-  },
-  {
-    src: `${M}/event-hands.webp`,
-    alt: "A player at a laptop with the game on screen.",
-    caption: "Somebody’s first round.",
   },
 ];
 
@@ -77,15 +62,15 @@ export default function TumbangPage() {
             aria-labelledby="street-rules"
           >
             <div>
-              <h2 id="street-rules">One can, four players</h2>
+              <h2 id="street-rules">The rules of Tumbang Preso</h2>
               <p>
                 The <em>taya</em> guards a tin can. The other players throw
                 slippers to knock it down, then try to get their slippers back
                 without getting tagged.
               </p>
               <p>
-                I worked on the throwing physics, player controls, bots and
-                multiplayer networking for the competition build.
+                In solo play, bots take the other three spots. Online, four
+                people can join the same match.
               </p>
             </div>
             <GameClip
@@ -99,17 +84,16 @@ export default function TumbangPage() {
 
           <section id="s03" className="game-test" aria-labelledby="hits">
             <div>
-              <p className="game-label">Interactive example</p>
-              <h2 id="hits">Did the slipper hit the can?</h2>
+              <h2 id="hits">The hit between frames</h2>
               <p>
-                A fast throw can pass through the can’s position between two
-                frames. This simplified example compares checking at set
-                intervals with checking the whole path.
+                A fast slipper can cross the can between two physics checks. The
+                dots mark where the game would check for contact. The line shows
+                the whole throw.
               </p>
               <p>
-                Press Throw at 30 Hz. Switch to 20 Hz and throw again. The
-                slipper follows the same path, but the samples land in different
-                places.
+                Throw at 30 Hz, then repeat at 20 Hz without changing your aim.
+                The same shot can register a hit at one rate and a miss at the
+                other.
               </p>
             </div>
             <ThrowFigure />
@@ -126,26 +110,25 @@ export default function TumbangPage() {
             <div>
               <h2 id="lobbies">Joining a match</h2>
               <p>
-                On a local network, one player hosts a match and the others
-                connect to that computer. A PC with several network adapters can
-                have more than one address.
+                One player hosts the match. If the host uses both Wi-Fi and a
+                VPN, the same PC can show two different addresses.
               </p>
               <p>
-                Try the example below to see why the address a host picks can
-                make a difference.
+                A friend on the same Wi-Fi needs the local address. The VPN
+                address only works for players connected to that VPN.
               </p>
             </div>
           </section>
           <div className="game-notes">
             <details>
-              <summary>Explore LAN connections</summary>
+              <summary>Compare network addresses</summary>
               <NetworkFigure />
             </details>
             <details>
               <summary>Characters, maps and sound</summary>
               <p>
-                Players choose their character, can and slipper before the
-                match. In single-player mode, bots fill the other three spots.
+                Before each match, players pick a character, a can and a
+                slipper.
               </p>
               <div className="game-gallery">
                 <Plate
@@ -156,7 +139,7 @@ export default function TumbangPage() {
                 <Plate
                   src={M + "/original/defender-start.webp"}
                   alt="The can inside a chalk circle."
-                  caption="The guard’s view of the chalk box."
+                  caption="Guarding the can."
                 />
                 <GameClip
                   src={M + "/taya.mp4"}
@@ -170,12 +153,12 @@ export default function TumbangPage() {
                 />
               </div>
               <p>
-                I assembled the levels from my own work and licensed assets.
+                I built the maps with a mix of original and licensed assets.
               </p>
               <ThemeTrack
                 src="/sound/tumbang-theme.mp3"
                 label="the menu theme"
-                note="The menu music from the original Godot version."
+                note="Original Godot build"
               />
             </details>
           </div>
@@ -189,7 +172,7 @@ export default function TumbangPage() {
                   represent the region at the national finals.
                 </p>
                 <Link href="/achievements/gear-up-ncr" className="game-link">
-                  Read the competition story →
+                  Gear Up NCR results →
                 </Link>
               </div>
               <figure>
@@ -204,8 +187,8 @@ export default function TumbangPage() {
               </figure>
             </div>
             <p>
-              Players also tried the game at PC Express’s Intel Gamer Days
-              booth, where matches appeared on the LED wall.
+              At Intel Gamer Days, visitors played at the PC Express booth while
+              the crowd watched on the LED wall.
             </p>
             <PhotoStrip
               label="Matches at Intel Gamer Days and UP Manila"
@@ -214,25 +197,25 @@ export default function TumbangPage() {
                 {
                   src: M + "/upm-players.webp",
                   alt: "The players’ table at UP Manila.",
-                  caption: "The view from the front row.",
+                  caption: "The players’ table at UP Manila.",
                 },
                 {
                   src: M + "/upm-demo.webp",
                   alt: "A monitor at the UP Manila tournament.",
-                  caption: "The tournament setup.",
+                  caption: "A tournament station at UP Manila.",
                 },
                 {
                   src: M + "/upm-crowd.webp",
                   alt: "The UP Manila audience.",
-                  caption: "Watching the match.",
+                  caption: "The audience at UP Manila.",
                 },
               ]}
             />
           </section>
           <section id="links" className="game-links" aria-label="Watch or play">
             <p>
-              The clips show the original Godot build. I later worked on a Unity
-              version.
+              The footage shows the Godot version. I later worked on a Unity
+              build.
             </p>
             <div>
               <Ext href={p.links!.download!}>Download the build</Ext>

@@ -6,7 +6,13 @@ import { useRef, useState } from "react";
 function exercise(i: number) {
   const a = 2 + ((i * 5 + 1) % 11);
   const b = a + 1 + Math.floor(i / 11);
-  return { a, b, flip: i % 3 !== 0 };
+  return {
+    a,
+    b,
+    flip: i % 3 !== 0,
+    subtractA: i % 4 >= 2,
+    subtractB: i % 2 === 1,
+  };
 }
 
 export default function KhanLesson() {
@@ -18,14 +24,23 @@ export default function KhanLesson() {
     null,
   );
   const [earned, setEarned] = useState(0);
-  const { a, b, flip } = exercise(step);
+  const { a, b, flip, subtractA, subtractB } = exercise(step);
   const done = earned === 2;
-  const negative = check ? "−" + a : "−" + a + ", −" + b;
-  const positive = check ? String(a) : a + ", " + b;
-  const choices = flip ? [negative, positive] : [positive, negative];
+  const factorA = "x " + (subtractA ? "− " : "+ ") + a;
+  const factorB = "x " + (subtractB ? "− " : "+ ") + b;
+  const root = (value: number, positive: boolean) =>
+    (positive ? "" : "−") + value;
+  const answerPair = (first: boolean, second: boolean) =>
+    check ? root(a, first) : root(a, first) + ", " + root(b, second);
+  const correct = answerPair(subtractA, subtractB);
+  const reversed = answerPair(!subtractA, !subtractB);
+  const choices = flip ? [correct, reversed] : [reversed, correct];
+  const hintStep = subtractA
+    ? "Add " + a + " to both sides"
+    : "Subtract " + a + " from both sides";
   function choose(pair: string) {
     if (answer) return;
-    if (pair !== negative) {
+    if (pair !== correct) {
       setAnswer("miss");
       return;
     }
@@ -57,12 +72,12 @@ export default function KhanLesson() {
     >
       <div className="lesson-layout">
         <div className="lesson-intro">
-          <h2 id="lesson-title">When does a right answer count?</h2>
+          <h2 id="lesson-title">Finding the roots</h2>
           <p>
-            A hint can help you finish a problem. To check whether the skill
-            stuck, I ask for two correct answers to new problems without help.
+            Find both roots of two equations without hints. If you miss a sign,
+            the next step is a single factor.
           </p>
-          <p>Try a hint and watch the counter.</p>
+          <p>Use a hint anytime. That question will count as practice.</p>
           <div className="lesson-progress">
             <span>Independent answers</span>
             <strong>{earned} of 2</strong>
@@ -77,7 +92,7 @@ export default function KhanLesson() {
             ))}
           </div>
           <div className="exercise-top">
-            <span>{check ? "One factor" : "Finding roots"}</span>
+            <span>{check ? "One factor" : "Quadratics"}</span>
             <small>Problem {step + 1}</small>
           </div>
           <div
@@ -86,10 +101,10 @@ export default function KhanLesson() {
             key={step + String(check)}
           >
             {check ? (
-              <>x + {a} = 0</>
+              <>{factorA} = 0</>
             ) : (
               <>
-                (x + {a})(x + {b}) = 0
+                ({factorA})({factorB}) = 0
               </>
             )}
           </div>
@@ -111,7 +126,7 @@ export default function KhanLesson() {
                 onClick={() => choose(pair)}
                 data-result={
                   answer
-                    ? pair === negative
+                    ? pair === correct
                       ? "right"
                       : answer === "miss"
                         ? "wrong"
@@ -132,26 +147,16 @@ export default function KhanLesson() {
               <p>
                 {answer
                   ? answer === "miss"
-                    ? "Subtract " +
-                      a +
-                      " from both sides to get x = −" +
-                      a +
-                      ". Now try a fresh pair."
-                    : "Exactly. Each factor must be zero for one of the roots. Now try a fresh pair."
+                    ? hintStep + " to get x = " + correct + "."
+                    : "Yes. That value makes the first factor zero."
                   : hint
-                    ? "Start by subtracting " + a + " from both sides."
+                    ? hintStep + "."
                     : "Look at just one factor. Which sign gives you zero?"}
               </p>
             ) : answer === "miss" ? (
-              <p>
-                The factors are right, but the signs are reversed. Let’s check
-                one factor first.
-              </p>
+              <p>Both signs are reversed. Start with the first factor.</p>
             ) : done ? (
-              <p>
-                Two independent answers. Khanpanion can now mark this skill as
-                learned.
-              </p>
+              <p>You solved two equations without a hint.</p>
             ) : answer === "guided" ? (
               <p>
                 Correct with a hint. Try a new problem without help to earn
@@ -161,11 +166,10 @@ export default function KhanLesson() {
               <p>Correct. Solve one more without a hint.</p>
             ) : hint ? (
               <p>
-                Set each factor to zero. Subtract {a} from both sides of x + {a}{" "}
-                = 0, then repeat with {b}.
+                Set {factorA} = 0. {hintStep}. Then solve {factorB} = 0.
               </p>
             ) : (
-              <p className="handwritten">Choose a pair or ask for a hint.</p>
+              <p>Choose a pair of roots.</p>
             )}
           </div>
           <div className="exercise-actions">

@@ -25,7 +25,7 @@ const sections = [
     "gear-up-ncr",
     "Tumbang Preso",
     "Gear Up NCR Esports Game Dev Challenge",
-    "/work/tumbang/gamer-days-match.webp",
+    "/work/tumbang/team-stage.webp",
   ],
   ["egov-hackathon", "eGovMed", "eGov Hackathon PH", "/work/egovmed/team.webp"],
   [

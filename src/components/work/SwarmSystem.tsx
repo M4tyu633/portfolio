@@ -42,10 +42,10 @@ export default function SwarmSystem({ children }: { children: ReactNode }) {
       >
         <div className="routing-inner">
           <div className="routing-lead">
-            <h2 id="routing-title">What if one model times out?</h2>
+            <h2 id="routing-title">When a model goes offline</h2>
             <p>
-              Choose a specialist. Switch off its primary model, then its
-              backup. Watch which results still come through.
+              Turn off an agent’s primary model to see its backup take over. If
+              both go offline, only that agent loses its result.
             </p>
           </div>
           <div className="signal-deck">
@@ -132,10 +132,10 @@ export default function SwarmSystem({ children }: { children: ReactNode }) {
               </div>
               <div className="signal-response" role="status">
                 {active === "Missing"
-                  ? "No result. A missing score stays blank so it can’t be mistaken for zero."
+                  ? "No result. Both models are offline."
                   : active === "Backup"
                     ? "Gemma didn’t respond. GLM returned the result."
-                    : "Gemma returned a result. The backup wasn’t needed."}
+                    : "Gemma returned the result."}
               </div>
             </div>
             <div className="signal-summary">
@@ -165,8 +165,10 @@ export default function SwarmSystem({ children }: { children: ReactNode }) {
                 {count === 4
                   ? "All results available"
                   : count === 0
-                    ? "No results to combine"
-                    : count + " of 4 results available"}
+                    ? "All agents offline"
+                    : count === 3
+                      ? "1 result missing"
+                      : 4 - count + " results missing"}
               </p>
               <button
                 disabled={faults.every((b) => !b)}
@@ -177,9 +179,7 @@ export default function SwarmSystem({ children }: { children: ReactNode }) {
             </div>
           </div>
           <details className="signal-fields">
-            <summary>
-              What the {agent.name.toLowerCase()} agent receives
-            </summary>
+            <summary>Inputs for the {agent.name.toLowerCase()} agent</summary>
             <p>{agent.responsibility}</p>
             <dl>
               {agent.inputs.map((input, i) => (
@@ -198,7 +198,7 @@ export default function SwarmSystem({ children }: { children: ReactNode }) {
             </p>
           </details>
           <p className="routing-caption">
-            This example simulates the requests in your browser.
+            The switches simulate model outages in your browser.
           </p>
         </div>
       </section>

@@ -66,7 +66,16 @@ export function MatchClip() {
           movie.current?.play().catch(() => {});
         }}
       >
-        ▶ &nbsp; Watch gameplay
+        <svg
+          viewBox="0 0 14 14"
+          width="14"
+          height="14"
+          aria-hidden="true"
+          fill="currentColor"
+        >
+          <path d="M2 1v12L13 7Z" />
+        </svg>{" "}
+        Watch gameplay
       </button>
       <dialog
         aria-label="Tumbang Preso gameplay"
@@ -74,7 +83,7 @@ export function MatchClip() {
         onClose={() => movie.current?.pause()}
       >
         <button type="button" onClick={() => box.current?.close()}>
-          Close ×
+          Close
         </button>
         {failed ? (
           <a href="/work/tumbang/match.mp4">Open gameplay video</a>
@@ -100,7 +109,9 @@ export function ProjectImage({
   alt,
   width,
   height,
+  caption,
 }: {
+  caption?: string;
   src: string;
   alt: string;
   width: number;
@@ -134,7 +145,11 @@ export function ProjectImage({
           alt={alt}
           width={width}
           height={height}
-          sizes="(max-width:740px) 88vw, (min-width:1500px) 706px, 48vw"
+          sizes={
+            caption
+              ? "(max-width:640px) 88vw,(max-width:960px) 44vw,30vw"
+              : "(max-width:740px) 88vw, (min-width:1500px) 706px, 48vw"
+          }
         />
         <span aria-hidden="true">
           <svg
@@ -149,6 +164,7 @@ export function ProjectImage({
           </svg>
         </span>
       </a>
+      {caption && <figcaption>{caption}</figcaption>}
       <dialog
         className="capture"
         aria-label={alt}
@@ -170,7 +186,7 @@ export function ProjectImage({
             {zoom ? "Fit image" : "Zoom in"}
           </button>
           <button type="button" onClick={() => dialog.current?.close()}>
-            Close ×
+            Close
           </button>
         </div>
         <div

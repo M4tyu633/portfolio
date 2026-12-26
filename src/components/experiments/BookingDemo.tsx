@@ -12,13 +12,13 @@ export default function BookingDemo() {
     >
       <div className="booking-layout">
         <div className="booking-intro">
-          <h2 id="booking-title">What if the text never arrives?</h2>
+          <h2 id="booking-title">Booking without a text</h2>
           <p>
-            I separated booking from SMS delivery. Try booking with the text
-            service offline, then switch it back on.
+            I save the appointment before sending the confirmation. Set SMS to
+            Offline and book a visit to see which step fails.
           </p>
           <fieldset>
-            <legend>Simulate SMS delivery</legend>
+            <legend>SMS service</legend>
             <div className="sms-options">
               {["Working", "Offline"].map((label, i) => (
                 <label key={label}>
@@ -110,11 +110,11 @@ export default function BookingDemo() {
           <p className="book-result" role="status">
             {submitted
               ? offline
-                ? "The booking stands. The app logs the delivery failure."
-                : "The text arrived. Switch SMS offline to compare the same booking."
+                ? "The appointment is still booked. The failed text is logged separately."
+                : "The appointment is confirmed and the message was sent."
               : offline
                 ? "SMS is offline. Try making the booking anyway."
-                : "This sample visit won’t send a text."}
+                : "Book a visit to see the appointment and text updates here."}
           </p>
         </div>
       </div>

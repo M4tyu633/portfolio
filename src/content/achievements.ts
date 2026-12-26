@@ -40,7 +40,7 @@ export const achievements: Achievement[] = [
     tier: "A",
     project: "tumbang-preso",
     summary:
-      "I led development of the four-player game selected to represent NCR at the national finals.",
+      "Our four-player game was selected to represent NCR at the national finals.",
     lede: "Lead developer and presenter of the NCR entry for the national finals.",
     facts: [
       { label: "Event", value: "Gear Up NCR Esports Game Dev Challenge" },
@@ -115,7 +115,7 @@ export const achievements: Achievement[] = [
     tier: "A",
     project: "egovmed",
     summary:
-      "I connected eight government services and demonstrated the patient workflow live.",
+      "I led the eGovMed team and ran a live demo of all eight government services.",
     lede: "Grand Champion.",
     facts: [
       { label: "Event", value: "eGov Hackathon PH 2026" },
@@ -189,7 +189,7 @@ export const achievements: Achievement[] = [
     group: "competitions",
     project: "glycoswarm-ai",
     summary:
-      "I led the team behind a prototype that can return partial results if an AI service goes offline.",
+      "I led an international team building four AI agents that can analyze a lab report independently.",
   },
   {
     n: "04",
@@ -201,7 +201,7 @@ export const achievements: Achievement[] = [
     tier: "B",
     group: "competitions",
     summary:
-      "Represented UP Manila and the Philippines in a 24-hour cybersecurity competition. Scored 1,263 points.",
+      "I represented UP Manila in the 24-hour cybersecurity competition and scored 1,263 points.",
   },
   {
     n: "05",
@@ -301,7 +301,7 @@ export const achievements: Achievement[] = [
     tier: "A",
     project: "khanpanion",
     summary:
-      "My team won ₱200,000 for a study app that helps students work out why they missed a question.",
+      "Our team won ₱200,000 for Khanpanion, a free college entrance exam app.",
   },
 ];
 

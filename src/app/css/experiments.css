@@ -192,19 +192,19 @@
 }
 .equation {
   font:
-    500 clamp(37px, 4.8vw, 75px)/1.13 Caveat,
-    cursive;
+    400 clamp(33px, 4.3vw, 66px)/1.15 Georgia,
+    "Times New Roman",
+    serif;
   text-align: center;
   color: #103759;
-  letter-spacing: -0.046em;
+  letter-spacing: -0.02em;
   margin: 28px 0 23px;
-  transform: rotate(-2deg);
   animation: write-answer 0.33s ease-out;
 }
 @keyframes write-answer {
   from {
     opacity: 0.3;
-    transform: translateY(-5px) rotate(-3deg);
+    transform: translateY(-4px);
   }
 }
 .exercise-task {
@@ -254,13 +254,6 @@
   font-weight: 550;
   font-size: 16px;
   line-height: 1.45;
-}
-.exercise-feedback .handwritten {
-  font:
-    500 clamp(23px, 1.9vw, 31px)/1.17 Caveat,
-    cursive;
-  color: #27535a;
-  transform: rotate(-1deg);
 }
 .exercise-actions {
   border-top: 1px solid #28544836;
@@ -1403,7 +1396,7 @@
     top: -2px;
   }
   .equation {
-    font-size: clamp(29px, 8.5vw, 43px);
+    font-size: clamp(23px, 6.5vw, 38px);
     margin: 21px 0 17px;
   }
   .exercise-answers {

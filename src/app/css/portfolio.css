@@ -844,10 +844,5 @@
 }
 
 .ml-projects .ml-project:nth-child(3) .ml-story-photo img {
-  object-position: 50% 99%;
-}
-.event-tumbang-preso .event-cover img {
-  width: 100%;
-  object-fit: cover;
-  object-position: center 62%;
+  object-position: 50% 46%;
 }

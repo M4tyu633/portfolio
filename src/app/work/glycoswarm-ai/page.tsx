@@ -27,26 +27,24 @@ export default function GlycoPage() {
         </SwarmSystem>
         <Story project={glycoswarm} />
         <section className="glyco-serving">
-          <h2>Handling a failed request</h2>
+          <h2>Why a missing score stays blank</h2>
           <div>
             <p>
               At the hackathon, Gemma 4 26B ran through Ollama on an AMD MI300X.
               If a request failed, only that agent tried GLM 5.2 on Fireworks.
             </p>
             <p>
-              If both models were unavailable, I left that result blank.
-              Treating a missing score as zero would have changed the summary.
+              A zero would count toward the summary. I left a missing result
+              blank so a service failure couldn’t lower the score.
             </p>
           </div>
         </section>
         <section className="world-ending">
           <div>
-            <p>Interactive demo</p>
-            <h2>Explore a lab report</h2>
+            <h2>Sample reports</h2>
             <p>
-              Choose a case and switch off a specialist to see what changes.
-              This demo uses fixed calculations on sample data. Its scores
-              aren’t disease probabilities.
+              Choose a sample case to inspect the measurements. The demo uses
+              fixed calculations, and the scores aren’t disease probabilities.
             </p>
           </div>
           <nav aria-label="Continue from GlycoSwarm">

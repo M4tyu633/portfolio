@@ -27,7 +27,9 @@ const curves = records.map((_, i) =>
       y(score(i, min + j)).toFixed(2),
   ).join(" "),
 );
-const pct = (x: number) => (100 * x).toFixed(1) + "%";
+// Keep the difference consistent with the two one-decimal readings.
+const tenths = (x: number) => Math.round(1000 * x);
+const pct = (x: number) => (tenths(x) / 10).toFixed(1) + "%";
 
 export default function ScoreCurve() {
   const [row, setRow] = useState(0);
@@ -35,6 +37,7 @@ export default function ScoreCurve() {
   const record = records[row],
     model = score(row, bpm),
     original = score(row, record.bpm);
+  const changeInPoints = (tenths(model) - tenths(original)) / 10;
   const uid = useId();
   function scrub(event: React.PointerEvent<SVGSVGElement>) {
     const plot = event.currentTarget;
@@ -55,16 +58,15 @@ export default function ScoreCurve() {
     >
       <div className="score-layout">
         <div className="curve-copy">
-          <h2 id="curve-title">What moves the score?</h2>
+          <h2 id="curve-title">Maximum heart rate</h2>
           <p>
-            Change the maximum heart rate while the other 12 inputs stay fixed.
+            Drag the point or move the slider to change the recorded maximum
+            heart rate. The other 12 inputs stay fixed.
           </p>
-          <p>
-            Drag on the chart or use the slider. Switch records to compare the
-            two starting points.
-          </p>
+
           <small>
-            Model predictions for two sample records from the UCI dataset.
+            Both records come from the UCI heart disease dataset. Changes are
+            shown in percentage points.
           </small>
         </div>
         <div className="curve-instrument">
@@ -88,17 +90,17 @@ export default function ScoreCurve() {
           </div>
           <div className="curve-readout">
             <div>
-              <span>Model probability</span>
+              <span>Model prediction</span>
               <strong>{pct(model)}</strong>
             </div>
             <div>
               <span>
-                {record.bpm === bpm ? "Original record" : "Hypothetical edit"}
+                {record.bpm === bpm ? "Original record" : "Change in points"}
               </span>
               <b>
                 {record.bpm === bpm
                   ? record.bpm + " bpm"
-                  : "Original " + pct(original)}
+                  : (changeInPoints > 0 ? "+" : "") + changeInPoints.toFixed(1)}
               </b>
             </div>
           </div>
@@ -196,7 +198,12 @@ export default function ScoreCurve() {
               value={bpm}
               onChange={(e) => change(Number(e.currentTarget.value))}
               aria-valuetext={
-                bpm + " beats per minute, model probability " + pct(model)
+                bpm +
+                " beats per minute, model probability " +
+                pct(model) +
+                ", change " +
+                changeInPoints +
+                " percentage points"
               }
             />
           </label>

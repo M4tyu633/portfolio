@@ -114,15 +114,15 @@ export default function Home() {
               Scholar and a DOST undergraduate scholar.
             </p>
             <p>
-              Outside class, I’ve competed in national debates and led an
-              international team at the AMD Developer Hackathon.
+              I spent three years in competitive debate. At the AMD Developer
+              Hackathon, I led an international team building GlycoSwarm AI.
             </p>
             <div className="ml-links">
               <Link className="ml-more" href="/about#education">
                 Education and debate <Arrow icon="right" />
               </Link>
               <Link className="ml-more" href="/about#leadership">
-                Leadership and speaking <Arrow icon="right" />
+                Projects I led <Arrow icon="right" />
               </Link>
             </div>
           </div>

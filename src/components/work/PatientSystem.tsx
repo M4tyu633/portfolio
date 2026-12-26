@@ -5,12 +5,12 @@ import { useState } from "react";
 import { patientStages } from "@/content/worlds";
 
 const questions = [
-  "What if sign-in credentials are missing?",
-  "What if the model assigns too low a priority?",
-  "What if someone reuses a session?",
-  "What if the blockchain is offline?",
-  "What if the text never arrives?",
-  "What if someone fakes a payment notice?",
+  "Test missing credentials",
+  "Test a low urgency rating",
+  "Test a reused session",
+  "Test a service outage",
+  "Test a failed text",
+  "Test a false payment notice",
 ];
 
 const screens = [
@@ -53,8 +53,7 @@ export default function PatientSystem() {
         </figure>
 
         <div className="visit-body">
-          <p className="u-meta visit-kicker">Explore a sample visit</p>
-          <h2>From sign-in to payment</h2>
+          <h2>A patient’s visit</h2>
 
           {/* The route. Selecting a stop is the primary control; the current
               failure state is drawn on the route rather than described. */}
@@ -90,9 +89,7 @@ export default function PatientSystem() {
             <p className="visit-sees">{active.sees}</p>
 
             <div className="visit-decision">
-              <span className="u-meta">How it works</span>
               <p>{active.decision}</p>
-              <code>{active.path}</code>
             </div>
 
             <div className="visit-break">
@@ -102,12 +99,11 @@ export default function PatientSystem() {
                 onClick={() => setPulled((v) => !v)}
                 aria-expanded={pulled}
               >
-                {pulled ? "Return to this step" : questions[stage]}
+                {pulled ? "Hide result" : questions[stage]}
               </button>
 
               {pulled ? (
                 <p className="visit-outcome" role="status">
-                  <span className="u-meta">In this simulation</span>
                   {active.outcome}
                 </p>
               ) : null}

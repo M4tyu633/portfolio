@@ -30,6 +30,10 @@ const checks = {
     await panel.getByRole("button", { name: /Next problem/ }).click();
     await panel.getByRole("button", { name: /^−/ }).click();
     await expect(panel).toContainText("1 of 2");
+    await panel.getByRole("button", { name: /Next problem/ }).click();
+    await expect(panel.locator(".equation")).toHaveText("(x − 2)(x + 3) = 0");
+    await panel.getByRole("button", { name: "2, −3", exact: true }).click();
+    await expect(panel).toContainText("2 of 2");
   },
   async egovmed(panel) {
     await panel.getByLabel("Offline").check();
@@ -78,6 +82,7 @@ const checks = {
     await expect(probability).toHaveText("53.7%");
     await panel.getByRole("slider").press("Home");
     await expect(probability).toHaveText("74.0%");
+    await expect(panel.locator(".curve-readout b")).toHaveText("+20.3");
     await panel.getByRole("button", { name: "Restore original" }).click();
     await expect(probability).toHaveText("53.7%");
   },

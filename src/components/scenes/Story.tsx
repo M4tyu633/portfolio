@@ -5,6 +5,13 @@ import { scenes } from "@/content/scenes";
 import { stories } from "@/content/stories";
 import { Arrow } from "@/components/ui/Signal";
 import Blocks from "@/components/ui/Blocks";
+import Link from "next/link";
+const topics: Record<string, string> = {
+  khanpanion: "Practice and progress",
+  "knee-mri-reader": "Training and evaluation",
+  "heart-disease-prediction": "Model details",
+  "chip-8-emulator": "Inside the emulator",
+};
 
 export default function Story({
   project,
@@ -29,6 +36,15 @@ export default function Story({
               <div className="article">
                 <h2>{part.title}</h2>
                 <p>{part.body}</p>
+                {project.slug === "khanpanion" &&
+                  part.image.endsWith("/award-stage.webp") && (
+                    <Link
+                      href="/achievements/khan-academy-education-impact"
+                      className="story-link"
+                    >
+                      Competition results <Arrow icon="right" />
+                    </Link>
+                  )}
               </div>
               {project.slug === "khanpanion" && i === 0 ? (
                 <PracticeSteps />
@@ -43,8 +59,8 @@ export default function Story({
             </section>
           ))}
           {notes && (
-            <section className="spec" aria-label="Engineering notes">
-              <h2>Engineering notes</h2>
+            <section className="spec" aria-label={topics[project.slug]}>
+              <h2>{topics[project.slug]}</h2>
               <div>
                 {project.sections.map((s, i) => {
                   const clean = s.blocks.filter(

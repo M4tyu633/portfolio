@@ -30,17 +30,17 @@ export default function EgovPage() {
         <BookingDemo />
         <PatientSystem />
         <section className="egov-principle" id="s02">
-          <span>Live and sample data</span>
+          <h2>Live services and sample data</h2>
           <div>
-            <h2>Preparing for an outage</h2>
             <p>
-              I gave each integration its own adapter. If one service goes
-              offline during a demo, that step can use sample data while the
-              others stay connected.
+              I wrote a separate adapter for each service. If one goes offline
+              during a demo, I can switch that step to sample data and keep the
+              others live.
             </p>
             <p>
-              In production, the app checks every service at startup. A missing
-              credential or an adapter left in sample mode stops the launch.
+              In live mode, the app checks every adapter at startup. It won’t
+              start with a missing credential or a service still set to sample
+              data.
             </p>
           </div>
         </section>
@@ -53,14 +53,14 @@ export default function EgovPage() {
             label="eGov Hackathon PH 2026 photos"
             photos={[
               {
-                src: "/work/egovmed/medals.webp",
-                alt: "Five eGov Hackathon PH medals held together in a circle.",
-                caption: "Our medals from the hackathon.",
-              },
-              {
                 src: "/work/egovmed/pitch.webp",
                 alt: "Matthew presenting eGovMed on stage at eGov Hackathon PH.",
                 caption: "Presenting eGovMed to the judges.",
+              },
+              {
+                src: "/work/egovmed/medals.webp",
+                alt: "Five eGov Hackathon PH medals held together in a circle.",
+                caption: "Our medals from the hackathon.",
               },
               {
                 src: "/work/egovmed/team.webp",
@@ -72,18 +72,14 @@ export default function EgovPage() {
         </section>
         <section className="world-ending">
           <div>
-            <p>Competition result</p>
             <h2>Grand Champion</h2>
             <p>
-              I presented the live app at eGov Hackathon PH. All eight services
-              ran during the demo. The version you can try here uses sample
-              records.
+              I demonstrated all eight government services live to the judges.
+              The public demo uses sample records.
             </p>
           </div>
           <nav aria-label="Continue from eGovMed">
-            <Link href="/achievements/egov-hackathon">
-              Read the award story
-            </Link>
+            <Link href="/achievements/egov-hackathon">Hackathon results</Link>
             {projectLinks(egovmed).map((l) => (
               <a
                 key={l.key}

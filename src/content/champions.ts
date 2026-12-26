@@ -20,8 +20,8 @@ export const champions = [
     event: "gear-up-ncr",
     name: "Tumbang Preso",
     title: "Gear Up NCR Esports Game Dev Challenge",
-    photo: "/work/tumbang/gamer-days-match.webp",
-    alt: "A visitor playing Tumbang Preso on a tournament PC at Intel Gamer Days.",
+    photo: "/work/tumbang/team-stage.webp",
+    alt: "The Tumbang Preso team on stage with their certificates and trophy.",
   },
 ] as const;
 

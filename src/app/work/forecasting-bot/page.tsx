@@ -30,13 +30,12 @@ export default function ForecastPage() {
                 Forecasting <span>Bot</span>
               </h1>
               <p>
-                I built statistical models for <strong>{contest.name}</strong>.
-                My bot estimates the probability of ten different outcomes per
-                NBA game.
+                My entry in <strong>{contest.name}</strong> estimates the
+                probability of ten outcomes per NBA game.
               </p>
               <div className="fc-actions">
                 <a href="#experiment" className="inside">
-                  Try a forecast <Arrow icon="down" />
+                  Score a forecast <Arrow icon="down" />
                 </a>
                 <a
                   href={contest.href}
@@ -66,21 +65,21 @@ export default function ForecastPage() {
         <ForecastCourt />
         <section className="shell fc-story" aria-labelledby="fc-work">
           <div>
-            <h2 id="fc-work">How the challenge works</h2>
+            <h2 id="fc-work">Before tipoff</h2>
             <p>
-              Will the home team win? Will anyone score 30 points? Those are two
-              of the ten questions I’m scored on for each game.
+              The contest asks about the winner and individual performances,
+              such as whether a player will score 30 points.
             </p>
           </div>
           <div>
             <p>
-              I trained and evaluated the models, then ran the bot that
-              submitted forecasts before tipoff.
+              I trained and evaluated the models and ran the bot that submitted
+              each set of probabilities before tipoff.
             </p>
             <p>
-              Two entrants can predict the same winner and earn different
-              scores. A 90% forecast scores worse than a 60% forecast when the
-              favorite loses.
+              Two people can pick the same winner and finish with different
+              scores. If the favorite loses, a 90% forecast costs more points
+              than a 60% forecast.
             </p>
           </div>
         </section>

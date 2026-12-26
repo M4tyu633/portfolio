@@ -1,17 +1,9 @@
 "use client";
 
-import Image from "next/image";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useSound } from "@/lib/sound";
-
-/* ===========================================================================
- * A horizontal strip of real photographs.
- *
- * Scroll-snapped and draggable, with real buttons rather than a carousel
- * library: it is an overflow container and two scrollBy calls. No autoplay, no
- * dots, no infinite loop. On a phone it is just a swipe, which is what a phone
- * already does with an overflowing row.
- * ======================================================================== */
+import { ProjectImage } from "@/components/scenes/SceneControls";
+import { Arrow } from "@/components/ui/Signal";
 
 export type Photo = { src: string; alt: string; caption: string };
 
@@ -22,93 +14,125 @@ export default function PhotoStrip({
   photos: Photo[];
   label: string;
 }) {
-  const railRef = useRef<HTMLUListElement>(null);
+  const rail = useRef<HTMLUListElement>(null);
+  const [range, show] = useState([1, 1]);
   const { play } = useSound();
-
-  const nudge = (dir: 1 | -1) => {
-    const rail = railRef.current;
-    if (!rail) return;
+  // Use the visible figures, including after a swipe or orientation change.
+  useEffect(() => {
+    const el = rail.current;
+    if (!el) return;
+    let frame = 0;
+    const read = () => {
+      const box = el.getBoundingClientRect();
+      const current = Array.from(el.children, (child, i) => {
+        const rect = child.getBoundingClientRect();
+        const center = (rect.left + rect.right) / 2;
+        return center >= box.left && center <= box.right ? i + 1 : 0;
+      }).filter(Boolean);
+      if (current.length)
+        show((old) =>
+          old[0] === current[0] && old[1] === current[current.length - 1]
+            ? old
+            : [current[0], current[current.length - 1]],
+        );
+    };
+    const measure = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(read);
+    };
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    el.addEventListener("scroll", measure, { passive: true });
+    return () => {
+      observer.disconnect();
+      el.removeEventListener("scroll", measure);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+  const move = (direction: number) => {
+    const el = rail.current;
+    if (!el) return;
+    const target = el.children[range[0] - 1 + direction];
+    if (!target) return;
     play("click");
-    const stride =
-      (rail.querySelector("li")?.getBoundingClientRect().width ??
-        rail.clientWidth) + 16;
-    const max = rail.scrollWidth - rail.clientWidth;
-    let left = Math.min(max, Math.max(0, rail.scrollLeft + dir * stride));
-    if (dir === 1 && rail.scrollLeft >= max - 2) left = 0;
-    if (dir === -1 && rail.scrollLeft <= 2) left = max;
-    rail.scrollTo({
-      left,
-      behavior: matchMedia("(prefers-reduced-motion:reduce)").matches
+    el.scrollBy({
+      left:
+        target.getBoundingClientRect().left - el.getBoundingClientRect().left,
+      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
         ? "instant"
         : "smooth",
     });
   };
-
   return (
-    <section aria-label={label} className="photoset relative">
+    <section aria-label={label} className="photoset exhibit">
       <ul
-        ref={railRef}
-        tabIndex={0}
-        aria-label={label}
+        ref={rail}
         onKeyDown={(event) => {
-          if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+          if (
+            event.currentTarget.querySelector("dialog[open]") ||
+            !["ArrowLeft", "ArrowRight"].includes(event.key)
+          )
+            return;
+          const item = (event.target as HTMLElement).closest("li");
+          if (!item) return;
           event.preventDefault();
-          nudge(event.key === "ArrowRight" ? 1 : -1);
+          const target =
+            event.key === "ArrowRight"
+              ? item.nextElementSibling
+              : item.previousElementSibling;
+          const link =
+            target?.querySelector<HTMLAnchorElement>(".open-capture");
+          if (!link) return;
+          play("click");
+          link.focus({ preventScroll: true });
+          link.scrollIntoView({
+            inline: "nearest",
+            block: "nearest",
+            behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+              ? "instant"
+              : "smooth",
+          });
         }}
-        className="flex snap-x snap-mandatory [scrollbar-width:none] gap-4 overflow-x-auto pb-4 [&::-webkit-scrollbar]:hidden"
+        aria-label={label}
+        className="photo-rail"
       >
         {photos.map((p) => (
-          <li
-            key={p.src}
-            className="w-[85vw] shrink-0 snap-start sm:w-[46vw] lg:w-[38vw]"
-          >
-            <figure className="m-0">
-              <div className="bg-ground-2 relative aspect-[4/3] overflow-hidden">
-                <Image
-                  src={p.src}
-                  alt={p.alt}
-                  fill
-                  sizes="(min-width: 1024px) 38vw, (min-width: 640px) 46vw, 85vw"
-                  className="object-cover"
-                />
-              </div>
-              <figcaption className="u-meta text-ink-3 mt-3 tracking-[0.04em] normal-case">
-                {p.caption}
-              </figcaption>
-            </figure>
+          <li key={p.src}>
+            <ProjectImage
+              src={p.src}
+              alt={p.alt}
+              width={900}
+              height={675}
+              caption={p.caption}
+            />
           </li>
         ))}
       </ul>
-
-      <div className="strip-actions mt-2 flex gap-2">
-        <StripButton onClick={() => nudge(-1)} label="Previous photos">
-          ←
-        </StripButton>
-        <StripButton onClick={() => nudge(1)} label="More photos">
-          →
-        </StripButton>
+      <div
+        className="strip-actions"
+        hidden={range[0] === 1 && range[1] === photos.length}
+      >
+        <span aria-live="polite" aria-atomic="true">
+          {range[0] === range[1] ? range[0] : range.join("–")} of{" "}
+          {photos.length}
+        </span>
+        <button
+          type="button"
+          onClick={() => move(-1)}
+          aria-label="Previous photo"
+          disabled={range[0] === 1}
+        >
+          <Arrow icon="right" />
+        </button>
+        <button
+          type="button"
+          onClick={() => move(1)}
+          aria-label="Next photo"
+          disabled={range[1] === photos.length}
+        >
+          <Arrow icon="right" />
+        </button>
       </div>
     </section>
-  );
-}
-
-function StripButton({
-  onClick,
-  label,
-  children,
-}: {
-  onClick: () => void;
-  label: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-label={label}
-      className="border-rule text-ink-2 hover:bg-ink hover:text-ground border px-4 py-2 text-lg transition-colors"
-    >
-      <span aria-hidden>{children}</span>
-    </button>
   );
 }

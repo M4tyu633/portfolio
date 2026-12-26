@@ -31,17 +31,16 @@ export default function SpriteLab() {
     >
       <div className="sprite-layout">
         <div className="sprite-copy">
-          <h2 id="sprite-title">Why draw the same sprite twice?</h2>
+          <h2 id="sprite-title">Drawing with XOR</h2>
           <p>
-            CHIP-8 draws with XOR. Each lit pixel in the sprite flips the pixel
-            underneath. Drawing the same shape again restores the previous
-            image.
+            Each lit pixel in the sprite flips the pixel underneath it. Draw the
+            same sprite twice in one spot and the original image returns.
           </p>
           <p>
             My interpreter sets the collision flag, VF, if even one lit pixel
             switches off during a draw.
           </p>
-          <a href="#machine">Jump to the emulator ↓</a>
+          <a href="#machine">Play Brix ↓</a>
         </div>
         <div className="pixel-bench">
           <div className="pixel-top">
@@ -96,7 +95,9 @@ export default function SpriteLab() {
             {draws === 1
               ? "The first seven bytes draw the sprite. Select Overlay to draw the second copy."
               : draws === 3
-                ? "Drawing twice at the same position restores the first sprite. Crosses show erased pixels."
+                ? cleared
+                  ? "The first sprite is back. Crosses mark pixels erased by the last draw."
+                  : "The last draw turned every pixel in the first sprite back on."
                 : offset === 1
                   ? "Perfect overlap. Every lit pixel turned off. Crosses show where they were."
                   : cleared

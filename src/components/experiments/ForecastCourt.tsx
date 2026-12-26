@@ -19,22 +19,22 @@ export default function ForecastCourt() {
     >
       <div className="shell fc-practice">
         <div className="fc-intro">
-          <p className="fc-meta">Try it · 10 fictional games</p>
-          <h2 id="fc-heading">What does 70% mean?</h2>
+          <p className="fc-meta">10 fictional games</p>
+          <h2 id="fc-heading">Scoring a forecast</h2>
           <p>
-            Give the home team a 70% chance of winning each game. Across ten
-            games, you’d expect about seven wins.
+            Give the home team a 70% chance each time and you’d expect about
+            seven wins.
           </p>
           <p>
-            Set one probability for all ten games. Tap a basketball to change a
-            result and see how your score moves.
+            Change the forecast or tap a ball to flip a result. The lower your
+            Brier score, the better.
           </p>
           <details>
             <summary>How the Brier score works</summary>
             <p>
               Count a win as 1 and a loss as 0. For each game, square the
               difference between your probability and the outcome. The average
-              is your Brier score. Lower is better.
+              is your Brier score.
             </p>
             <p>For a 70% forecast, a win scores 0.09 and a loss scores 0.49.</p>
           </details>
@@ -103,8 +103,8 @@ export default function ForecastCourt() {
             </div>
             <p>
               {gap === 0
-                ? "Your call matches the win rate in these ten games."
-                : "Your call is " +
+                ? "Your forecast matches the home win rate."
+                : "Your forecast is " +
                   Math.abs(gap) +
                   " percentage point" +
                   (Math.abs(gap) === 1 ? "" : "s") +
