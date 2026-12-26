@@ -5,7 +5,7 @@ import {
   contest,
   forecastingBot as bot,
 } from "@/content/projects/forecasting-bot";
-import { CourtArt } from "@/components/scenes/ForecastArt";
+import PixelScene from "@/components/scenes/pixel/PixelScene";
 import { ScenePause } from "@/components/scenes/SceneControls";
 import ProjectLine from "@/components/scenes/ProjectLine";
 import ForecastCourt from "@/components/experiments/ForecastCourt";
@@ -22,7 +22,7 @@ export default function ForecastPage() {
     <>
       <Nav />
       <main id="main" className="exhibit fc-page">
-        <section className="scene court" aria-labelledby="fc-title">
+        <section className="scene illustrated court" aria-labelledby="fc-title">
           <div className="shell fc-hero">
             <div className="fc-head">
               <p className="fc-win">{contest.rank}</p>
@@ -46,7 +46,9 @@ export default function ForecastPage() {
                 </a>
               </div>
             </div>
-            <CourtArt priority />
+            <div className="project-drawing">
+              <PixelScene kind="court" />
+            </div>
           </div>
           <div className="shell fc-base">
             <span className="project-role">{projectRoles[bot.slug]}</span>

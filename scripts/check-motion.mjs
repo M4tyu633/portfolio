@@ -99,22 +99,60 @@ try {
     );
     assert.equal(new Set(titles).size, titles.length);
   }
-  for (const [slug, s] of [
-    ["khanpanion", ".buddy"],
-    ["egovmed", ".device"],
-    ["tumbang-preso", ".flags b"],
-    ["forecasting-bot", ".court-route"],
-    ["chip-8-emulator", ".ball:not(.trail)"],
-    ["glycoswarm-ai", ".sparkline"],
-    ["knee-mri-reader", ".beam"],
-    ["heart-disease-prediction", ".trace"],
-  ]) {
+
+  const slugs = await p
+    .locator(".catalog article h2 a")
+    .evaluateAll((ns) => ns.map((n) => n.pathname.split("/").pop()));
+  assert.equal(slugs.length, 8);
+  for (const slug of slugs) {
     await go("/work/" + slug);
-    await motion(s);
+    const canvas = find(".drawing canvas[data-ready]");
+    await canvas.waitFor();
+    const capture = () => canvas.evaluate((c) => c.toDataURL());
+    const initial = await capture();
+    await p.waitForFunction(
+      (still) =>
+        document.querySelector(".drawing canvas").toDataURL() !== still,
+      initial,
+      { timeout: 3000 },
+    );
     await find(".stop").click();
     await find('.stop[data-motion="paused"]').waitFor();
-    await motion(s, false);
-    console.log(slug, "animated and paused");
+    await p.waitForTimeout(100);
+    const paused = await capture();
+    await p.waitForTimeout(340);
+    assert.equal(
+      (await capture()) === paused,
+      true,
+      slug + " should stay paused",
+    );
+    if (await p.locator(".illustration").count()) {
+      await find(".illustration").press("Enter");
+      await p.waitForFunction(
+        (still) =>
+          document.querySelector(".drawing canvas").toDataURL() !== still,
+        paused,
+        { timeout: 3000 },
+      );
+    } else if (slug === "knee-mri-reader") {
+      await find(".filmnav button:last-child").click();
+      await find(".open-film").click();
+      assert.match(
+        await find("#large-scan").getAttribute("src"),
+        /AX_FLUID_FS/,
+      );
+      await find(".sample-film .filmnav button:first-child").click();
+      await p.keyboard.press("Escape");
+      assert.equal(
+        await find(".filmnav button:first-child").getAttribute("aria-pressed"),
+        "true",
+      );
+    } else {
+      await find(".trace-links a:nth-child(2)").press("Enter");
+      await p.waitForURL(base + "/work/glycoswarm-ai#s01");
+      assert.match(await find(".signal-reading strong").innerText(), /Retinal/);
+    }
+    console.log(slug, "animation, pause and interactive state passed");
   }
   await p.setViewportSize({ width: 375, height: 812 });
   await p.emulateMedia({ reducedMotion: "reduce" });

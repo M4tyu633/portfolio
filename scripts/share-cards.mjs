@@ -67,7 +67,7 @@ try {
         n.querySelector("h2").innerText.trim(),
         n.querySelector("p").innerText,
         n.classList[1],
-        n.querySelector(".art").outerHTML,
+        true,
       ]),
     );
   for (const [key, title, desc, visual, art] of [...projects, ...sections]) {
@@ -115,20 +115,12 @@ try {
     .ml-top, .u-skip, #top{display:none!important}
     .share-stage{z-index:99999;isolation:isolate;position:relative;display:flex;align-items:center;overflow:hidden;background:#0b0c1c;width:1200px;height:630px;font-family:var(--ml-face);color:#fffaf0;letter-spacing:-.05em;padding:72px}
     .share-stage .scene{position:absolute;inset:0;z-index:-2}
-    .share-stage .art,.share-stage .hardware{position:absolute!important;inset:0 0 0 auto!important;width:590px!important;height:630px!important;display:grid;place-items:center;z-index:0}
-    .share-stage .art .drawings{width:97%;height:auto}
-    .share-stage .art .civicMark{height:100%;width:100%}
-    .share-stage .art .sticker{display:none}
-    .share-stage .art .street,.share-stage .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-    .share-stage .art .coronary{width:84%;height:auto}
-    .share-stage .art .gstream{width:108%;height:auto;max-width:none}
-    .share-stage .chip .crt{width:84%}
-    .share-stage .tump{background:#201712}
-    .share-stage .art .street{object-position:67% 65%}
-    .share-stage .mri .art{overflow:hidden}
-    .share-stage .contact-films{width:108%;gap:4px;transform:rotate(-8deg)}
-    .share-stage .contact-films img{aspect-ratio:.63}
-    .share-stage .photo{left:auto;width:50%}
+    .share-stage .photo{position:absolute;right:0;top:0;width:50%;height:100%;object-fit:cover}
+    .share-stage .print-art{position:absolute;width:576px;right:24px;top:50%;transform:translateY(-50%)}
+    .share-stage .print-art img{display:block;width:100%;height:auto;image-rendering:pixelated}
+    .share-stage .print-art .layer{position:absolute;inset:0}
+    .share-stage .print-art .scan{position:absolute;width:37.5723%;left:54.0462%;top:12.7854%;image-rendering:auto}
+    .share-stage .story-card .name{font-size:84px}
     .share-stage .ml-scene{width:1200px;height:630px}
     .share-stage .shelf{position:absolute;right:-71px;top:85px;width:625px;display:grid;grid-template-columns:1fr 1fr;gap:13px;transform:rotate(-8deg)}
     .share-stage .shelf img{width:100%;object-fit:cover;height:227px;border-radius:5px}
@@ -148,9 +140,22 @@ try {
         stage.className = "share-stage exhibit";
         const brand = document.querySelector(".ml-logo svg").outerHTML;
         const panel = document.createElement("div");
-        panel.className = art ? "scene " + visual : "scene";
-        if (art) panel.innerHTML = art;
-        else if (visual === "scene")
+        panel.className = art ? "scene illustrated " + visual : "scene";
+        if (art) {
+          const pic = document.createElement("div");
+          pic.className = "print-art";
+          const add = (src, cls) => {
+            const img = document.createElement("img");
+            img.src = src;
+            img.alt = "";
+            img.className = cls;
+            pic.append(img);
+          };
+          add("/scenes/" + visual + ".png", "backdrop");
+          add("/scenes/still/" + visual + ".png", "layer");
+          if (visual === "mri") add("/work/reader/SAG_FLUID_NOFS.jpg", "scan");
+          panel.append(pic);
+        } else if (visual === "scene")
           panel.append(document.querySelector(".ml-scene").cloneNode(true));
         else if (visual === "board")
           panel.innerHTML =
@@ -185,6 +190,7 @@ try {
             (won ? '<div class="winner">Grand Champion · 2026</div>' : "") +
             '<div class="name"></div><div class="desc"></div></div>',
         );
+        if (art) stage.querySelector(".label").classList.add("story-card");
         stage.querySelector(".name").textContent = title;
         stage.querySelector(".desc").textContent =
           key === "forecasting-bot"
@@ -192,14 +198,12 @@ try {
             : desc;
         stage.querySelectorAll("img").forEach((img) => (img.loading = "eager"));
         document.body.prepend(stage);
-        document
-          .querySelectorAll(".share-stage .art .trace")
-          .forEach((n) => n.remove());
+
         const label = stage.querySelector(".name");
         if (key === "work") label.style.maxWidth = "410px";
         if (key === "glycoswarm-ai") label.style.whiteSpace = "nowrap";
-        let size = 91;
-        while (label.scrollWidth > 572 && size > 52)
+        let size = art ? 84 : 91;
+        while (label.scrollWidth > (art ? 530 : 572) && size > 52)
           label.style.fontSize = --size + "px";
       },
       {

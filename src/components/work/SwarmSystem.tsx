@@ -3,7 +3,11 @@ import { createContext, useContext, useState, type ReactNode } from "react";
 import { specialistContracts } from "@/content/worlds";
 const SelectBranch = createContext<(index: number) => void>(() => {});
 
-export function BranchLinks() {
+export function BranchLinks({
+  onInspect,
+}: {
+  onInspect?: (index: number) => void;
+}) {
   const select = useContext(SelectBranch);
   return (
     <nav className="trace-links" aria-label="Trace a specialist’s inputs">
@@ -12,6 +16,10 @@ export function BranchLinks() {
           key={agent.id}
           href="#s01"
           style={{ "--color": agent.colour } as React.CSSProperties}
+          onPointerEnter={() => onInspect?.(index)}
+          onPointerLeave={() => onInspect?.(-1)}
+          onFocus={() => onInspect?.(index)}
+          onBlur={() => onInspect?.(-1)}
           onClick={() => select(index)}
         >
           {agent.name}

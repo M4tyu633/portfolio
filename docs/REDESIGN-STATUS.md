@@ -1,3 +1,13 @@
+# Animated project scenes, December 26, 2026
+
+Each project page opens with an interactive pixel illustration. The Work index keeps its smaller covers. All launch links, project roles and engineering examples remain separate from the artwork. The scanner shows the real sample images and shares one plane selection between the inline and enlarged views. The four lab stations link to the matching specialists. The street throw, basketball shot and heart trace are illustrations.
+
+The drawing scripts in `scripts/illustrations/` create the background and moving sprites. Run the individual script with Node from the project root. The animation code lives in `src/components/scenes/pixel/`. Each scene suspends animation offscreen and follows the shared pause setting. After changing artwork, run a local production preview on port 3826 and use `node scripts/scene-posters.mjs` to capture the still layers. Generate link cards with `node scripts/share-cards.mjs` and the changed project slugs. Commit the small PNGs with their sources.
+
+Local checks covered ESLint, TypeScript, a production build, the eight stills with JavaScript disabled, 352 layouts, the interactive examples and the updated motion checks in WebKit. Touch tests also exercised all eight projects at 320 and 375 pixels and after rotating to landscape. Keep the three existing Grand Champion results and preserve the privacy of the Forecasting Bot implementation.
+
+---
+
 # Manila illustrations and project gallery, December 26, 2026
 
 The four main sections now use solid backgrounds. The city at sunset and the night ferry still frame the site. Keep fades where they protect type over a photo or simulate light inside a device. Work separates artwork from project descriptions and gives each experiment its own link.

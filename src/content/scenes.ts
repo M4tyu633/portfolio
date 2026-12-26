@@ -1,7 +1,8 @@
+import type { SceneName } from "@/components/scenes/pixel/PixelScene";
 import { contest, forecastingBot } from "./projects/forecasting-bot";
 export type Scene = {
   name: string;
-  theme: string;
+  theme: SceneName;
   subject: string;
   filter: string;
   tag?: string;
@@ -51,7 +52,7 @@ export const scenes: Record<string, Scene> = {
     action: "Watch gameplay",
     facts: ["Godot and ENet", "Built in five days"],
     introLink: "#s03",
-    example: "Throw a slipper",
+    example: "Test collisions",
   },
   "forecasting-bot": {
     name: forecastingBot.title,

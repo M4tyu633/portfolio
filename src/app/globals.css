@@ -24,6 +24,7 @@
 @import "./css/choreography.css";
 @import "./css/casework.css";
 @import "./css/editions.css";
+@import "./css/illustrations.css";
 
 /* Shared gallery tokens. Each project world overrides its own palette.
    Current art direction: docs/RESEARCH-AND-ART-DIRECTION.md. */

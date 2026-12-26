@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { championFor } from "@/content/champions";
 import { Arrow } from "@/components/ui/Signal";
-import { Artwork } from "@/components/scenes/Artwork";
+import PixelScene from "@/components/scenes/pixel/PixelScene";
 import { ScenePause, MatchClip } from "@/components/scenes/SceneControls";
 import { scenes } from "@/content/scenes";
 import type { Project } from "@/content/types";
@@ -55,8 +55,7 @@ export default function ProjectHero({ project }: { project: Project }) {
   const champion = championFor(project.slug);
   return (
     <header className="exhibit">
-      <div className={`scene ${data.theme}`}>
-        {data.theme === "tump" && <Artwork theme={data.theme} />}
+      <div className={`scene illustrated ${data.theme}`}>
         <div className="shell frame">
           <div className="brief">
             {champion ? (
@@ -89,11 +88,9 @@ export default function ProjectHero({ project }: { project: Project }) {
               </a>
             </div>
           </div>
-          {data.theme !== "tump" && (
-            <div className="art">
-              <Artwork theme={data.theme} />
-            </div>
-          )}
+          <div className="project-drawing">
+            <PixelScene kind={data.theme} />
+          </div>
         </div>
         <div className="station shell">
           <div className="facts">

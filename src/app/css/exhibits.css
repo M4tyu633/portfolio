@@ -1768,9 +1768,6 @@ body:has(.exhibit .career) .ml-navlinks a:after {
 body:has(.exhibit .khan) .ml-navlinks a:after {
   background: #ffda68;
 }
-body:has(.exhibit .tump.scene) .ml-top {
-  background: linear-gradient(#170f0bd6, transparent);
-}
 body:has(.exhibit .tump.scene) .ml-top .ml-get {
   background: #170e0b50;
 }

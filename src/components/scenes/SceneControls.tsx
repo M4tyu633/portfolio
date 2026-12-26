@@ -12,45 +12,94 @@ const scans = [
   ["Coronal", "COR_FLUID_FS"],
   ["Axial", "AX_FLUID_FS"],
 ];
-export function ScanViewer() {
+export function ScanViewer({ children }: { children?: React.ReactNode }) {
   const [index, setIndex] = useState(0);
+  const viewer = useRef<HTMLDialogElement>(null);
+  const [name, code] = scans[index];
+  const choose = (target: string) => (
+    <div className="filmnav" role="group" aria-label="Choose an MRI plane">
+      {scans.map(([name], i) => (
+        <button
+          type="button"
+          key={name}
+          aria-pressed={index === i}
+          aria-controls={target}
+          onClick={() => setIndex(i)}
+        >
+          {name}
+        </button>
+      ))}
+    </div>
+  );
   return (
     <div className="radiograph">
-      <div className="films" id="scan-plane">
-        {scans.map(([name, code], i) => (
+      <div className="reader-art">
+        {children}
+        <div className="films" id="scan-plane">
+          {scans.map(([name, code], i) => (
+            <Image
+              className="mr"
+              unoptimized
+              key={name}
+              src={`/work/reader/${code}.jpg`}
+              alt={`${name} view of the sample knee MRI`}
+              width={320}
+              height={320}
+              style={{ opacity: index === i ? 1 : 0 }}
+              aria-hidden={index !== i}
+              loading="eager"
+            />
+          ))}
+          <div className="beam" />
+        </div>
+        <button
+          className="open-film"
+          type="button"
+          aria-label={"Enlarge " + name.toLowerCase() + " scan"}
+          aria-haspopup="dialog"
+          onClick={() => viewer.current?.showModal()}
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+          >
+            <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" />
+          </svg>
+        </button>
+      </div>
+      {choose("scan-plane")}
+      <dialog
+        ref={viewer}
+        className="sample-film"
+        aria-label="Sample knee MRI"
+        onClick={(e) => {
+          if (e.target === e.currentTarget) viewer.current?.close();
+        }}
+      >
+        <div>
+          <div className="sample-heading">
+            <span aria-live="polite">{name} view</span>
+            <button onClick={() => viewer.current?.close()}>Close</button>
+          </div>
           <Image
-            className="mr"
+            id="large-scan"
             unoptimized
-            key={name}
-            src={`/work/reader/${code}.jpg`}
-            alt={`${name} view of the sample knee MRI`}
             width={320}
             height={320}
-            style={{ opacity: index === i ? 1 : 0 }}
-            aria-hidden={index !== i}
-            loading="eager"
+            src={"/work/reader/" + code + ".jpg"}
+            alt={name + " view of the sample knee"}
           />
-        ))}
-        <div className="beam" />
-        <div className="gauge" />
-      </div>
-      <div className="filmnav" role="group" aria-label="Choose an MRI plane">
-        {scans.map(([name], i) => (
-          <button
-            type="button"
-            key={name}
-            aria-pressed={index === i}
-            aria-controls="scan-plane"
-            onClick={() => setIndex(i)}
-          >
-            {name}
-          </button>
-        ))}
-      </div>
+          {choose("large-scan")}
+        </div>
+      </dialog>
     </div>
   );
 }
-
 export function MatchClip() {
   const box = useRef<HTMLDialogElement>(null);
   const movie = useRef<HTMLVideoElement>(null);
