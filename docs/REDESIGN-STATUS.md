@@ -1,3 +1,13 @@
+# Résumé and portfolio review, December 26, 2026
+
+The home page lets readers switch between what Matthew built and what he presented at the three Grand Champion competitions. Project roles come from src/content/project-roles.json. The one-page résumé now covers six projects, including leadership on GlycoSwarm AI. Generate it with scripts/build-resume.py. The Word export and all nine PDF link targets were checked.
+
+Treat past drafts, scripts and release notes as records of edits only. They cannot establish what Matthew said on stage or what happened at a competition. The current Gear Up pages omit unconfirmed personal stories and historical hit counts. The Tumbang Preso example at /work/tumbang-preso#s03 calculates results from the visitor’s simulated throws. Keep the Forecasting Bot page limited to aggregate results and a fictional scoring exercise.
+
+The local production build passed checks on 16 routes at 22 widths in Chromium, 21 focused WebKit layouts, 94 internal destinations and all eight interactive examples with desktop and mobile controls. Automated accessibility checks reported no violations in the 32 desktop and mobile page states tested.
+
+---
+
 # Project roles, December 26, 2026
 
 The site and résumé read project roles from src/content/project-roles.json. The first item in each project’s summary and the italic text beside each résumé project name identify Matthew’s role. Put event names beside results and describe the technical contribution in the body. Forecasting Bot and Knee MRI Reader both use Machine Learning Engineer. The forecasting case study stays at the level of statistical modeling and aggregate results.
@@ -33,7 +43,7 @@ Local verification before release covered the production build, lint, all 15 pag
 
 This pass keeps the Manila skyline and individual project scenes. The home page links to all three wins and to the practice, service and collision examples. Work explains the purpose of each project. Experience uses two fictional branch reports in a local illustration. It reads no company data. About replaces the repeated timeline with speaking topics and keeps AMD AI Academy separate from other training. Awards remain grouped by type.
 
-The Tumbang Preso case study compares the recorded probe totals (20 of 36 and 36 of 36). The toggle illustrates the data and does not run a game engine. The networking and game design notes still expand. The typhoon story is on the Gear Up award page. The eGovMed case study introduces the failure cases as questions. The games, demo applications and résumé are unchanged.
+Superseded in the résumé and portfolio review above. The earlier Tumbang Preso test claims and event anecdote could not be verified. The eGovMed case study introduces the failure cases as questions. The games, demo applications and résumé are unchanged.
 
 Page metadata lives in src/content/metadata.ts. To refresh the JPGs in public/share, run node scripts/share-cards.mjs against a local production preview on port 3826 or set PORTFOLIO_PREVIEW to the loopback server address. Keep the home Open Graph image in src/app. The site uses Latin WOFF2 subsets for the display and monospaced faces. The original font files and licenses remain available. Old gallery styles stay in the repository but are no longer imported as a bundle. The shared emulator and clip styles are in surfaces.css.
 

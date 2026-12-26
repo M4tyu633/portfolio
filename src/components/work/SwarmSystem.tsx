@@ -44,8 +44,8 @@ export default function SwarmSystem({ children }: { children: ReactNode }) {
           <div className="routing-lead">
             <h2 id="routing-title">What if one model times out?</h2>
             <p>
-              I kept the four requests independent. Choose a specialist and turn
-              off its primary model. Then take the backup offline too.
+              Choose a specialist. Switch off its primary model, then its
+              backup. Watch which results still come through.
             </p>
           </div>
           <div className="signal-deck">
@@ -132,10 +132,10 @@ export default function SwarmSystem({ children }: { children: ReactNode }) {
               </div>
               <div className="signal-response" role="status">
                 {active === "Missing"
-                  ? "No result. The score stays empty so a failed request can’t look like a zero."
+                  ? "No result. A missing score stays blank so it can’t be mistaken for zero."
                   : active === "Backup"
-                    ? "Gemma didn’t respond. GLM supplies this result."
-                    : "Gemma returns the result. The request stops here."}
+                    ? "Gemma didn’t respond. GLM returned the result."
+                    : "Gemma returned a result. The backup wasn’t needed."}
               </div>
             </div>
             <div className="signal-summary">
@@ -198,7 +198,7 @@ export default function SwarmSystem({ children }: { children: ReactNode }) {
             </p>
           </details>
           <p className="routing-caption">
-            This simulation follows the hackathon workflow. No models run here.
+            This example simulates the requests in your browser.
           </p>
         </div>
       </section>

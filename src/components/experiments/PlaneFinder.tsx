@@ -77,9 +77,9 @@ export default function PlaneFinder() {
       <div className="orientation-intro">
         <h2 id="plane-title">Which way was the scan taken?</h2>
         <p>
-          Hospitals label scans differently. I read two directions from each
-          DICOM header, calculate the axis perpendicular to the image and use
-          its largest component to identify the plane.
+          I use two directions stored in each DICOM file to calculate the axis
+          perpendicular to the image. The largest component tells me which plane
+          is closest.
         </p>
       </div>
       <div className="orientation-deck">
@@ -208,8 +208,8 @@ export default function PlaneFinder() {
         </div>
       </div>
       <p className="orientation-note">
-        Tilt the sample plane past 45° to change its classification. The preview
-        shows a reference scan for each plane. The angles here are simulated.
+        Tilt past 45° to switch planes. The angle is simulated. Each plane has a
+        fixed reference image.
       </p>
     </section>
   );

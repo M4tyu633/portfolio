@@ -11,7 +11,7 @@ import type { Achievement } from "@/content/types";
 export const metadata: Metadata = pageMetadata(
   "/awards",
   "Awards",
-  "Three Grand Champion wins in 2026 and a #1 ranking in back-to-back months in The Forecasters Challenge. Competition results, scholarships and training.",
+  "My three Grand Champion projects, The Forecasters Challenge results, academic honors and debate record.",
 );
 
 export default function AchievementsPage() {
@@ -31,7 +31,6 @@ export default function AchievementsPage() {
               >
                 <div className="ml-results-head">
                   <h2 id={`${group.id}-title`}>{group.title}</h2>
-                  <p>{group.intro}</p>
                 </div>
                 <ul>
                   {achievements
@@ -59,7 +58,7 @@ function Row({ item: a }: { item: Achievement }) {
       <small>
         {a.year} · {a.org}
       </small>
-      <p>{a.summary}</p>
+      {a.summary && <p>{a.summary}</p>}
       {a.project && (
         <Link className="ml-more" href={`/work/${a.project}`}>
           View project <Arrow />

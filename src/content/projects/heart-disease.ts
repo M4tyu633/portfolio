@@ -10,7 +10,7 @@ export const heartDisease: Project = {
   oneLiner:
     "A research demo comparing three heart disease models on 920 patient records. Change a measurement and see how much it moves the score.",
   did: "Data preparation, model comparison, and the browser risk instrument.",
-  outcome: "0.919 holdout AUC · Random Forest recall 89.2%",
+  outcome: "0.9193 holdout AUC · Random forest recall 89.2%",
   media: {
     src: "/work/heart/simulator.webp",
     alt: "CardioSense showing real UCI inputs, signed Logistic Regression contributions and the locally computed model probability.",
@@ -29,10 +29,10 @@ export const heartDisease: Project = {
       label: "Research comparison",
       value: "Random Forest · Gradient Boosting · Logistic Regression",
     },
-    { label: "Random Forest holdout", value: "0.919 AUC · 89.2% recall" },
+    { label: "Random Forest holdout", value: "0.9193 AUC · 89.2% recall" },
     {
       label: "Random Forest cross-validation",
-      value: "0.891 ± 0.019 AUC · five stratified folds",
+      value: "0.8913 ± 0.0186 AUC · five stratified folds",
     },
     {
       label: "Browser model",
@@ -47,78 +47,80 @@ export const heartDisease: Project = {
   sections: [
     {
       n: "01",
-      heading: "Combining records from four hospitals",
+      heading: "Keeping test data separate",
       blocks: [
         {
           kind: "p",
-          text: "The data comes from Cleveland, Hungary, Switzerland and Long Beach. The pipeline fills missing numbers with the training-set median, standardizes them and one-hot encodes the categories. I fit those steps on the training data only, so nothing leaks in from the test set. The browser reuses the same saved values.",
+          text: "I set aside 20% of the UCI records for testing. I used only the training data to calculate medians for missing values, scale the numbers and encode categories. The browser loads the saved transformations.",
         },
       ],
     },
     {
       n: "02",
-      heading: "Comparing the three models",
+      heading: "Model comparison",
       blocks: [
         {
           kind: "figures",
-          caption: "Holdout AUC on the 20% of records set aside for testing.",
           items: [
-            { value: "0.919", label: "Random forest" },
-            { value: "0.919", label: "Logistic regression" },
-            { value: "0.917", label: "Gradient boosting" },
+            {
+              value: "0.9193",
+              label: "Random forest",
+            },
+            {
+              value: "0.9191",
+              label: "Logistic regression",
+            },
+            {
+              value: "0.9171",
+              label: "Gradient boosting",
+            },
           ],
+          caption: "AUC on the held-out test set.",
         },
         {
           kind: "ledger",
           rows: [
             {
               key: "Random forest",
-              value: "89.2% holdout recall, 0.891 ± 0.019 cross-validated AUC",
+              value: "89.2% test recall · 0.891 ± 0.019 cross-validated AUC",
             },
             {
               key: "Logistic regression",
-              value: "88.2% holdout recall, 0.884 ± 0.015 cross-validated AUC",
+              value: "88.2% test recall · 0.8845 ± 0.0145 cross-validated AUC",
             },
             {
               key: "Gradient boosting",
-              value: "90.2% holdout recall, 0.881 ± 0.016 cross-validated AUC",
+              value: "90.2% test recall · 0.8809 ± 0.0156 cross-validated AUC",
             },
           ],
         },
         {
           kind: "p",
-          text: "With scores this close, I chose the browser model by how well I could explain it. The results describe a historical dataset and haven’t been validated for clinical use.",
+          text: "Gradient boosting had the highest recall even though it ranked third by test AUC. These results describe the historical dataset. The models haven’t been validated for clinical use.",
         },
       ],
     },
     {
       n: "03",
-      heading: "How a score breaks down",
+      heading: "Calculating each bar",
       blocks: [
         {
-          kind: "image",
-          src: "/work/heart/simulator.webp",
-          alt: "The contribution of each input to the score for one CardioSense record.",
-          caption: "One record from the UCI dataset.",
+          kind: "p",
+          text: "The browser multiplies each transformed input by its weight, adds the 13 contributions to an intercept and applies a sigmoid to get the probability.",
         },
         {
           kind: "p",
-          text: "The browser standardizes each number, looks up the coefficient for each category and adds all 13 terms to an intercept. A sigmoid turns that total into a probability. Every term stays visible, including the ones that lower the score.",
-        },
-        {
-          kind: "aside",
-          label: "Reading the chart",
-          text: "Each bar is one of the model’s own terms, measured in log-odds, so the chart needs no approximation such as SHAP. It explains how the model reached its score. It doesn’t show what causes heart disease.",
+          text: "Each bar shows one contribution in log-odds. Its direction tells you whether that input raises or lowers the model’s score for that record.",
         },
       ],
     },
     {
       n: "04",
-      heading: "Trying your own values",
+      heading: "Editing a sample record",
       blocks: [
         {
           kind: "p",
-          text: "The app opens with two records from the dataset. Changes appear in percentage points and Reset restores the original record. It’s a way to see how a model responds to its inputs, and it doesn’t offer medical advice.",
+          text: "The simulator keeps the original and edited predictions side by side. It shows the difference in percentage points. Restore the original record to start again.",
         },
       ],
     },

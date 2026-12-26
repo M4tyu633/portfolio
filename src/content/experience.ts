@@ -1,4 +1,4 @@
-/** `summary` opens the role on the homepage. `note` introduces it on /experience. */
+/** Short introductions for Home and distinct examples for Experience. */
 export const experience = [
   {
     id: "pcx",
@@ -7,24 +7,24 @@ export const experience = [
     period: "Oct 2026 – Present",
     image: "/work/roles/pc-express.webp",
     summary:
-      "I build internal tools for teams across PC Express, from accounting parsers and sales dashboards to local AI that helps staff search documents and review store campaigns. I also design and build parts of the Shopify storefront.",
-    note: "I ask teams across PC Express which tasks take the most time and which errors are hardest to catch. Then I build tools to check files, plan posts and draft feedback. Staff review the results and decide what to do.",
+      "I build tools for accounting, marketing and store operations. On the customer side, I design and code parts of the Shopify storefront, including the PC builder.",
+    note: "I build tools for staff across PC Express. The software handles repetitive checks, like finding gaps in a sales report, so people can spend their time on exceptions that need a decision.",
     details: [
       {
-        title: "Reporting and data tools",
-        text: "I write parsers for accounting files and build dashboards for sales and product teams. A missing sales report and a day with zero sales can look identical in a spreadsheet, so I added checks that flag missing reports before they affect a branch’s ranking.",
+        title: "Accounting and sales reports",
+        text: "I wrote parsers for accounting files and built a dashboard that checks each branch and date during import. If a report is missing, staff can review the gap before the dashboard ranks the stores.",
       },
       {
-        title: "Local AI and document search",
-        text: "I run language models on company hardware with Ollama and use retrieval-augmented generation (RAG) so staff can search internal documents without a cloud service. I also built a tool that reviews campaign materials and store photos, then drafts feedback for employees to edit and approve.",
+        title: "Local AI for staff",
+        text: "I use Ollama and retrieval-augmented generation (RAG) to let staff search internal documents on company hardware. A separate tool reviews campaign photos and drafts feedback. Staff edit the draft and decide what to send.",
       },
       {
-        title: "UI design and front-end development",
-        text: "I design and build parts of our Shopify storefront, including mobile navigation, search filters and the PC builder. I’ve also prototyped product recommendations that account for a shopper’s budget and what’s already in the cart.",
+        title: "Storefront design and development",
+        text: "I design and implement mobile navigation, search filters and the PC builder in Shopify. My recommendation prototype checks the shopper’s budget and skips products already in the cart or unavailable to buy.",
       },
       {
-        title: "Scheduling and coordination",
-        text: "I built a shared social media calendar that imports the team’s spreadsheets and finds open slots by category. People can edit it offline and plan next month’s posts without changing this month’s schedule.",
+        title: "Social media scheduling",
+        text: "I built a calendar that reads the marketing team’s spreadsheet and finds open slots by category. Staff can edit offline. Each month has its own rules, so planning January leaves December’s schedule intact.",
       },
     ],
   },
@@ -35,16 +35,16 @@ export const experience = [
     period: "Oct 2026 – Present",
     image: "/work/roles/nvidia.svg",
     summary:
-      "I develop local AI applications for a range of GeForce RTX GPUs and demonstrate them through talks and workshops tailored to each audience.",
-    note: "I build local AI applications for different GeForce RTX GPUs and present them at talks and workshops. I choose the model and the task around the hardware people have and what they want to do with it.",
+      "I build AI applications that run on GeForce RTX GPUs and teach students and developers how to run models on their own machines.",
+    note: "I develop local AI applications and demonstrate them at talks and workshops. The hardware varies, so I adapt each demo to the GeForce RTX GPU it will run on.",
     details: [
       {
-        title: "Developing for different GPUs",
-        text: "An application that runs comfortably on one GPU may not fit on another. I choose a model that suits the card, adapt the application around it and show what that hardware can realistically do.",
+        title: "Adapting a demo to the GPU",
+        text: "I start with the task and the memory available on the card. That sets a practical limit on model size and shapes what I can show running locally.",
       },
       {
-        title: "Talks, workshops and live demos",
-        text: "I start with a task the audience recognizes. Newcomers see what they can run on their own PC, and developers get a closer look at how the application works.",
+        title: "Presenting to different audiences",
+        text: "For a first-time user, I walk through setup and run the first example with them. With developers, I open the code and show where the model fits into the application.",
       },
     ],
   },

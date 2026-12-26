@@ -8,7 +8,7 @@ import { technicalIndex } from "@/content/site";
 export const metadata: Metadata = pageMetadata(
   "/work",
   "Work",
-  "Eight projects, including three Grand Champion builds and an NBA forecasting bot that ranked #1 in back-to-back months in The Forecasters Challenge.",
+  "Eight projects with working examples, from a multiplayer collision test to a browser debugger and a machine learning model you can inspect.",
 );
 export default function Work() {
   return (
@@ -26,7 +26,7 @@ export default function Work() {
               )}
             />
             <section className="ml-tech" aria-labelledby="tech-heading">
-              <h2 id="tech-heading">Tools I use</h2>
+              <h2 id="tech-heading">Where I use each tool</h2>
               <dl>
                 {technicalIndex.map((item) => (
                   <div key={item.name}>

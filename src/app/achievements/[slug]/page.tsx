@@ -30,48 +30,52 @@ export async function generateMetadata({
 const stories = {
   khanpanion: {
     intro:
-      "I wanted the judges to see what happens after a student gets a question wrong.",
-    heading: "One wrong answer",
+      "I led the team behind Khanpanion, a free entrance exam reviewer for Grade 12 students.",
+    heading: "A study plan for Grade 12",
     paragraphs: [
-      "The challenge was part of the Enactus Philippines National Competition and Innovation Summit on October 9 and 10, 2026.",
-      "A student can struggle with ratios because of something they missed much earlier, like equivalent fractions. Khanpanion is built around that connection, and it was the part I most wanted the judges to understand.",
-      "I led the team, built the learning engine, worked on the interface and presented the product.",
+      "Students choose the exam they’re preparing for and the days they can study. Khanpanion turns those choices into a weekly plan with practice questions and mock exams.",
+      "I built the part that follows a wrong answer back to an earlier skill and connects it to a lesson. I also presented Khanpanion at the competition.",
     ],
-    caption: "Our team with the ₱200,000 grand prize.",
+    caption: "Our team received the ₱200,000 grand prize.",
     detail: "/work/khanpanion/award-trophy.webp",
-    detailAlt: "The Khanpanion team taking a selfie on stage with the trophy.",
-    outcome: "After the competition",
+    detailAlt: "The Khanpanion team celebrating on stage with the trophy.",
+    detailCaption: "Khan Academy Education Impact Challenge, October 2026",
+    outcome: "A plan for schools",
     after:
-      "Khanpanion is online and free to use. We also proposed a program for schools, with facilitator-led sessions and an evaluation of whether it helps students improve.",
+      "Khanpanion is free to use. Our school proposal pairs guided study sessions with Khan Academy lessons and includes an evaluation of student progress.",
   },
   egovmed: {
     intro:
-      "I had to show how eight services fit into one patient’s hospital visit.",
-    heading: "The live demo",
+      "I presented eGovMed at eGov Hackathon PH. All eight government integrations ran live.",
+    heading: "One hospital visit",
     paragraphs: [
-      "I worked across the full stack and integrated the services, so I also gave the demo. On my phone, I took the judges from sign-in and symptoms to identity verification, booking, a queue number and payment.",
-      "All eight services ran live. A live demo still depends on other people’s servers, so I built a sample mode for each one. If a service went offline while I was presenting, I could still show the rest of the visit.",
+      "I built the patient workflow across the front end and backend. A patient can describe symptoms, verify their identity and book an appointment, then get a queue number and pay through the app.",
+      "The public demo uses sample data. You can follow the same steps without an ID or a payment.",
     ],
-    caption: "Our team at eGov Hackathon PH 2026.",
+    caption: "After the eGov Hackathon PH finals.",
     detail: "/work/egovmed/medals.webp",
-    detailAlt: "Five eGov Hackathon PH medals held together in a circle.",
-    outcome: "Before the queue",
+    detailAlt: "Five eGov Hackathon PH medals held together.",
+    detailCaption: "Grand Champion medals, eGov Hackathon PH",
+    outcome: "Before leaving home",
     after:
-      "Our idea was to assess patients before they line up, so they could find the right department before leaving home. We proposed Philippine General Hospital as a pilot site.",
+      "We wanted patients to know which department to visit before joining a queue. We proposed Philippine General Hospital as a pilot site.",
   },
   "tumbang-preso": {
-    intro: "I carried my laptop through knee-deep water to get to the competition.",
-    heading: "Three days in a typhoon",
+    intro:
+      "I led development of Tumbang Preso and presented the game to the judges.",
+    heading: "Four players, one can",
     paragraphs: [
-      "As lead developer, I built the game’s physics, bots and networking. The deadline was five days.",
-      "A typhoon hit during the competition. I still made it to the venue all three days, ran matches for visitors and presented the game to the judges.",
+      "In the street game, players throw slippers at a tin can and try to get them back without being tagged. I built a four-player version with online matches and computer-controlled opponents.",
+      "The game has also been played at PC Express’s Intel Gamer Days booth and in a tournament at UP Manila.",
     ],
-    caption: "A visitor playing Tumbang Preso at Intel Gamer Days.",
+    caption:
+      "A visitor playing Tumbang Preso at PC Express’s Intel Gamer Days booth.",
     detail: "/work/tumbang/trophies.webp",
     detailAlt: "The Gear Up NCR trophy, medals and certificates.",
+    detailCaption: "Gear Up NCR, August 2026",
     outcome: "Representing NCR",
     after:
-      "Tumbang Preso was selected to represent NCR at the national finals in General Santos City. People have also played it at PC Express’s Intel Gamer Days booth and in a tournament at UP Manila.",
+      "Tumbang Preso won the regional game development challenge and was selected to represent the National Capital Region at the national finals in General Santos City.",
   },
 };
 
@@ -127,7 +131,7 @@ export default async function AchievementPage({
               height={win.slug === "egovmed" ? 688 : 1600}
               sizes="(max-width:740px) 79vw, 35vw"
             />
-            <figcaption>{win.title} 2026</figcaption>
+            <figcaption>{story.detailCaption}</figcaption>
           </figure>
           <div>
             <h2>{story.outcome}</h2>

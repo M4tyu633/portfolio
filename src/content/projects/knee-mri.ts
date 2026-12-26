@@ -52,121 +52,129 @@ export const kneeMri: Project = {
   sections: [
     {
       n: "01",
-      heading: "Making every study line up",
+      heading: "Sorting the MRI series",
       blocks: [
         {
           kind: "p",
-          text: "One study can contain 3 to 12 image series from a GE, Siemens or Philips scanner. Series names, slice spacing and the side of the body all vary. A model can’t learn much from those images until every study is arranged the same way.",
+          text: "A study can include 3 to 12 series. I read the direction vectors in the DICOM ImageOrientationPatient field and combine the plane with the scan type and fat suppression settings.",
         },
         {
           kind: "p",
-          text: "I read the direction vectors in the DICOM `ImageOrientationPatient` field, work out each volume’s anatomical plane and sort the series into six view types. Three are fat-suppressed, one in each plane. The others are sagittal proton density, coronal T1 and sagittal T1. Slices follow a fixed anatomical order and right knees are mirrored, so the same structure appears in the same place in every study.",
+          text: "I use one fat-suppressed view in each plane, plus sagittal proton density, coronal T1 and sagittal T1. I sorted the slices into a consistent order and mirrored right knees.",
         },
       ],
     },
     {
       n: "02",
-      heading: "Turning written reports into labels",
+      heading: "Getting labels from written reports",
       blocks: [
         {
           kind: "figures",
           items: [
-            { value: "58", label: "Studies with expert labels" },
-            { value: "4,349", label: "Studies with only a written report" },
-            { value: "9", label: "Languages across the reports" },
+            {
+              value: "58",
+              label: "Studies with expert labels",
+            },
+            {
+              value: "4,349",
+              label: "Studies with written reports only",
+            },
+            {
+              value: "9",
+              label: "Report languages",
+            },
           ],
         },
         {
           kind: "p",
-          text: "The reports were written in English, Spanish, German, Greek, Bulgarian, Turkish, Portuguese, Italian and French. Keyword matching breaks on phrases such as *“no evidence of ACL tear”* because it finds the tear and misses the negation. That teaches the model a wrong answer with full confidence.",
+          text: "A keyword search can find “ACL tear” in a report that says “no evidence of ACL tear.” I used three language models to label the reports and took a majority vote.",
         },
         {
           kind: "p",
-          text: "I prompted three language models with clinical examples and took a majority vote. Checked against the 58 expert-labeled studies, the vote reached 0.89 agreement, compared with 0.87 for a single model. The difference held up under a paired bootstrap test.",
-        },
-        {
-          kind: "aside",
-          label: "What helped most",
-          text: "Cleaner labels improved the score more than any change I made to the architecture.",
+          text: "I used the expert-labeled cases to evaluate the results separately.",
         },
       ],
     },
     {
       n: "03",
-      heading: "Letting each finding choose its views",
+      heading: "Combining six views",
       blocks: [
         {
           kind: "p",
-          text: "Different problems show up best in different planes. ACL tears are clearest on sagittal images. Joint effusion and popliteal cysts are mainly read on axial images. Cartilage loss and bone marrow lesions need coronal T1 and fat-suppressed views.",
-        },
-        {
-          kind: "p",
-          text: "A frozen DINOv2 backbone extracts features from each slice and pools them across the series. A cross-view attention module then feeds 12 separate classification heads, so each finding learns how much weight to give each of the six views.",
+          text: "A frozen DINOv2 model extracts features from each slice. I pooled those features within each series and used attention across views. Each of the 12 classification heads can give the six views different weights.",
         },
       ],
     },
     {
       n: "04",
-      heading: "Why I report 0.843",
+      heading: "Training scores and held-out results",
       blocks: [
         {
           kind: "figures",
-          caption: "The same 20-model ensemble, scored two ways.",
           items: [
             {
               value: "0.843",
-              label: "Macro AUC on studies the models hadn’t seen",
+              label: "Out-of-fold macro AUC",
               tone: "good",
             },
             {
               value: "0.997",
-              label: "Macro AUC on their own training data",
+              label: "Training macro AUC",
               tone: "bad",
             },
           ],
+          caption: "The same 20-model ensemble, evaluated two ways.",
         },
         {
           kind: "p",
-          text: "The higher number mostly measures memory. For the out-of-fold score, each of the 58 expert-labeled studies is scored only by models that never trained on it, which is closer to how the ensemble would handle a new patient.",
+          text: "I split the studies into five folds. For each evaluation case, I used only the four models trained on other folds. I converted the scores to percentile ranks first because the models used different scales.",
         },
         {
           kind: "p",
-          text: "AUC describes ranking. Given one knee with a finding and one without, an AUC of 0.843 means the model scores the right one higher about 84 times out of 100. It doesn’t set a cutoff for diagnosis, and 58 studies is a small test set.",
+          text: "AUC measures how well the model ranks positive cases above negative ones. The macro average gives each finding equal weight. These are six of the individual AUCs.",
         },
         {
           kind: "ledger",
           rows: [
-            { key: "Medial osteoarthritis", value: "0.96" },
-            { key: "Baker’s cyst", value: "0.95" },
-            { key: "Joint effusion", value: "0.95" },
-            { key: "ACL tear", value: "0.88" },
-            { key: "Lateral osteoarthritis", value: "0.71" },
-            { key: "Lateral meniscus tear", value: "0.64" },
+            {
+              key: "Medial osteoarthritis",
+              value: "0.96",
+            },
+            {
+              key: "Baker’s cyst",
+              value: "0.95",
+            },
+            {
+              key: "Joint effusion",
+              value: "0.95",
+            },
+            {
+              key: "ACL tear",
+              value: "0.88",
+            },
+            {
+              key: "Lateral osteoarthritis",
+              value: "0.71",
+            },
+            {
+              key: "Lateral meniscus tear",
+              value: "0.64",
+            },
           ],
-        },
-        {
-          kind: "p",
-          text: "Those are three of the strongest findings, one from the middle and the two weakest. The ensemble combines 20 models across a five-fold stratified split. I converted each model’s scores to percentile ranks before combining them because raw scores from different folds sit on different scales, and AUC depends only on order.",
         },
       ],
     },
     {
       n: "05",
-      heading: "Using the viewer",
+      heading: "Sample cases and uploaded scans",
       blocks: [
         {
           kind: "p",
-          text: "Choose a study, switch between its series, adjust the zoom and contrast and compare 12 held-out scores with the radiologist’s annotations and original report. The sample cases show one frame from each series.",
+          text: "The sample viewer shows one frame from each series alongside the original report and the held-out scores. You can switch series, zoom in and adjust contrast.",
         },
         {
           kind: "p",
-          text: "You can also upload a scan. The browser reads the DICOM file locally and sends a processed image tensor to one exported ONNX model. That model is separate from the 20-model ensemble, so the 0.843 result doesn’t describe it. The project is for research and isn’t a diagnostic tool.",
-        },
-        {
-          kind: "image",
-          src: "/work/knee-mri/viewer.webp",
-          alt: "The viewer with a scan preview, series navigation and a score for each finding.",
-          caption: "The viewer, with the 12 scores on the right.",
+          text: "On upload, the browser reads the DICOM file and sends processed image data to a separate ONNX model. The ensemble’s evaluation score doesn’t apply to that model. The viewer is a research demo.",
         },
       ],
     },

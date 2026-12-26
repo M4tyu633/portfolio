@@ -20,10 +20,10 @@ export default function ForecastCourt() {
       <div className="shell fc-practice">
         <div className="fc-intro">
           <p className="fc-meta">Try it · 10 fictional games</p>
-          <h2 id="fc-heading">How good is a 70% call?</h2>
+          <h2 id="fc-heading">What does 70% mean?</h2>
           <p>
-            Say you give the home team a 70% chance to win in ten games. You’d
-            expect about seven wins. A single loss tells you very little.
+            Give the home team a 70% chance of winning each game. Across ten
+            games, you’d expect about seven wins.
           </p>
           <p>
             Set one probability for all ten games. Tap a basketball to change a
@@ -36,10 +36,7 @@ export default function ForecastCourt() {
               difference between your probability and the outcome. The average
               is your Brier score. Lower is better.
             </p>
-            <p>
-              A 70% call scores 0.09 on a win and 0.49 on a loss. This example
-              uses fictional results and the standard scoring rule.
-            </p>
+            <p>For a 70% forecast, a win scores 0.09 and a loss scores 0.49.</p>
           </details>
         </div>
         <div className="fc-board">

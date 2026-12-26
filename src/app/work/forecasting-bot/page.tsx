@@ -77,13 +77,13 @@ export default function ForecastPage() {
           </div>
           <div>
             <p>
-              I trained and evaluated the models and ran the bot throughout the
-              competition. I was responsible for both the accuracy of the
-              forecasts and getting them in before tipoff.
+              I trained and evaluated the models, then ran the bot that
+              submitted forecasts before tipoff.
             </p>
             <p>
-              Two people can pick the same winner and earn very different
-              scores. A close call and a near certainty carry different weight.
+              Two entrants can predict the same winner and earn different
+              scores. A 90% forecast scores worse than a 60% forecast when the
+              favorite loses.
             </p>
           </div>
         </section>

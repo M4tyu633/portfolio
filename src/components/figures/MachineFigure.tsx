@@ -126,7 +126,7 @@ export default function MachineFigure() {
               Boot the machine
             </span>
             <span className="machine-boot-note text-ink relative max-w-sm px-6 text-center text-[0.8125rem] leading-relaxed">
-              Play Brix or step through the code.
+              Start Brix and open the debugger at any time.
             </span>
           </button>
         )}
@@ -136,17 +136,17 @@ export default function MachineFigure() {
         <details className="machine-help">
           <summary>Controls and shortcuts</summary>
           <div className="border-rule text-ink-3 border-t px-4 py-3 text-[0.8125rem] leading-relaxed [@media(pointer:fine)]:hidden">
-            Choose 16-key pad to see every key. Brix and Catch move with{" "}
-            <Key>A</Key> and <Key>D</Key>; Pong is <Key>1</Key>/<Key>Q</Key> and{" "}
-            <Key>4</Key>/<Key>R</Key>. Choose a cartridge to switch games.{" "}
+            Open the 16-key pad. Move in Brix and Catch with <Key>A</Key> and{" "}
+            <Key>D</Key>. Pong uses <Key>1</Key>/<Key>Q</Key> and <Key>4</Key>/
+            <Key>R</Key>. Pick a cartridge to change games.{" "}
             <em>Inspect machine</em> opens the live Code and Registers views.
           </div>
 
           <div className="border-rule text-ink-3 border-t px-4 py-3 text-[0.8125rem] leading-relaxed [@media(pointer:coarse)]:hidden">
-            Click the screen to use your keyboard. The 16-key pad maps to{" "}
+            Click the screen to use the keyboard. The 16 keys are{" "}
             <Key>1 2 3 4</Key> <Key>Q W E R</Key> <Key>A S D F</Key>{" "}
             <Key>Z X C V</Key>. Brix and Catch move with <Key>A</Key> and{" "}
-            <Key>D</Key>; Pong is <Key>1</Key>/<Key>Q</Key> and <Key>4</Key>/
+            <Key>D</Key>. Pong uses <Key>1</Key>/<Key>Q</Key> and <Key>4</Key>/
             <Key>R</Key>. <Key>Space</Key> pauses, <Key>N</Key> steps one
             instruction, <Key>Tab</Key> leaves the game, <Key>Backspace</Key>{" "}
             resets, <Key>[</Key> and <Key>]</Key> change the clock speed and{" "}

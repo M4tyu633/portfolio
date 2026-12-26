@@ -121,7 +121,7 @@ function Colophon({
       <div className="space-y-5">
         {links.length ? (
           <div>
-            <div className="u-meta text-ink-3">Open project</div>
+            <div className="u-meta text-ink-3">Demo</div>
             <ul className="mt-2 space-y-1.5">
               {links.map(([key, href]) => (
                 <li key={key}>
@@ -143,7 +143,7 @@ function Colophon({
 
         {related.length ? (
           <div>
-            <div className="u-meta text-ink-3">Related</div>
+            <div className="u-meta text-ink-3">Competition</div>
             <ul className="mt-2 space-y-1.5">
               {related.map((a) =>
                 a ? (
@@ -156,7 +156,7 @@ function Colophon({
                       }
                       className="border-ink hover:bg-ink hover:text-ground border-b pb-0.5 text-[0.9375rem] transition-colors"
                     >
-                      {a.title}: {a.result}
+                      Read the award story
                     </Link>
                   </li>
                 ) : null,

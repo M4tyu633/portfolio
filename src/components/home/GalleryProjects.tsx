@@ -53,7 +53,7 @@ export default function GalleryProjects({ all = false }: { all?: boolean }) {
           role="group"
           aria-label="My work on the winning projects"
         >
-          {["What I built", "How I pitched it"].map((label, i) => (
+          {["What I built", "What I presented"].map((label, i) => (
             <button
               key={label}
               type="button"

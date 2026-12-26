@@ -2,47 +2,31 @@
 
 import { useState } from "react";
 
-/* ===========================================================================
- * A HOST CANNOT RELIABLY KNOW ITS OWN ADDRESS.
- *
- * Four candidate interfaces, offered in no promised order, and only one of them
- * is the answer. Select one to see what shipping it in the beacon payload would
- * have done.
- *
- * Addresses are written as prefixes rather than as invented full addresses. The
- * prefix is the fact (25.x is Hamachi, 169.254.x is a self-assigned failure);
- * the host part would be made up. `100.64.0.1` is the exception and is written
- * in full because it is the measured second hop on his own connection, and it
- * is the whole reason there is a machine in Singapore.
- * ======================================================================== */
+// Illustrative network addresses for the LAN discovery example.
 
 const INTERFACES = [
   {
     prefix: "192.168.1.x",
     name: "LAN card",
-    verdict:
-      "Works for players on the same network. Anyone else gets an address they can’t reach.",
+    verdict: "Players on the same local network can connect here.",
     ok: false,
   },
   {
     prefix: "25.x.x.x",
     name: "Hamachi adapter",
-    verdict:
-      "Works for players already on the same Hamachi network, which rules out anyone who just downloaded the game.",
+    verdict: "Only players on the same Hamachi network can connect here.",
     ok: false,
   },
   {
     prefix: "26.x.x.x",
     name: "Radmin adapter",
-    verdict:
-      "Installed but inactive. It looks like a working address in the list and leads nowhere.",
+    verdict: "In this example, the virtual adapter is inactive.",
     ok: false,
   },
   {
     prefix: "169.254.x.x",
     name: "Link-local",
-    verdict:
-      "The computer assigned itself this address after failing to get a real one. It still appears in the list beside the ones that work.",
+    verdict: "This address only works on the local link.",
     ok: false,
   },
 ];
@@ -56,9 +40,11 @@ export default function NetworkFigure() {
       <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
         {/* -------- the candidates -------- */}
         <div className="border-rule border-b p-4 sm:p-5 lg:border-r lg:border-b-0">
-          <h3 className="u-meta text-ink-3">Ask the host for its address</h3>
+          <h3 className="u-meta text-ink-3">
+            Which address can a player reach?
+          </h3>
           <p className="text-ink-3 mt-2 text-[0.8125rem] leading-relaxed">
-            It offers all four, in no promised order.
+            Choose an interface on this sample host.
           </p>
 
           <ul
@@ -102,25 +88,22 @@ export default function NetworkFigure() {
             aria-live="polite"
             className="border-rule text-ink-2 mt-4 border-t pt-4 text-[0.875rem] leading-relaxed"
           >
-            <span className="u-meta text-focus mr-2">
-              If the host sent this one
-            </span>
+            <span className="u-meta text-focus mr-2">Reachability</span>
             {chosen.verdict}
           </p>
         </div>
 
         {/* -------- what the beacon actually carries -------- */}
         <div className="p-4 sm:p-5">
-          <h3 className="u-meta text-ink-3">So the host sends only its port</h3>
+          <h3 className="u-meta text-ink-3">Finding a game on the LAN</h3>
 
           <div className="mt-4 grid gap-3 sm:grid-cols-[auto_1fr] sm:items-center">
             <div className="border-accent bg-ground border px-3 py-2.5 font-mono text-sm">
               {"{ port: 8910 }"}
             </div>
             <p className="text-ink-2 text-[0.875rem] leading-relaxed">
-              Every packet already includes the address it came from. The other
-              player’s game reads the host’s address there, so the host never
-              has to choose one.
+              A host can broadcast its game port. The receiving device gets the
+              source address from the packet and can use it to join.
             </p>
           </div>
 
@@ -136,25 +119,23 @@ export default function NetworkFigure() {
   3   ...`}
           </pre>
           <p className="text-ink-2 mt-3 text-[0.875rem] leading-relaxed">
-            A second hop in <code className="font-mono">100.64.0.0/10</code>{" "}
-            means my internet provider shares one public address among many
-            customers. Port forwarding on a home router can’t let players in
-            from outside, so I needed a server with its own public address.
+            Here the router sits behind another layer of address translation.
+            Forwarding a port on the home router alone won’t make the game
+            reachable over the internet.
           </p>
 
           <div className="border-rule bg-ground mt-4 flex flex-wrap items-baseline gap-x-4 gap-y-1 border px-3 py-2.5">
-            <span className="u-meta text-accent">Singapore VPS</span>
+            <span className="u-meta text-accent">Dedicated server</span>
             <span className="text-ink-2 text-[0.875rem]">
-              Runs the dedicated lobbies. A small UDP service handles join codes
-              on a separate port from the matches.
+              Players on different networks can connect to a common server with
+              a public address.
             </span>
           </div>
         </div>
       </div>
 
       <figcaption className="border-rule text-ink-3 border-t px-4 py-3 text-[0.8125rem] leading-relaxed">
-        Addresses are shortened to their network ranges. The second hop is the
-        one I measured on my own connection.
+        Example addresses and route for a multiplayer session.
       </figcaption>
     </figure>
   );

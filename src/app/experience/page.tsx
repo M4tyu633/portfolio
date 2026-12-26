@@ -12,7 +12,7 @@ import { Arrow } from "@/components/ui/Signal";
 export const metadata: Metadata = pageMetadata(
   "/experience",
   "Experience",
-  "I build retail tools and interfaces as a Junior Software Engineer (Intern) at PC Express and demonstrate local AI as an NVIDIA Campus Ambassador.",
+  "I build retail software and Shopify interfaces at PC Express and teach people to run AI applications as an NVIDIA Campus Ambassador.",
 );
 export default function Experience() {
   return (
@@ -67,7 +67,7 @@ export default function Experience() {
                   </div>
                   {job.id === "nvidia" && (
                     <Link className="ml-more" href="/about#speaking">
-                      Talks and workshops <Arrow icon="right" />
+                      See my speaking topics <Arrow icon="right" />
                     </Link>
                   )}
                 </div>

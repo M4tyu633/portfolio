@@ -27,29 +27,26 @@ export default function GlycoPage() {
         </SwarmSystem>
         <Story project={glycoswarm} />
         <section className="glyco-serving">
-          <h2>Where the models ran</h2>
+          <h2>Handling a failed request</h2>
           <div>
             <p>
-              I ran Gemma 4 26B on an AMD MI300X through Ollama at the
-              hackathon. When a request failed, the workflow could send it to
-              GLM 5.2 on Fireworks. Each specialist kept the code behind its
-              calculation.
+              At the hackathon, Gemma 4 26B ran through Ollama on an AMD MI300X.
+              If a request failed, only that agent tried GLM 5.2 on Fireworks.
             </p>
             <p>
-              The team worked across several time zones, and I also contributed
-              to the presentation.
+              If both models were unavailable, I left that result blank.
+              Treating a missing score as zero would have changed the summary.
             </p>
           </div>
         </section>
         <section className="world-ending">
           <div>
-            <p>LangGraph · FastAPI · Next.js</p>
-            <h2>Try a sample case</h2>
+            <p>Interactive demo</p>
+            <h2>Explore a lab report</h2>
             <p>
-              Choose a case, look through its inputs and turn off a specialist
-              to see what changes. The hackathon servers are offline, so this
-              version runs fixed calculations on sample data. Its scores aren’t
-              disease probabilities.
+              Choose a case and switch off a specialist to see what changes.
+              This demo uses fixed calculations on sample data. Its scores
+              aren’t disease probabilities.
             </p>
           </div>
           <nav aria-label="Continue from GlycoSwarm">

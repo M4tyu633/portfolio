@@ -30,19 +30,17 @@ export default function EgovPage() {
         <BookingDemo />
         <PatientSystem />
         <section className="egov-principle" id="s02">
-          <span>Eight service integrations</span>
+          <span>Live and sample data</span>
           <div>
-            <h2>Two ways to run a visit</h2>
+            <h2>Preparing for an outage</h2>
             <p>
-              All eight services ran live at the hackathon. I gave each one its
-              own adapter with a live mode and a sample mode, so one outage
-              wouldn’t stop the whole visit. The demo on this site runs on
-              sample data.
+              I gave each integration its own adapter. If one service goes
+              offline during a demo, that step can use sample data while the
+              others stay connected.
             </p>
             <p>
-              That switch needed a safeguard. In its production configuration,
-              the app refuses to start if a service is missing credentials or
-              still set to sample data.
+              In production, the app checks every service at startup. A missing
+              credential or an adapter left in sample mode stops the launch.
             </p>
           </div>
         </section>
@@ -62,7 +60,7 @@ export default function EgovPage() {
               {
                 src: "/work/egovmed/pitch.webp",
                 alt: "Matthew presenting eGovMed on stage at eGov Hackathon PH.",
-                caption: "Presenting the patient journey to the judges.",
+                caption: "Presenting eGovMed to the judges.",
               },
               {
                 src: "/work/egovmed/team.webp",
@@ -74,12 +72,12 @@ export default function EgovPage() {
         </section>
         <section className="world-ending">
           <div>
-            <p>eGov Hackathon PH 2026</p>
+            <p>Competition result</p>
             <h2>Grand Champion</h2>
             <p>
-              I gave the live demo from my phone and followed one patient from
-              sign-in to payment. Our team proposed Philippine General Hospital
-              as a pilot site.
+              I presented the live app at eGov Hackathon PH. All eight services
+              ran during the demo. The version you can try here uses sample
+              records.
             </p>
           </div>
           <nav aria-label="Continue from eGovMed">

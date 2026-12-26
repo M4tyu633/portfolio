@@ -10,7 +10,7 @@ import { Arrow } from "@/components/ui/Signal";
 export const metadata: Metadata = pageMetadata(
   "/about",
   "About",
-  "I lead development teams, present software to competition judges and run AI workshops as an NVIDIA Campus Ambassador.",
+  "My background in competitive debate, my role leading GlycoSwarm and my workshops as an NVIDIA Campus Ambassador.",
 );
 
 export default function AboutPage() {
@@ -30,15 +30,13 @@ export default function AboutPage() {
                   <span className="ml-point" />
                 </h1>
                 <p>
-                  I study computer science at UP Manila. I led the Khanpanion
-                  team, served as lead developer on Tumbang Preso and integrated
-                  eight government services into eGovMed. I presented all three
-                  to the judges.
+                  I’m a computer science student at UP Manila. I write software
+                  and I’m usually the person who presents it.
                 </p>
                 <p>
-                  I spent three years in competitive debate before my first
-                  hackathon. When I present a project now, I still look forward
-                  to the first question I didn’t prepare for.
+                  I spent three years on the national debate circuit. Now I give
+                  competition pitches and run hands-on workshops as an NVIDIA
+                  Campus Ambassador.
                 </p>
                 <div className="ml-links">
                   <Link href="#leadership" className="textlink">
@@ -84,19 +82,19 @@ export default function AboutPage() {
               <div>
                 <h3>Coordinating across time zones</h3>
                 <p>
-                  At the AMD Developer Hackathon, I led an international team
-                  building GlycoSwarm. Four parts of the app had to read the
-                  same report and send results back to one screen. Waiting for
-                  everyone to be online would have slowed the work down.
+                  I led an international team building GlycoSwarm for the AMD
+                  Developer Hackathon. We had four AI agents working on a single
+                  lab report. Each needed different inputs, and all four results
+                  had to fit on one screen.
                 </p>
                 <p>
-                  I defined what each part would receive and return so we could
-                  work in parallel. I also built the backend and interface, put
-                  the demo together and delivered the pitch.
+                  I defined the inputs and outputs for each agent, built the API
+                  and worked on the interface. The shared format let us work on
+                  different parts of the app in parallel.
                 </p>
               </div>
             </section>
-            <div className="ml-life">
+            <div className="ml-life" id="education">
               <div>
                 <div className="bio-id">
                   <h2>University of the Philippines Manila</h2>
@@ -105,8 +103,8 @@ export default function AboutPage() {
                 {about.paragraphs.map((text) => (
                   <p key={text}>{text}</p>
                 ))}
-                <Link href="/experience#pcx" className="ml-more">
-                  Try the reporting example <Arrow icon="right" />
+                <Link href="/awards#university-scholar" className="ml-more">
+                  Academic honors <Arrow icon="right" />
                 </Link>
               </div>
               <aside aria-label="Education and debate">
@@ -135,29 +133,27 @@ export default function AboutPage() {
               <div>
                 <h3>Running AI on a personal computer</h3>
                 <p>
-                  As an NVIDIA Campus Ambassador, I show beginners how to run a
-                  model on their own hardware. With developers, I walk through
-                  how I choose a model for the available GPU and use it in an
+                  My NVIDIA workshops cover what fits on a GeForce RTX GPU, how
+                  to run a model locally and how to use its output in an
                   application.
                 </p>
-                <h3>Giving a live demo when a service might fail</h3>
+                <h3>Preparing a live demo for an outage</h3>
                 <p>
-                  At eGov Hackathon PH, I walked the judges through a hospital
-                  visit on my phone. All eight services worked live. I can show
-                  how I prepared for an outage and kept the sample data
-                  separate.
+                  I can use eGovMed to show how to switch one integration to
+                  sample data, keep the rest of the demo running and prevent
+                  test data from entering a live system.
                 </p>
                 <Link className="ml-more" href="/work/egovmed#s01">
-                  Try the patient walkthrough <Arrow icon="right" />
+                  Try the service walkthrough <Arrow icon="right" />
                 </Link>
               </div>
             </section>
             <section className="ml-cert">
               <h2>Training</h2>
-              <p>I completed the full AMD AI Academy program.</p>
               <p>
-                My other training includes{" "}
-                {certifications.slice(0, -1).join(", ")} and{" "}
+                Alongside my degree, I completed AMD AI Academy and{" "}
+                {certifications[0]}. My other coursework covers{" "}
+                {certifications.slice(1, -1).join(", ")} and{" "}
                 {certifications.at(-1)}.
               </p>
             </section>

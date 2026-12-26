@@ -468,8 +468,7 @@
 .game-column :is(h2, p) {
   margin: 0;
 }
-.game-column h2,
-.game-column .hit-board b {
+.game-column h2 {
   font-family: var(--font-daruma), var(--ml-face);
   font-size: clamp(36px, 4vw, 62px);
   line-height: 1.05;
@@ -482,8 +481,7 @@
   margin-top: 18px;
   max-width: 55ch;
 }
-.game-column .game-label,
-.game-column .hit-board figcaption {
+.game-column .game-label {
   font:
     500 13px/1.5 var(--font-plex-mono),
     monospace;
@@ -523,105 +521,80 @@
   font-size: 15px;
   color: #d5c4b3;
 }
-.game-column .hit-board {
-  background: #121311;
-  padding: clamp(24px, 2.5vw, 40px);
-  border: 1px solid #554635;
-  box-shadow:
-    inset 0 0 0 5px #25231c,
-    0 6px 0 #0b0d0d;
-  border-radius: 13px;
+.game-test .throw-demo {
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid #ffddab54;
+  box-shadow: 0 5px 0 #0b0c0d;
 }
-.hit-board fieldset {
-  display: flex;
-  gap: 0;
-  margin: 0;
-  border: 1px solid #ffda894f;
-  padding: 3px;
-  border-radius: 8px;
+.game-test .throw-data > div {
+  min-width: 0;
+  padding: 14px 16px;
 }
-.hit-board label {
-  flex: 1;
-  position: relative;
-  display: flex;
+.game-test .throw-demo :where(.u-meta) {
+  font: 550 12px/1.5 var(--ml-face);
+  letter-spacing: 0.01em;
+  color: #f2ddbf;
+  text-transform: none;
+}
+.game-test .throw-data > div > div:last-child {
+  opacity: 1;
+  color: #c9c1b8;
+}
+.game-test .throw-controls button {
+  min-height: 44px;
+  min-width: 44px;
   cursor: pointer;
-}
-.hit-board input {
-  position: absolute;
-  opacity: 0;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  cursor: pointer;
-}
-.hit-board label span {
-  display: flex;
-  width: 100%;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  border-radius: 5px;
-  min-height: 46px;
-  font-size: 16px;
-  line-height: 1.25;
-  color: #ffe3c6;
-  font-weight: 600;
-  padding: 7px 12px;
-  transition: background-color 0.15s;
-}
-.hit-board input:checked + span {
-  background: #ffca6d;
-  color: #261913;
-}
-.hit-board input:focus-visible + span {
-  outline: 3px solid white;
-  outline-offset: 3px;
-}
-.hit-board .hit-count {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  margin: 14px 0 23px;
-}
-.game-column .hit-board b {
-  font-size: clamp(42px, 5vw, 74px);
-}
-.hit-board small {
-  font-size: 0.5em;
-  color: #eee6d5;
-}
-.hit-board .hit-count span {
-  font-size: 15px;
-  color: #f8d2a5;
-}
-.hit-board .hit-marks {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: clamp(5px, 0.65vw, 10px);
-}
-.hit-marks i {
-  aspect-ratio: 1.22;
-  border: 1px solid #a99070;
-  border-radius: 3px;
-  background: linear-gradient(
-    to bottom right,
-    transparent 46%,
-    #a99070 46% 52%,
-    transparent 52%
-  );
-  transition:
-    background-color 0.2s,
-    border-color 0.2s;
-}
-.hit-marks i[data-hit="true"] {
-  background: #f3c976;
-  border-color: #ffe8ac;
-}
-.game-column .hit-board p:not(.game-label) {
+  font-weight: 640;
   font-size: 14px;
-  color: #cabeaa;
-  line-height: 1.45;
-  margin-top: 18px;
+}
+.game-test .throw-controls button[aria-pressed="true"],
+.game-test .throw-controls > button {
+  background: #ffcc7a;
+  color: #22140a;
+}
+.game-test .throw-controls > button {
+  border-radius: 6px;
+  padding-inline: 20px;
+  border: 0;
+}
+.game-test .throw-controls fieldset > div {
+  border-radius: 6px;
+}
+.game-test .throw-demo [role="application"]:focus-visible,
+.game-test .throw-demo button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -3px;
+}
+.game-column .game-test .throw-controls p[role="status"] {
+  flex: 1 0 100%;
+  margin: 0;
+  font: 400 15px/1.4 var(--ml-face);
+  color: #ecdac7;
+  min-height: 2.8em;
+}
+.game-test .throw-demo [role="application"] > p {
+  padding: 4px 9px;
+  border-radius: 4px;
+  background: #080915cf;
+  bottom: auto;
+  top: 8px;
+  inset-inline: auto 8px;
+  width: fit-content;
+  line-height: 1.25;
+  margin: 0;
+}
+@media (max-width: 450px) {
+  .game-test .throw-controls {
+    gap: 9px;
+    padding: 10px;
+  }
+  .game-test .throw-controls > button {
+    padding-inline: 14px;
+  }
+  .game-test .throw-data > div {
+    padding: 10px 11px;
+  }
 }
 .game-column .game-notes {
   border-top: 0;
@@ -711,21 +684,11 @@
   .game-column .game-gallery {
     grid-template-columns: minmax(0, 1fr);
   }
-  .hit-board label span {
-    font-size: 14px;
-    padding: 7px;
-  }
-  .hit-board .hit-count span {
-    font-size: 14px;
-  }
   .game-column .game-links > div {
     gap: 12px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hit-marks i {
-    transition: none !important;
-  }
   .ml-example:hover svg,
   .ml-wins:hover svg:last-child {
     transform: none;

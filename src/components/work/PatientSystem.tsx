@@ -6,10 +6,10 @@ import { patientStages } from "@/content/worlds";
 
 const questions = [
   "What if sign-in credentials are missing?",
-  "What if the model misses an emergency?",
+  "What if the model assigns too low a priority?",
   "What if someone reuses a session?",
   "What if the blockchain is offline?",
-  "What if the text message fails?",
+  "What if the text never arrives?",
   "What if someone fakes a payment notice?",
 ];
 
@@ -53,9 +53,7 @@ export default function PatientSystem() {
         </figure>
 
         <div className="visit-body">
-          <p className="u-meta visit-kicker">
-            Sample visit · six steps · eight services
-          </p>
+          <p className="u-meta visit-kicker">Explore a sample visit</p>
           <h2>From sign-in to payment</h2>
 
           {/* The route. Selecting a stop is the primary control; the current
@@ -104,7 +102,7 @@ export default function PatientSystem() {
                 onClick={() => setPulled((v) => !v)}
                 aria-expanded={pulled}
               >
-                {pulled ? "Return to the normal visit" : questions[stage]}
+                {pulled ? "Return to this step" : questions[stage]}
               </button>
 
               {pulled ? (

@@ -32,12 +32,12 @@ export default function Home() {
                 <Link href="/experience#nvidia">
                   NVIDIA Campus&nbsp;Ambassador
                 </Link>
-                . I led development on two of my winning projects and pitched
-                all three to the judges.
+                . I presented three Grand Champion projects and led development
+                on two.
               </p>
               <Link href="/awards" className="ml-wins">
                 <Cup />
-                Three Grand Champion wins in 2026 <Arrow />
+                2026 competition results <Arrow />
               </Link>
               <div className="ml-links">
                 <Link className="ml-button ml-primary" href="/work">
@@ -117,18 +117,16 @@ export default function Home() {
           <div>
             <h2 id="bio-title">About me</h2>
             <p>
-              I’m a computer science student at UP Manila and a DOST scholar. I
-              spent three years in competitive debate before my first hackathon.
+              I study computer science at UP Manila, where I’m a University
+              Scholar and a DOST undergraduate scholar.
             </p>
             <p>
-              At the AMD Developer Hackathon, I led an international team across
-              time zones. I also give NVIDIA workshops on running AI locally,
-              from a first demo for beginners to technical sessions for
-              developers.
+              Outside class, I’ve competed in national debates and led an
+              international team at the AMD Developer Hackathon.
             </p>
             <div className="ml-links">
-              <Link className="ml-more" href="/about">
-                More about me <Arrow icon="right" />
+              <Link className="ml-more" href="/about#education">
+                Education and debate <Arrow icon="right" />
               </Link>
               <Link className="ml-more" href="/about#leadership">
                 Leadership and speaking <Arrow icon="right" />

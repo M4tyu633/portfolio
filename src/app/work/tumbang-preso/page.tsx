@@ -7,7 +7,7 @@ import Link from "next/link";
 import { daruma } from "@/app/fonts";
 import Nav from "@/components/chrome/Nav";
 import WorldSync from "@/components/chrome/WorldSync";
-import ContactEvidence from "@/components/figures/ContactEvidence";
+import ThrowFigure from "@/components/figures/ContactEvidence";
 
 import NetworkFigure from "@/components/figures/NetworkFigure";
 
@@ -79,14 +79,13 @@ export default function TumbangPage() {
             <div>
               <h2 id="street-rules">One can, four players</h2>
               <p>
-                One player, the <em>taya</em>, guards a tin can inside a chalk
-                box. The other three throw slippers at the can. If yours lands
-                in the box, you have to dodge the guard to get it back.
+                The <em>taya</em> guards a tin can. The other players throw
+                slippers to knock it down, then try to get their slippers back
+                without getting tagged.
               </p>
               <p>
-                I had five days to build the competition version in Godot. My
-                biggest worry was a hit that counted on one player’s screen and
-                missed on another’s.
+                I worked on the throwing physics, player controls, bots and
+                multiplayer networking for the competition build.
               </p>
             </div>
             <GameClip
@@ -100,20 +99,20 @@ export default function TumbangPage() {
 
           <section id="s03" className="game-test" aria-labelledby="hits">
             <div>
-              <p className="game-label">Multiplayer collision tests</p>
-              <h2 id="hits">Why did 16 hits go missing?</h2>
+              <p className="game-label">Interactive example</p>
+              <h2 id="hits">Did the slipper hit the can?</h2>
               <p>
-                I staged 36 contacts to check tags, slipper hits and the reset
-                ring. Godot’s overlap callbacks missed 16 of them. The misses
-                clustered around certain targets, which made the issue look like
-                a character balance problem.
+                A fast throw can pass through the can’s position between two
+                frames. This simplified example compares checking at set
+                intervals with checking the whole path.
               </p>
               <p>
-                I switched to measuring distance on the host. All 36 registered,
-                and every player got the same call.
+                Press Throw at 30 Hz. Switch to 20 Hz and throw again. The
+                slipper follows the same path, but the samples land in different
+                places.
               </p>
             </div>
-            <ContactEvidence />
+            <ThrowFigure />
           </section>
 
           <section id="s05" className="game-pair" aria-labelledby="lobbies">
@@ -127,38 +126,32 @@ export default function TumbangPage() {
             <div>
               <h2 id="lobbies">Joining a match</h2>
               <p>
-                My PC offered four different network addresses. Instead of
-                guessing which one to broadcast, I sent the port and let each
-                player’s game read the sender’s address from the packet.
+                On a local network, one player hosts a match and the others
+                connect to that computer. A PC with several network adapters can
+                have more than one address.
               </p>
               <p>
-                For friends on different networks, I ran dedicated lobbies on a
-                Linux server in Singapore. Players joined with a code.
+                Try the example below to see why the address a host picks can
+                make a difference.
               </p>
             </div>
           </section>
           <div className="game-notes">
             <details>
-              <summary>Try the network setup</summary>
+              <summary>Explore LAN connections</summary>
               <NetworkFigure />
             </details>
             <details>
-              <summary>Game balance, maps and sound</summary>
+              <summary>Characters, maps and sound</summary>
               <p>
-                Each player gets one 90-second round as the guard. Knocking down
-                the can earns 100 points. Players choose a character, a can and
-                a slipper.
-              </p>
-              <p>
-                The four can models differed in collider radius by 32%. I based
-                the scoring window on the visible STANCE stat so a player could
-                tell what would affect a hit.
+                Players choose their character, can and slipper before the
+                match. In single-player mode, bots fill the other three spots.
               </p>
               <div className="game-gallery">
                 <Plate
                   src={M + "/original/setup-capture.webp"}
                   alt="Character selection and three stats."
-                  caption="Each pick changes how you play."
+                  caption="Character selection and stats."
                 />
                 <Plate
                   src={M + "/original/defender-start.webp"}
@@ -192,9 +185,8 @@ export default function TumbangPage() {
                 <p className="game-label">Gear Up NCR 2026</p>
                 <h2 id="result">Grand Champion</h2>
                 <p>
-                  As lead developer, I presented the game to the judges. Tumbang
-                  Preso won the regional challenge and was selected to represent
-                  NCR at the national finals.
+                  I presented the game at Gear Up NCR. It was selected to
+                  represent the region at the national finals.
                 </p>
                 <Link href="/achievements/gear-up-ncr" className="game-link">
                   Read the competition story →
@@ -212,9 +204,8 @@ export default function TumbangPage() {
               </figure>
             </div>
             <p>
-              PC Express put the game on four computers and an LED wall at Intel
-              Gamer Days. I got to watch which controls people could figure out
-              in their first round.
+              Players also tried the game at PC Express’s Intel Gamer Days
+              booth, where matches appeared on the LED wall.
             </p>
             <PhotoStrip
               label="Matches at Intel Gamer Days and UP Manila"
@@ -240,8 +231,8 @@ export default function TumbangPage() {
           </section>
           <section id="links" className="game-links" aria-label="Watch or play">
             <p>
-              These clips show the Godot version that won. I later rewrote the
-              game in Unity.
+              The clips show the original Godot build. I later worked on a Unity
+              version.
             </p>
             <div>
               <Ext href={p.links!.download!}>Download the build</Ext>

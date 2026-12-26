@@ -42,10 +42,12 @@ const checks = {
     await expect(panel).toContainText("Booked");
   },
   async "tumbang-preso"(panel) {
-    const hits = panel.locator('[data-hit="true"]');
-    await expect(hits).toHaveCount(20);
-    await panel.getByRole("radio", { name: "Host distance" }).check();
-    await expect(hits).toHaveCount(36);
+    const simulate = panel.getByRole("button", { name: "Throw", exact: true });
+    await simulate.click();
+    await expect(panel.getByRole("status")).toContainText("hit");
+    await panel.getByRole("button", { name: "20 Hz" }).click();
+    await simulate.click();
+    await expect(panel.getByRole("status")).toContainText("samples missed");
   },
   async "chip-8-emulator"(panel) {
     await panel.getByRole("slider").press("Home");

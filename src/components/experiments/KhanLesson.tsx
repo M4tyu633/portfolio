@@ -59,11 +59,10 @@ export default function KhanLesson() {
         <div className="lesson-intro">
           <h2 id="lesson-title">When does a right answer count?</h2>
           <p>
-            I keep guided practice separate from independent work. Khanpanion
-            asks for two fresh answers without hints before marking a skill as
-            learned.
+            A hint can help you finish a problem. To check whether the skill
+            stuck, I ask for two correct answers to new problems without help.
           </p>
-          <p>Try a hint on one problem. Then solve the next one on your own.</p>
+          <p>Try a hint and watch the counter.</p>
           <div className="lesson-progress">
             <span>Independent answers</span>
             <strong>{earned} of 2</strong>
@@ -155,13 +154,11 @@ export default function KhanLesson() {
               </p>
             ) : answer === "guided" ? (
               <p>
-                Correct with a hint. This stays in practice. Your independent
-                count is unchanged.
+                Correct with a hint. Try a new problem without help to earn
+                credit.
               </p>
             ) : answer === "earned" ? (
-              <p>
-                Correct without help. One more fresh problem will confirm it.
-              </p>
+              <p>Correct. Solve one more without a hint.</p>
             ) : hint ? (
               <p>
                 Set each factor to zero. Subtract {a} from both sides of x + {a}{" "}

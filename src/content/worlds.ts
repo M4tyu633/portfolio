@@ -4,9 +4,9 @@ export const patientStages = [
   {
     name: "Sign in",
     service: "eGovPH SSO",
-    sees: "The patient signs in with an eGovPH account and their profile fills in automatically.",
+    sees: "The patient signs in with eGovPH. Their profile fills in automatically.",
     decision:
-      "eGovPH handles the login. Without its live credentials, the production app won’t start, so a sample identity can’t stand in for a real one.",
+      "The live service and the sample login use separate configurations. The app checks which one is active before it accepts a sign-in.",
     failure: "Missing live credentials",
     outcome: "The app refuses to start and names the missing service.",
     path: "config/env.js",
@@ -14,9 +14,9 @@ export const patientStages = [
   {
     name: "Triage",
     service: "eGov AI",
-    sees: "They describe symptoms in English, Tagalog or Taglish and receive a suggested department and urgency level.",
+    sees: "The patient describes symptoms in English, Tagalog or Taglish. The app suggests a department and an urgency level.",
     decision:
-      "A language model reads the description. A separate set of rules sets the minimum urgency, and the model can only raise it.",
+      "A rules check sets a floor for urgency. The language model can raise the priority but can’t lower it past that floor.",
     failure: "Model underrates an emergency",
     outcome: "The rules keep the higher urgency level.",
     path: "integrations/egovAi.js",
@@ -24,9 +24,9 @@ export const patientStages = [
   {
     name: "Verify",
     service: "Face Liveness + eVerify",
-    sees: "With the patient’s consent, the app checks for a live person and matches their details with the national ID system.",
+    sees: "With the patient’s consent, the app checks liveness and verifies their identity.",
     decision:
-      "Each session belongs to one patient, works once and expires after ten minutes. Redis claims it in a single step, so two requests can’t both use it.",
+      "A verification session expires after ten minutes. A single Redis operation claims it so two requests can’t use it at once.",
     failure: "Someone replays a session",
     outcome: "The first request succeeds and the second is rejected.",
     path: "services/identityService.js",
@@ -34,9 +34,9 @@ export const patientStages = [
   {
     name: "Book",
     service: "eGovChain",
-    sees: "The patient picks a time. Each medical record gets a digital fingerprint that reveals any later change.",
+    sees: "The patient picks an appointment time. A digital fingerprint lets the app check for changes to the record.",
     decision:
-      "The blockchain stores the fingerprint, record type and time. Names and clinical details stay off it.",
+      "The chain stores a fingerprint, record type and timestamp. Names and clinical details stay off the chain.",
     failure: "The blockchain can’t be reached",
     outcome: "The record shows as unverified until a check succeeds.",
     path: "integrations/egovChain.js",
@@ -44,9 +44,9 @@ export const patientStages = [
   {
     name: "Queue",
     service: "eMessage",
-    sees: "The app issues a queue number and sends a confirmation by SMS.",
+    sees: "The patient gets a queue number and an SMS confirmation.",
     decision:
-      "The booking doesn’t depend on the text message. If the SMS fails, the app logs the problem and keeps the appointment.",
+      "The appointment is saved before the app asks eMessage to send the text.",
     failure: "SMS delivery fails",
     outcome: "The appointment stays booked and the failure is logged.",
     path: "services/appointmentService.js",
@@ -54,9 +54,9 @@ export const patientStages = [
   {
     name: "Pay",
     service: "eGovPay + eReport",
-    sees: "The patient reviews the bill with estimated benefits, pays online and can file a report about the visit.",
+    sees: "The patient can review the bill, pay online and submit feedback about the visit.",
     decision:
-      "Anyone could send a fake payment notice, so the app never relies on one. It asks the payment gateway for the real status.",
+      "The server checks payment status with the gateway before it marks the bill paid.",
     failure: "A fake payment notice arrives",
     outcome: "The server answers 202 and saves nothing. The bill stays unpaid.",
     path: "routes/payments.routes.js",
@@ -69,8 +69,7 @@ export const specialistContracts = [
     colour: "var(--gs-renal)",
     inputs: ["eGFR", "UACR", "Creatinine"],
     fields: ["egfr", "uacr_mg_g", "creatinine_mg_dl"],
-    responsibility:
-      "Checks filtration and albumin values for early signs of kidney stress.",
+    responsibility: "Uses kidney filtration, albumin and creatinine values.",
   },
   {
     name: "Retinal",
@@ -79,7 +78,7 @@ export const specialistContracts = [
     inputs: ["Systolic BP", "Years with diabetes"],
     fields: ["systolic_bp", "years_with_diabetes"],
     responsibility:
-      "Estimates retinal risk from blood pressure and years with diabetes. It doesn’t read eye images.",
+      "Uses blood pressure and time since diagnosis. This agent receives no eye images.",
   },
   {
     name: "Neuropathy",
@@ -87,8 +86,7 @@ export const specialistContracts = [
     colour: "var(--gs-neuro)",
     inputs: ["Years with diabetes", "HbA1c"],
     fields: ["years_with_diabetes", "a1c_percent"],
-    responsibility:
-      "Estimates nerve risk from HbA1c and years with diabetes. A single survey visit can’t show how glucose changes from day to day.",
+    responsibility: "Uses HbA1c and time since diagnosis.",
   },
   {
     name: "Cardiovascular",
@@ -96,8 +94,7 @@ export const specialistContracts = [
     colour: "var(--gs-cardio)",
     inputs: ["LDL", "HDL", "Triglycerides"],
     fields: ["ldl_mg_dl", "hdl_mg_dl", "triglycerides_mg_dl"],
-    responsibility:
-      "Checks the cholesterol and triglyceride values for cardiovascular risk.",
+    responsibility: "Uses cholesterol and triglyceride values.",
   },
 ];
 /* ---------------------------------------------------------------------------

@@ -41,7 +41,7 @@ export default function SpriteLab() {
             My interpreter sets the collision flag, VF, if even one lit pixel
             switches off during a draw.
           </p>
-          <a href="#machine">Open the full machine below ↓</a>
+          <a href="#machine">Jump to the emulator ↓</a>
         </div>
         <div className="pixel-bench">
           <div className="pixel-top">
@@ -57,7 +57,10 @@ export default function SpriteLab() {
             <b data-flag={cleared > 0}>VF = {cleared ? 1 : 0}</b>
             <span>
               {cleared
-                ? cleared + " pixels switched off"
+                ? cleared +
+                  (cleared === 1
+                    ? " pixel switched off"
+                    : " pixels switched off")
                 : "No pixels switched off"}
             </span>
           </div>
@@ -91,9 +94,9 @@ export default function SpriteLab() {
           </div>
           <p>
             {draws === 1
-              ? "The display starts blank. Draw the first seven bytes."
+              ? "The first seven bytes draw the sprite. Select Overlay to draw the second copy."
               : draws === 3
-                ? "Drawing at this position again restores the first sprite. Crosses show newly erased pixels."
+                ? "Drawing twice at the same position restores the first sprite. Crosses show erased pixels."
                 : offset === 1
                   ? "Perfect overlap. Every lit pixel turned off. Crosses show where they were."
                   : cleared

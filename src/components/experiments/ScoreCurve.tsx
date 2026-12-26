@@ -57,17 +57,14 @@ export default function ScoreCurve() {
         <div className="curve-copy">
           <h2 id="curve-title">What moves the score?</h2>
           <p>
-            I can isolate one input because I used logistic regression. Try
-            changing the maximum heart rate while the other 12 measurements stay
-            fixed.
+            Change the maximum heart rate while the other 12 inputs stay fixed.
           </p>
           <p>
-            Drag across the chart or use the slider. Switch records to see how
-            the other measurements change the starting score.
+            Drag on the chart or use the slider. Switch records to compare the
+            two starting points.
           </p>
           <small>
-            Two UCI sample records. The percentages describe this model’s
-            predictions only.
+            Model predictions for two sample records from the UCI dataset.
           </small>
         </div>
         <div className="curve-instrument">

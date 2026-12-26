@@ -7,7 +7,7 @@ export const site = {
   title: "Matthew Labrador · Software Engineer in Manila",
   titleTemplate: "%s · Matthew Labrador",
   description:
-    "Software engineering intern at PC Express, NVIDIA Campus Ambassador and computer science student at UP Manila. Three Grand Champion wins and a #1 ranking in back-to-back months in The Forecasters Challenge.",
+    "Software engineering intern at PC Express and NVIDIA Campus Ambassador. Matthew led development on two Grand Champion projects and presented all three.",
   locale: "en_PH",
 };
 
@@ -43,8 +43,7 @@ export const nav = [
 export const opening = {
   statement: "Matthew Labrador",
   body: "I’m a software engineering intern at PC Express and an NVIDIA Campus Ambassador.",
-  shortBody:
-    "Games, AI, civic software and systems experiments. Explore the problems, the decisions, and the results.",
+  shortBody: "Eight software projects with interactive engineering examples.",
 };
 
 /* One row per technology, and the row's whole content is where it was used. A
@@ -56,12 +55,12 @@ export const technicalIndex: {
 }[] = [
   {
     name: "Next.js · React · TypeScript",
-    where: "Khanpanion, the Knee MRI and CardioSense viewers and this site",
+    where: "Khanpanion, the MRI viewer, CardioSense and this portfolio",
     slugs: ["khanpanion", "knee-mri-reader", "heart-disease-prediction"],
   },
   {
     name: "Python",
-    where: "Data processing, model training and the GlycoSwarm backend",
+    where: "Model training, data analysis and the GlycoSwarm API",
     slugs: [],
   },
   {
@@ -77,28 +76,28 @@ export const technicalIndex: {
   },
   {
     name: "Node.js · Express · Redis",
-    where: "eGovMed’s API, service adapters and single-use identity sessions",
+    where: "eGovMed’s API and single-use identity checks",
     slugs: ["egovmed"],
   },
   {
     name: "Ollama · local models",
     where:
-      "Document search at PC Express and Gemma 4 on an AMD MI300X for GlycoSwarm",
+      "Internal document search at PC Express and local inference for GlycoSwarm",
     slugs: ["glycoswarm-ai"],
   },
   {
     name: "LangGraph",
-    where: "GlycoSwarm’s four parallel agents and synthesis step",
+    where: "Coordinating GlycoSwarm’s four agents",
     slugs: ["glycoswarm-ai"],
   },
   {
     name: "PyTorch · ONNX",
-    where: "Knee MRI Reader, from training to serverless inference",
+    where: "Training Knee MRI Reader and running the exported model",
     slugs: ["knee-mri-reader"],
   },
   {
     name: "scikit-learn · pandas",
-    where: "CardioSense model comparison and Knee MRI label processing",
+    where: "Comparing CardioSense models and preparing MRI labels",
     slugs: ["heart-disease-prediction", "knee-mri-reader"],
   },
   {
@@ -108,12 +107,12 @@ export const technicalIndex: {
   },
   {
     name: "Godot 4 · GDScript",
-    where: "Tumbang Preso, from an empty project to the competition build",
+    where: "Slipper physics, character controls and bots in Tumbang Preso",
     slugs: ["tumbang-preso"],
   },
   {
     name: "ENet multiplayer",
-    where: "Four-player matches, LAN discovery and dedicated lobbies",
+    where: "Match discovery on local networks and dedicated servers",
     slugs: ["tumbang-preso"],
   },
   {

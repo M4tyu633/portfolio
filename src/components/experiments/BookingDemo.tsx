@@ -14,9 +14,8 @@ export default function BookingDemo() {
         <div className="booking-intro">
           <h2 id="booking-title">What if the text never arrives?</h2>
           <p>
-            I save the appointment before asking eMessage to send the
-            confirmation. If the text fails, the app logs the delivery error and
-            keeps the appointment.
+            I separated booking from SMS delivery. Try booking with the text
+            service offline, then switch it back on.
           </p>
           <fieldset>
             <legend>Simulate SMS delivery</legend>
@@ -111,11 +110,11 @@ export default function BookingDemo() {
           <p className="book-result" role="status">
             {submitted
               ? offline
-                ? "The appointment is still booked. The failed text goes into the log."
+                ? "The booking stands. The app logs the delivery failure."
                 : "The text arrived. Switch SMS offline to compare the same booking."
               : offline
                 ? "SMS is offline. Try making the booking anyway."
-                : "Book a sample visit, then switch off SMS. No text will be sent."}
+                : "This sample visit won’t send a text."}
           </p>
         </div>
       </div>

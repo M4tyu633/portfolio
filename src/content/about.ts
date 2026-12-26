@@ -5,8 +5,7 @@ import type { LabEntry } from "./types";
 
 export const about = {
   paragraphs: [
-    "I was class valedictorian and math team captain at PAREF Southridge. At UP Manila, I’m part of Google Developer Group and UP Socomsci.",
-    "At PC Express, a lot of my work starts with a spreadsheet. I ask the people using it which mistakes take the longest to find. One question I’ve worked on is whether a branch sold nothing or its report never arrived.",
+    "I’m part of Google Developer Group and UP Socomsci. Before UP, I captained the math team at PAREF Southridge and ran tutoring sessions for classmates.",
   ],
   portrait: {
     src: "/images/profile.jpg",
@@ -17,15 +16,15 @@ export const about = {
   credentials: [
     {
       label: "University Scholar",
-      text: "Cumulative GWA of 1.0375, where 1.0 is the highest possible grade.",
+      text: "My cumulative GWA is 1.0375. At UP, 1.0 is the highest grade.",
     },
     {
       label: "DOST Undergraduate Scholar",
-      text: "A Philippine government scholarship for science and engineering students, awarded by the Department of Science and Technology.",
+      text: "The Department of Science and Technology supports my computer science degree through its undergraduate scholarship.",
     },
     {
       label: "Debate",
-      text: "Quarterfinalist at the Ateneo Peace Debate after three years of national tournaments, including NASH DC, PSDC and the UP Diliman Debates.",
+      text: "I reached the quarterfinals of the Ateneo Peace Debate and competed in the UP Diliman Debates.",
     },
   ],
 };

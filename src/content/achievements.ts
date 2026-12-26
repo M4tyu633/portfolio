@@ -13,24 +13,19 @@ import type { Achievement } from "./types";
  * the full text always visible.
  * ======================================================================== */
 
-
 /** Sections of the Awards page below the three wins, in reading order. */
 export const awardGroups = [
   {
     id: "competitions",
     title: "Other competitions",
-    intro:
-      "More results in AI, programming, cybersecurity and debate.",
   },
   {
     id: "school",
-    title: "Scholarships and school",
-    intro: "My academic record, from high school to UP Manila.",
+    title: "Academic honors",
   },
   {
     id: "training",
     title: "Training",
-    intro: "What I’ve studied outside my degree.",
   },
 ] as const;
 
@@ -45,8 +40,8 @@ export const achievements: Achievement[] = [
     tier: "A",
     project: "tumbang-preso",
     summary:
-      "As lead developer, I built and presented the multiplayer game selected to represent NCR at nationals.",
-    lede: "We waded in through knee-deep floodwater on the first morning. On the third, the game was going to nationals.",
+      "I led development of the four-player game selected to represent NCR at the national finals.",
+    lede: "Lead developer and presenter of the NCR entry for the national finals.",
     facts: [
       { label: "Event", value: "Gear Up NCR Esports Game Dev Challenge" },
       { label: "Dates", value: "6 to 8 August 2026" },
@@ -81,16 +76,16 @@ export const achievements: Achievement[] = [
       },
       {
         n: "02",
-        heading: "The typhoon",
+        heading: "Presenting the game",
         breath: true,
         blocks: [
           {
             kind: "p",
-            text: "The competition ran in the middle of a typhoon. We waded in through knee-deep floodwater every morning, shoes soaked, laptops held up over the water.",
+            text: "I presented the four-player game at Gear Up NCR.",
           },
           {
             kind: "p",
-            text: "I spent the next three days running matches for visitors and answering questions from the judges.",
+            text: "The game was also shown at Intel Gamer Days and UP Manila.",
           },
         ],
       },
@@ -120,7 +115,7 @@ export const achievements: Achievement[] = [
     tier: "A",
     project: "egovmed",
     summary:
-      "I worked across the full stack, integrated eight government services and gave the live demo to the judges.",
+      "I connected eight government services and demonstrated the patient workflow live.",
     lede: "Grand Champion.",
     facts: [
       { label: "Event", value: "eGov Hackathon PH 2026" },
@@ -194,31 +189,31 @@ export const achievements: Achievement[] = [
     group: "competitions",
     project: "glycoswarm-ai",
     summary:
-      "I led an international team across time zones, coordinated how four AI agents would work together and presented GlycoSwarm to the judges.",
+      "I led the team behind a prototype that can return partial results if an AI service goes offline.",
   },
   {
     n: "04",
     slug: "kaspersky-ctf",
-    title: "Kaspersky International CTF 2026",
+    title: "Kaspersky International CTF",
     result: "42nd in Asia & Oceania",
     org: "UP Manila",
     year: "2026",
     tier: "B",
     group: "competitions",
     summary:
-      "I was invited to represent UP Manila and the Philippines. I spent 24 hours on security challenges against teams that included working professionals and finished with 1,263 points. It was my first international CTF. I learn fastest when the people around me know more than I do.",
+      "Represented UP Manila and the Philippines in a 24-hour cybersecurity competition. Scored 1,263 points.",
   },
   {
     n: "05",
     slug: "competitive-debate",
-    title: "Competitive Debate",
+    title: "Competitive debate",
     result: "Quarterfinalist, Ateneo Peace Debate",
     org: "National tournaments",
     year: "2022 – 2025",
     tier: "B",
     group: "competitions",
     summary:
-      "I spent three years on the national circuit, including NASH DC, PSDC, the UP Diliman Debates, XSDC and ASDC. Debate taught me to defend a decision, take hard questions and change my explanation when it isn’t landing. I rely on that every time I present software to judges or a room of students.",
+      "I competed on the national circuit for three years, including the UP Diliman Debates, NASH DC and PSDC.",
   },
   {
     n: "06",
@@ -230,55 +225,48 @@ export const achievements: Achievement[] = [
     tier: "B",
     group: "competitions",
     summary:
-      "A full day of shadow coding, which means solving algorithm problems in Notepad with no compiler, internet or AI help. I had to trace every line in my head because I couldn’t run any of it. That practice still helps when I’m reading code I can’t run yet.",
+      "I solved programming problems in Notepad. Without a compiler, I had to trace each solution by hand.",
   },
   {
     n: "07",
     slug: "philippine-statistics-quiz",
     title: "Philippine Statistics Quiz",
-    result: "5th Place, NCR",
+    result: "5th place, NCR",
     org: "Philippine Statistics Authority",
     year: "2025",
     tier: "B",
     group: "competitions",
-    summary:
-      "I placed fifth in the National Capital Region. I use the same subject now to check whether a model’s score means anything. It’s why I report 0.843 for the Knee MRI Reader instead of the 0.997 it scored on its own training data.",
   },
   {
     n: "08",
     slug: "olymphysics-ncr",
     title: "Olymphysics NCR",
-    result: "Top 5 Finalist",
+    result: "Top 5 finalist",
     org: "National Capital Region",
     year: "2025",
     tier: "B",
     group: "competitions",
-    summary:
-      "A physics olympiad for schools in Metro Manila. I got to use that physics again when I wrote the slipper throws in Tumbang Preso.",
   },
   {
     n: "09",
     slug: "university-scholar",
     title: "University Scholar",
-    result: "GWA 1.0375",
+    result: "Cumulative GWA of 1.0375",
     org: "University of the Philippines Manila",
     year: "2025 – Present",
     tier: "B",
     group: "school",
-    summary:
-      "An academic honor at UP, where 1.0 is the highest possible grade. I’ve kept my cumulative GWA at 1.0375 while building projects and entering competitions.",
+    summary: "At UP, 1.0 is the highest possible grade.",
   },
   {
     n: "10",
     slug: "dost-scholar",
-    title: "DOST Undergraduate Scholarship",
-    result: "Scholar",
-    org: "Department of Science and Technology",
+    title: "Department of Science and Technology",
+    result: "DOST Undergraduate Scholar",
+    org: "UP Manila",
     year: "2025 – Present",
     tier: "B",
     group: "school",
-    summary:
-      "A Philippine government scholarship for science and engineering students. It supports my computer science degree at UP Manila.",
   },
   {
     n: "11",
@@ -290,7 +278,7 @@ export const achievements: Achievement[] = [
     tier: "B",
     group: "school",
     summary:
-      "I captained the math team, ran tutoring sessions and helped classmates prepare for competitions. Finding where a classmate got stuck is the same problem Khanpanion works on.",
+      "I ran math tutoring sessions and helped classmates prepare for competitions.",
   },
   {
     n: "13",
@@ -301,8 +289,7 @@ export const achievements: Achievement[] = [
     year: "2026",
     tier: "B",
     group: "training",
-    summary:
-      "I finished AMD’s full AI training program. It covers building with AI models and running them efficiently on AMD hardware. I use what I learned when I build local AI applications.",
+    summary: "Studied how to build and run AI applications on AMD hardware.",
   },
   {
     n: "12",
@@ -314,7 +301,7 @@ export const achievements: Achievement[] = [
     tier: "A",
     project: "khanpanion",
     summary:
-      "I led the team, built the learning engine and presented Khanpanion to the judges. We won the ₱200,000 grand prize.",
+      "My team won ₱200,000 for a study app that helps students work out why they missed a question.",
   },
 ];
 

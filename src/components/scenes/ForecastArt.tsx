@@ -96,8 +96,10 @@ export function ForecastFeature({ awards = false }: { awards?: boolean }) {
         <p>{contest.rank}</p>
       </div>
       <div className="fc-stat">
-        <strong>{contest.count} NBA forecasts</strong>
-        <span>{contest.pool}</span>
+        <strong>
+          {awards ? "NBA forecasting" : contest.count + " NBA forecasts"}
+        </strong>
+        <span>{awards ? contest.pool : "10 questions per game"}</span>
       </div>
       <Arrow icon="right" />
     </Link>

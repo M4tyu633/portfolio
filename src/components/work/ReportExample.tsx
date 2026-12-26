@@ -46,8 +46,8 @@ export default function ReportExample() {
       </label>
       <p role="status">
         {received
-          ? "Both branches reported zero sales. Both can count toward the ranking."
-          : "Branch A reported zero. Branch B needs review before it can count toward the ranking."}
+          ? "Both reports confirm zero sales. The dashboard can now include both branches."
+          : "Branch A reported zero sales. Branch B’s total is unknown until its report arrives."}
       </p>
     </figure>
   );

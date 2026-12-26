@@ -51,46 +51,49 @@ RESUME = {
             "University Scholar and DOST Undergraduate Scholar. Cumulative GWA of 1.0375 (1.0 is the highest grade).",
         ]),
         ("PAREF Southridge School", None, "May 2025", None, [
-            "Class Valedictorian, Gold Medalist and Math Team Captain. Quarterfinalist, Ateneo Peace Debate.",
+            "Class Valedictorian, Gold Medalist and Math Team Captain. Quarterfinalist in the Ateneo Peace Debate.",
         ]),
     ],
     "Experience": [
         ("PC Express", "Junior Software Engineer (Intern)", "October 2026 – Present", None, [
-            "- Build internal tools for several departments, including accounting parsers, a social media scheduler with spreadsheet imports and sales dashboards that separate missing reports from zero sales.",
-            "- Set up internal document search with Ollama and retrieval-augmented generation (RAG) on local hardware.",
-            "- Created an AI tool that reviews campaign materials and store photos, then drafts feedback for staff approval.",
-            "- Design and implement Shopify storefront features for mobile navigation, search filters and the PC builder. Prototyped product recommendations based on shopper budget and cart contents.",
+            "- Built accounting file parsers and a sales dashboard that flags missing reports before ranking branches.",
+            "- Created a social media scheduler that imports the marketing team’s spreadsheets and supports offline edits.",
+            "- Set up local document search with RAG and an AI tool that drafts feedback on store photos for staff review.",
+            "- Design and build the Shopify storefront’s mobile navigation, search filters and PC builder.",
         ]),
         ("NVIDIA Philippines", "Campus Ambassador", "October 2026 – Present", None, [
-            "- Develop local AI applications and adapt them to different use cases and a range of GeForce RTX GPUs.",
-            "- Lead talks, workshops and live demos on local AI, tailored to each audience’s technical background.",
+            "- Develop local AI applications for a range of GeForce RTX GPUs.",
+            "- Give live demos and lead workshops that teach students and developers to run models on their own PCs.",
         ]),
     ],
     "Selected Projects": [
         project("Khanpanion", "khanpanion", "2026", [
-            "- **Grand Champion**, Khan Academy Education Impact Challenge 2026, with a ₱200,000 team grand prize.",
-            "- Led the team, built a TypeScript engine that traces errors to missing skills and pitched it to the judges.",
+            "- **Grand Champion**, Khan Academy Education Impact Challenge (₱200,000 team prize).",
+            "- Led the team and pitched the app. Wrote a TypeScript engine that traces errors to missing skills.",
         ]),
         project("eGovMed", "egovmed", "2026", [
-            "- **Grand Champion**, eGov Hackathon PH 2026. Presented the live demo to the judges.",
-            "- Linked eight government services in React and Express for sign-in, symptom checks, booking and payment.",
+            "- **Grand Champion**, eGov Hackathon PH. Demonstrated all eight government integrations live.",
+            "- Connected sign-in, symptom assessment, booking and payment in one React and Express application.",
         ]),
         project("Tumbang Preso", "tumbang-preso", "2026", [
-            "- **Grand Champion**, Gear Up NCR Esports Game Dev Challenge 2026. Selected to represent NCR at nationals.",
-            "- Built a four-player game in five days with Godot and ENet, hosted it on Linux and presented it to the judges.",
-            "- Detected all 36 test contacts with host-side distance checks after collision callbacks missed 16.",
+            "- **Grand Champion**, Gear Up NCR Esports Game Dev Challenge. Selected to represent NCR at nationals.",
+            "- Built a four-player online game with Godot and ENet and presented it at the regional finals.",
+            "- Implemented throwing physics and computer-controlled opponents for single-player matches.",
         ]),
         project("Forecasting Bot", "forecasting-bot", "2026", [
-            "- **Ranked #1 in back-to-back months** in The Forecasters Challenge (₱50,000 monthly prize pool).",
+            "- **Ranked #1** in The Forecasters Challenge for **two consecutive months** (₱50,000 monthly prize pool).",
             "- Built and evaluated statistical models that produced 3,880 probability forecasts for NBA games.",
         ]),
         project("Knee MRI Reader", "knee-mri-reader", "2026", [
             "- Trained a PyTorch ensemble on 4,407 knee MRI studies and built a viewer to compare scores with reports.",
-            "- Achieved an out-of-fold macro AUC of 0.843 across 12 findings on 58 expert-labeled studies.",
+            "- Measured an out-of-fold macro AUC of 0.843 across 12 findings on 58 expert-labeled studies.",
+        ]),
+        project("GlycoSwarm AI", "glycoswarm-ai", "2026", [
+            "- Led an international team and defined the API for four AI agents analyzing the same lab report.",
         ]),
     ],
     "Technical Skills": [
-        ("Languages", "TypeScript, JavaScript, Python, SQL, C++, C, GDScript, Liquid"),
+        ("Languages", "Python, TypeScript, JavaScript, SQL, C++, C, GDScript, Liquid"),
         ("Web and Data", "React, Next.js, Node.js, Express, FastAPI, PostgreSQL, Redis, Shopify"),
         ("AI and Systems", "PyTorch, scikit-learn, ONNX, LangGraph, Ollama, Godot, Linux, Git"),
         ("Certifications", "AMD Multiagent Systems Deployment, CS50 Introduction to Computer Science"),
@@ -255,7 +258,7 @@ def main():
     parser.add_argument("--output", type=Path, default=ROOT / "artifacts" / "resume")
     parser.add_argument("--size", type=float, default=11)
     parser.add_argument("--line", type=float, default=14.2)
-    parser.add_argument("--gap", type=float, default=7)
+    parser.add_argument("--gap", type=float, default=5.5)
     args = parser.parse_args()
     out = args.output.resolve()
     out.mkdir(parents=True, exist_ok=True)

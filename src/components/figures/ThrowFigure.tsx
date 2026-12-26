@@ -2,35 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
-/* ===========================================================================
- * THROW A TSINELAS.
- *
- * The signature interaction of world 01, and it is not a toy version of the
- * game. It is the QUESTION the game's physics turns on, handed to the visitor:
- *
- *   Two ways to decide whether a slipper hit the can.
- *
- *   A · AREA OVERLAP     is the slipper inside the contact radius at any
- *                        physics TICK? This is what a trigger volume can see:
- *                        positions, sampled at a fixed rate.
- *   B · HOST DISTANCE    what was the closest approach over the whole swept
- *                        path? Continuous, and independent of the tick.
- *
- * They agree on a slow throw. They stop agreeing when the step between two
- * ticks gets long relative to the contact radius, which is exactly what a hard
- * throw does. The visitor throws a few times and builds their own version of
- * the probe table that made him stop trusting the engine's callbacks.
- *
- * ⚠ What is honest about this and what is not: the two TESTS are the real
- * pair, and the counts quoted in the prose (36 staged, 20 fired) are his
- * measured ones. This canvas is not a simulation of Godot and does not claim
- * to reproduce which specific cases failed. It demonstrates the mechanism.
- *
- * Everything is drawn in Canvas 2D. No 3D renderer: the argument is about
- * distance between two points on a flat court, which is a 2D argument, and a
- * WebGL scene would cost more than the whole rest of the page to make a claim
- * it cannot make any better.
- * ======================================================================== */
+// Demonstrate the difference between point samples and swept segments on the same throw.
 
 /* ---- court geometry, in metres ------------------------------------------ */
 const COURT_W = 12;
@@ -72,7 +44,7 @@ export default function ThrowFigure({
 
   const [hz, setHz] = useState<number>(30);
   const [aim, setAim] = useState(-90); // degrees, -90 is straight up the court
-  const [power, setPower] = useState(0.62); // 0..1
+  const [power, setPower] = useState(0.8); // 0..1
   const [verdict, setVerdict] = useState<Verdict | null>(null);
   const [tally, setTally] = useState<Tally>({
     throws: 0,
@@ -103,20 +75,19 @@ export default function ThrowFigure({
     resolved: null,
   });
 
-  /* Mirrors of the three controls, written in effects rather than during
-   * render: the rAF loop needs their current values but must not be a
-   * dependency of them, and React Compiler's lint rejects a ref written while
-   * rendering. One frame of lag on an aim line is not observable. */
+  const repaint = useRef<(() => void) | null>(null);
   const aimRef = useRef(aim);
   const powerRef = useRef(power);
   const hzRef = useRef(hz);
-  const dragRef = useRef<{ active: boolean } | null>(null);
+  const dragRef = useRef<{ start: Sample; pointer: number } | null>(null);
 
   useEffect(() => {
     aimRef.current = aim;
+    repaint.current?.();
   }, [aim]);
   useEffect(() => {
     powerRef.current = power;
+    repaint.current?.();
   }, [power]);
   useEffect(() => {
     hzRef.current = hz;
@@ -156,8 +127,7 @@ export default function ThrowFigure({
       vel.x *= decay;
       vel.y *= decay;
 
-      // B · the host's test: closest approach over the SWEPT SEGMENT, not at
-      // its endpoints. This is the number the game actually resolves on.
+      // Test the whole segment between samples.
       closest = Math.min(closest, segmentDistance(prev, pos, LATA));
 
       s.samples.push({ ...pos });
@@ -190,6 +160,7 @@ export default function ThrowFigure({
       hostFired,
       restedInBox,
     };
+    repaint.current?.();
   }, []);
 
   /* ---- render loop ----------------------------------------------------- */
@@ -231,6 +202,7 @@ export default function ThrowFigure({
       ox = (w - COURT_W * scale) / 2;
       oy = (h - COURT_H * scale) / 2;
       palette = readPalette(canvas);
+      repaint.current?.();
     };
 
     const ro = new ResizeObserver(resize);
@@ -250,6 +222,7 @@ export default function ThrowFigure({
     let last = performance.now();
 
     const draw = (now: number) => {
+      raf = 0;
       const dtReal = Math.min((now - last) / 1000, 0.05);
       last = now;
 
@@ -410,6 +383,7 @@ export default function ThrowFigure({
       }
 
       /* --- the slipper in flight --- */
+      const wasFlying = s.flying;
       if (s.flying) {
         s.t += reduced ? 999 : dtReal;
         const idx = Math.floor(s.t / s.dt);
@@ -439,11 +413,15 @@ export default function ThrowFigure({
         drawSlipper(ctx, X(rest.x), Y(rest.y), scale, s.spin, ink);
       }
 
-      raf = requestAnimationFrame(draw);
+      // Render one last frame with the can and slipper at rest.
+      if (wasFlying) raf = requestAnimationFrame(draw);
     };
-
-    raf = requestAnimationFrame(draw);
+    repaint.current = () => {
+      if (!raf) raf = requestAnimationFrame(draw);
+    };
+    repaint.current();
     return () => {
+      repaint.current = null;
       cancelAnimationFrame(raf);
       ro.disconnect();
     };
@@ -467,35 +445,39 @@ export default function ThrowFigure({
 
     const update = (e: PointerEvent) => {
       const p = toCourt(e);
-      // Pull BACK from the thrower to aim forward, like a slingshot.
-      const dx = THROWER.x - p.x;
-      const dy = THROWER.y - p.y;
+      const drag = dragRef.current;
+      if (!drag || drag.pointer !== e.pointerId) return;
+      const dx = drag.start.x - p.x;
+      const dy = Math.min(0, drag.start.y - p.y);
       const dist = Math.hypot(dx, dy);
       if (dist < 0.15) return;
-      setAim((Math.atan2(dy, dx) * 180) / Math.PI);
-      setPower(Math.min(1, dist / 4.2));
+      aimRef.current = clamp((Math.atan2(dy, dx) * 180) / Math.PI, -170, -10);
+      powerRef.current = Math.min(1, dist / 4.2);
+      setAim(aimRef.current);
+      setPower(powerRef.current);
     };
 
     const down = (e: PointerEvent) => {
-      if (sim.current.flying) return;
-      dragRef.current = { active: true };
+      if (sim.current.flying || !e.isPrimary || e.button !== 0) return;
+      dragRef.current = { start: toCourt(e), pointer: e.pointerId };
       wrap.setPointerCapture(e.pointerId);
       update(e);
     };
     const move = (e: PointerEvent) => {
-      if (!dragRef.current?.active) return;
+      if (dragRef.current?.pointer !== e.pointerId) return;
       e.preventDefault();
       update(e);
     };
     const up = (e: PointerEvent) => {
-      if (!dragRef.current?.active) return;
+      if (dragRef.current?.pointer !== e.pointerId) return;
+      if (e.type === "pointerup") update(e);
       dragRef.current = null;
       try {
         wrap.releasePointerCapture(e.pointerId);
       } catch {
         /* the pointer may already be gone */
       }
-      launch();
+      if (e.type === "pointerup") launch();
     };
 
     wrap.addEventListener("pointerdown", down);
@@ -533,12 +515,12 @@ export default function ThrowFigure({
   const disagreed = verdict && verdict.areaFired !== verdict.hostFired;
 
   return (
-    <div className="border-rule bg-ground-2 border">
+    <div className="throw-demo border-rule bg-ground-2 border">
       <div
         ref={wrapRef}
         tabIndex={0}
         role="application"
-        aria-label="Throwing range. Drag back from the thrower and release to throw a slipper at the can. Arrow keys aim and set power, Enter throws."
+        aria-label="Throwing range. Drag back anywhere on the court and release to throw a slipper at the can. Arrow keys aim and set power, Enter throws."
         onKeyDown={onKeyDown}
         className="m-asphalt relative w-full cursor-crosshair touch-none select-none"
         style={{ aspectRatio: compact ? "12 / 8" : "12 / 9" }}
@@ -546,21 +528,21 @@ export default function ThrowFigure({
         <canvas ref={canvasRef} className="absolute inset-0" />
         {!verdict ? (
           <p className="u-meta text-ink-3 pointer-events-none absolute inset-x-0 bottom-3 text-center">
-            Drag back and let go
+            Pull back to aim
           </p>
         ) : null}
       </div>
 
       {/* Readouts live in the DOM rather than on the canvas: they are text, so
           they should be selectable, translatable and reachable by a reader. */}
-      <div className="border-rule grid grid-cols-2 gap-px border-t sm:grid-cols-4">
+      <div className="throw-data border-rule grid grid-cols-2 gap-px border-t">
         <Verd
-          label="A · Area overlap"
-          sub={verdict ? `sampled at ${verdict.hz} Hz` : "trigger volume"}
+          label="Check samples"
+          sub={verdict ? `sampled at ${verdict.hz} Hz` : "point by point"}
           state={verdict ? (verdict.areaFired ? "fired" : "missed") : "waiting"}
         />
         <Verd
-          label="B · Host distance"
+          label="Check path"
           sub={
             verdict
               ? `closest ${verdict.closest.toFixed(2)} m`
@@ -569,25 +551,25 @@ export default function ThrowFigure({
           state={verdict ? (verdict.hostFired ? "fired" : "missed") : "waiting"}
         />
         <Readout
-          label="Step between ticks"
+          label="Step length"
           value={verdict ? `${verdict.step.toFixed(2)} m` : "—"}
           note={`contact window ${(CONTACT_R * 2).toFixed(2)} m`}
         />
         <Readout
-          label="Your probe"
+          label="Sample hits"
           value={tally.throws ? `${tally.area}/${tally.throws}` : "0/0"}
           note={
             tally.disagree
               ? `${tally.disagree} disagreement${tally.disagree === 1 ? "" : "s"}`
-              : "area fired / thrown"
+              : "hits / throws"
           }
         />
       </div>
 
-      <div className="border-rule flex flex-wrap items-center gap-x-6 gap-y-3 border-t px-4 py-3">
+      <div className="throw-controls border-rule flex flex-wrap items-center gap-3 border-t px-4 py-3">
         <fieldset className="flex items-center gap-3">
           <legend className="sr-only">Physics tick rate</legend>
-          <span className="u-meta text-ink-3">Physics tick</span>
+          <span className="u-meta text-ink-3">Rate</span>
           <div className="border-rule flex border">
             {HZ_CHOICES.map((c) => (
               <button
@@ -616,20 +598,20 @@ export default function ThrowFigure({
         </button>
 
         <p
-          aria-live="polite"
+          role="status"
           className="u-meta text-ink-3 min-h-[1.2em] flex-1 tracking-[0.04em] normal-case"
         >
           {!verdict
-            ? "Two contact tests run on every throw."
+            ? "Compare both checks on the same throw."
             : disagreed
               ? verdict.areaFired
-                ? "The trigger fired and the swept path never came inside the radius."
-                : "The swept path passed inside the radius and the trigger never fired. That is the sixteen."
+                ? "The sample registered a hit. The path check missed."
+                : "The full path hit the can. The samples missed it."
               : verdict.hostFired
                 ? verdict.restedInBox
-                  ? "Both agree. Your tsinelas is inside the box now, which is the part that gets you tagged."
-                  : "Both agree."
-                : "Both agree: a miss."}
+                  ? "Both checks detected a hit. The slipper landed inside the box."
+                  : "Both checks detected a hit."
+                : "Both checks missed the can."}
         </p>
       </div>
     </div>
@@ -661,7 +643,7 @@ function Verd({
                 : "var(--w-ink-3)",
         }}
       >
-        {state === "waiting" ? "—" : state === "fired" ? "FIRED" : "MISSED"}
+        {state === "waiting" ? "—" : state === "fired" ? "HIT" : "MISS"}
       </div>
       <div className="u-meta text-ink-3 mt-1 tracking-[0.04em] normal-case opacity-70">
         {sub}

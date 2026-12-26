@@ -48,60 +48,45 @@ export const khanpanion: Project = {
   sections: [
     {
       n: "01",
-      heading: "How the app chooses the next lesson",
+      heading: "Choosing the next question",
       blocks: [
         {
-          kind: "lead",
-          text: "The routing engine, called BACKTRACK in the app, turns a wrong answer into a specific next step.",
+          kind: "p",
+          text: "I wrote the routing rules in TypeScript. Each topic has a sequence of smaller skills. If a student finds the right factors but reverses the signs of the roots, the engine checks whether they can set one factor to zero.",
         },
         {
           kind: "p",
-          text: "Each topic is a short path of skills. To solve a quadratic, a student has to find the factors, set each one to zero and then write the solutions. If the final answer contains the right factors with the wrong signs, the engine checks the zero step first. It explains that step if the student needs it, then returns to a new version of the original problem.",
-        },
-        {
-          kind: "p",
-          text: "I wrote the routing as deterministic TypeScript, with no language model involved while a student is working. The same answers always lead to the same path, so I can test the rules and explain why the app chose a lesson.",
-        },
-        {
-          kind: "decision",
-          situation: "A student answers correctly after seeing a hint.",
-          constraint:
-            "The answer could have come from the hint. Repeating a problem the student has already seen wouldn’t settle the question.",
-          decision:
-            "Record assisted attempts separately, generate new problems and require two unassisted answers before the skill counts as learned.",
+          text: "The same answer history produces the same next step. That makes it possible to test the sequence from an initial mistake through a lesson and back to independent practice.",
         },
       ],
     },
     {
       n: "02",
-      heading: "Saving progress on the device",
+      heading: "Saving a timed exam",
       blocks: [
         {
           kind: "p",
-          text: "Answers save immediately. During a mock exam, the elapsed time also saves every eight seconds and whenever the page is hidden, so an accidentally closed tab costs very little. Pauses and section breaks don’t count. A student who runs out of time can keep answering, and the results show how far over they went.",
+          text: "The browser saves each answer immediately. It also saves elapsed time every eight seconds and whenever the page is hidden. A student can finish after the deadline and see how far over time they went.",
         },
         {
           kind: "ledger",
           rows: [
             {
-              key: "Practice session",
-              value:
-                "The current phase: check, feedback, lesson, pause or return.",
+              key: "Practice",
+              value: "Current question, feedback and lesson progress",
             },
             {
               key: "Mock exam",
-              value:
-                "Saved answers, current question, active time and whether the answer key is visible.",
+              value: "Answers, active time and the current question",
             },
             {
               key: "Study plan",
-              value:
-                "A weekly calendar built from the student’s goal and routine, with editable sessions and .ics export.",
+              value: "Editable weekly sessions with calendar export",
             },
             {
               key: "Learning record",
               value:
-                "Independent answers, assisted answers, opened lessons and self-reported recall, each stored separately.",
+                "Assisted attempts, independent answers and self-reported recall",
             },
           ],
         },
@@ -109,29 +94,21 @@ export const khanpanion: Project = {
     },
     {
       n: "03",
-      heading: "Keeping the app simple to deliver",
+      heading: "Generating and checking answers",
       blocks: [
         {
           kind: "p",
-          text: "Khanpanion combines topic review, generated practice, timed mock exams, recall cards and first-year college preparation, with lessons matched to Khan Academy’s Philippine curriculum. Question generation and answer checking live in their own modules, so every screen follows the same rules.",
-        },
-        {
-          kind: "p",
-          text: "The study app is a static Next.js export on Vercel. It needs no account, and learning records stay on the student’s device. Loading the site and watching Khan Academy lessons still takes an internet connection. Optional study groups run on a separate backend.",
-        },
-        {
-          kind: "p",
-          text: "Automated tests recompute the generated math and science answers, follow the routing from phase to phase and confirm that a question the student has already seen doesn’t count as a new one. Browser tests cover phone and desktop screens.",
+          text: "Shared modules generate questions and check answers across practice sessions and mock exams. Automated tests recalculate math and science answers and check that a previously shown question can’t count as a fresh attempt.",
         },
       ],
     },
     {
       n: "04",
-      heading: "The school program we proposed",
+      heading: "What stays on the device",
       blocks: [
         {
           kind: "p",
-          text: "Our competition entry also included a plan for schools, with facilitator-led sessions, Khan Academy classes and an evaluation of whether students improve. I won’t claim learning gains until that evaluation is done.",
+          text: "I published the study app as a static Next.js site. Students can start without an account. The browser stores their progress, and optional study groups use a separate backend. Loading the site and watching Khan Academy lessons requires a connection.",
         },
       ],
     },
