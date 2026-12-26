@@ -19,8 +19,8 @@ export const stories: Record<
       alt: "A practice session with the prerequisite route beside the question.",
     },
     {
-      title: "What counts as progress?",
-      body: "Getting an answer right after a hint says less than getting it right alone, so I record the two separately. After a lesson, a student has to solve two new problems without help before the app counts the skill as learned.",
+      title: "Finding the right lesson",
+      body: "A student can struggle with ratios because they missed something earlier, like equivalent fractions. I linked each skill to its prerequisites so Khanpanion can suggest a Khan Academy lesson for the step that needs work.",
       image: "/work/khanpanion/lesson.jpg",
       width: 1265,
       height: 712,
@@ -73,8 +73,8 @@ export const stories: Record<
   ],
   "knee-mri-reader": [
     {
-      title: "Getting the views in order",
-      body: "Hospitals name and order their scans differently. I used the orientation data stored in each DICOM file to sort the images by anatomical plane, so the model reads the same six types of view in the same order across 4,407 studies.",
+      title: "Six views in the same order",
+      body: "The plane tells me which way the scan faces. I also check the scan type and fat suppression, order the slices and mirror right knees. The same model input then means the same view across 4,407 studies.",
       image: "/work/knee-mri/viewer.webp",
       width: 2016,
       height: 1281,
@@ -91,8 +91,8 @@ export const stories: Record<
   ],
   "heart-disease-prediction": [
     {
-      title: "Following one prediction",
-      body: "Choose a patient record and change a value, such as maximum heart rate. The chart shows how far each input pushes the score up or down. Once you edit a record, the app labels it as hypothetical. The calculation runs in your browser.",
+      title: "From a score to its inputs",
+      body: "I split the model’s log-odds into 13 contributions. In the full simulator, selecting a bar takes you to its input. Editing a value recalculates the score in your browser and marks the record as hypothetical.",
       image: "/work/heart/simulator.webp",
       width: 1994,
       height: 1277,

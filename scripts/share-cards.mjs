@@ -67,10 +67,10 @@ try {
   };
   await load("/work");
   const projects = await p
-    .locator(".catalog a.cover")
+    .locator(".catalog .cover")
     .evaluateAll((nodes) =>
       nodes.map((n) => [
-        n.getAttribute("href").split("/").pop(),
+        n.querySelector("h2 a").getAttribute("href").split("/").pop(),
         n.querySelector("h2").innerText.trim(),
         n.querySelector("p").innerText,
         n.classList[1],

@@ -124,9 +124,14 @@ export default function Home() {
               Hackathon PH, I presented a patient’s visit from sign-in to
               payment.
             </p>
-            <Link className="ml-more" href="/about">
-              More about me <Arrow icon="right" />
-            </Link>
+            <div className="ml-links">
+              <Link className="ml-more" href="/about">
+                More about me <Arrow icon="right" />
+              </Link>
+              <Link className="ml-more" href="/about#speaking">
+                Talks and workshops <Arrow icon="right" />
+              </Link>
+            </div>
           </div>
         </section>
       </main>

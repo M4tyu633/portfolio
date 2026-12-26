@@ -1,3 +1,6 @@
+import KhanLesson from "@/components/experiments/KhanLesson";
+import PlaneFinder from "@/components/experiments/PlaneFinder";
+import ScoreCurve from "@/components/experiments/ScoreCurve";
 import { pageMetadata } from "@/content/metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -72,6 +75,9 @@ export default async function ProjectPage({
 
       <main id="main" className="flex-1">
         <ProjectHero project={project} />
+        {slug === "khanpanion" && <KhanLesson />}
+        {slug === "knee-mri-reader" && <PlaneFinder />}
+        {slug === "heart-disease-prediction" && <ScoreCurve />}
         <Story project={project} notes />
         <div className="ml-wrap">
           <Colophon project={project} related={related} />

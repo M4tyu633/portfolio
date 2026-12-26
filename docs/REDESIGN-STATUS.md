@@ -1,3 +1,16 @@
+# Interactive engineering examples, December 26, 2026
+
+The Work covers now have separate links to the case study and its interactive example. Home links to the three championship examples. Each project retains its primary demo and ends with a seven-project navigation line that collapses on phones. The earlier story sections still have their original links.
+
+- Khanpanion, eGovMed, CHIP-8, Knee MRI Reader and CardioSense use #experiment. GlycoSwarm uses #s01 and Tumbang Preso uses #s03.
+- The math exercise separates hints from independent answers. The booking ticket simulates an SMS outage. The CHIP-8 exercise applies XOR to a seven-byte sprite. GlycoSwarm illustrates independent primary and backup failures. These examples run entirely in the browser.
+- Knee MRI Reader applies the reader’s direction-vector calculation to simulated angles with reference images. CardioSense uses the original regression coefficients with all other inputs held fixed. For a model update, recalculate both logits and the standardized heart rate coefficient in ScoreCurve.tsx. Check records 1 and 5 against the CardioSense inference function at 80 through 205 bpm.
+- The separate apps, game, résumé and original project assets are unchanged. Use node scripts/check-examples.mjs http://127.0.0.1:3826 against a running production preview for the desktop keyboard and mobile entry paths.
+
+Local verification before release covered the production build, lint, all 15 pages across 17 widths from 320 to 1920 px, 86 distinct internal destinations, 789 Chromium checks and the 180 desktop and 189 phone checks in WebKit. All 252 plotted probabilities matched the model at display precision. Automated WCAG 2.0 and 2.1 A and AA checks reported no violations in the 30 page and viewport combinations tested. A manual screen reader review is still open.
+
+---
+
 # Hiring review, December 26, 2026
 
 This pass keeps the Manila skyline and individual project scenes. The home page links to all three wins and to the practice, service and collision examples. Work explains the purpose of each project. Experience uses two fictional branch reports in a local illustration. It reads no company data. About replaces the repeated timeline with speaking topics and keeps AMD AI Academy separate from other training. Awards remain grouped by type.

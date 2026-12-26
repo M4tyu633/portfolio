@@ -9,6 +9,7 @@ export type Scene = {
   action: string;
   facts: string[];
   introLink: string;
+  example: string;
 };
 export const scenes: Record<string, Scene> = {
   khanpanion: {
@@ -26,7 +27,8 @@ export const scenes: Record<string, Scene> = {
       "Next.js and TypeScript",
       "₱200,000 grand prize",
     ],
-    introLink: "#s01",
+    introLink: "#experiment",
+    example: "Try a problem",
   },
   egovmed: {
     name: "eGovMed",
@@ -43,7 +45,8 @@ export const scenes: Record<string, Scene> = {
       "React and Express",
       "8 government services",
     ],
-    introLink: "#s01",
+    introLink: "#experiment",
+    example: "Test a booking",
   },
   "tumbang-preso": {
     name: "Tumbang Preso",
@@ -56,7 +59,8 @@ export const scenes: Record<string, Scene> = {
       "The Filipino street game, rebuilt for four players online. I made it alone in five days, from the slipper physics to the multiplayer servers.",
     action: "Watch gameplay",
     facts: ["Sole developer", "Godot and ENet", "Built in five days"],
-    introLink: "#m01",
+    introLink: "#s03",
+    example: "Compare hits",
   },
   "chip-8-emulator": {
     name: "CHIP-8",
@@ -69,7 +73,8 @@ export const scenes: Record<string, Scene> = {
       "I wrote the interpreter in C++ and compiled it to WebAssembly. Play a game, freeze it and step through the instructions that drew the screen.",
     action: "Run the emulator",
     facts: ["35 instructions", "106 assertions", "6 original ROMs"],
-    introLink: "#machine",
+    introLink: "#experiment",
+    example: "Draw pixels",
   },
   "glycoswarm-ai": {
     name: "GlycoSwarm AI",
@@ -83,6 +88,7 @@ export const scenes: Record<string, Scene> = {
     action: "Explore a sample case",
     facts: ["LangGraph", "FastAPI", "Next.js"],
     introLink: "#s01",
+    example: "Switch models",
   },
   "knee-mri-reader": {
     name: "Knee MRI Reader",
@@ -95,7 +101,8 @@ export const scenes: Record<string, Scene> = {
       "I trained a model that scores 12 findings from six MRI views, then built a viewer for comparing those scores with the original radiology reports.",
     action: "Open the viewer",
     facts: ["4,407 studies", "12 findings", "0.843 out-of-fold macro AUC"],
-    introLink: "#s01",
+    introLink: "#experiment",
+    example: "Tilt a scan",
   },
   "heart-disease-prediction": {
     name: "CardioSense",
@@ -108,6 +115,7 @@ export const scenes: Record<string, Scene> = {
       "I compared three models on 920 patient records from four hospitals. The browser version shows how much each measurement moves the score.",
     action: "Try the model",
     facts: ["920 UCI records", "4 hospitals", "3 models compared"],
-    introLink: "#s01",
+    introLink: "#experiment",
+    example: "Test the score",
   },
 };

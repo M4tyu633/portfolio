@@ -1,3 +1,4 @@
+import BookingDemo from "@/components/experiments/BookingDemo";
 import { pageMetadata } from "@/content/metadata";
 import ProjectHero from "@/components/work/ProjectHero";
 import type { Metadata } from "next";
@@ -10,7 +11,6 @@ import PhotoStrip from "@/components/media/PhotoStrip";
 import PatientSystem from "@/components/work/PatientSystem";
 import { projectLinks } from "@/components/work/ProjectLinkRail";
 import { egovmed } from "@/content/projects/egovmed";
-import { patientStages } from "@/content/worlds";
 export const metadata: Metadata = pageMetadata(
   "/work/egovmed",
   "eGovMed",
@@ -27,6 +27,7 @@ export default function EgovPage() {
       <Nav tick={{ n: "02", title: "eGovMed" }} />
       <main id="main">
         <ProjectHero project={egovmed} />
+        <BookingDemo />
         <PatientSystem />
         <section className="egov-principle" id="s02">
           <span>Eight service integrations</span>
@@ -44,26 +45,6 @@ export default function EgovPage() {
               still set to sample data.
             </p>
           </div>
-        </section>
-
-        <section className="egov-boundaries" aria-labelledby="boundaries">
-          <div className="egov-boundaries-head">
-            <h2 id="boundaries">When things go wrong</h2>
-            <p>
-              I decided in advance what each step should do when a service fails
-              or a request can’t be trusted.
-            </p>
-          </div>
-          <ol data-seq="rows">
-            {patientStages.map((s) => (
-              <li key={s.name}>
-                <span className="u-meta eb-stage">{s.name}</span>
-                <span className="eb-fail">{s.failure}</span>
-                <span className="eb-out">{s.outcome}</span>
-                <code>{s.path}</code>
-              </li>
-            ))}
-          </ol>
         </section>
 
         <section aria-labelledby="egov-room" className="egov-photos">

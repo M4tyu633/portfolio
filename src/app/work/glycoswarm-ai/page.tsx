@@ -27,13 +27,13 @@ export default function GlycoPage() {
         </SwarmSystem>
         <Story project={glycoswarm} />
         <section className="glyco-serving">
-          <h2>What happens if a model goes offline?</h2>
+          <h2>Where the models ran</h2>
           <div>
             <p>
-              The hackathon version ran Gemma 4 26B on an AMD MI300X through
-              Ollama. If that server didn’t respond, the call went to GLM 5.2 on
-              Fireworks. If both failed, that specialist returned no result and
-              the others kept going.
+              I ran Gemma 4 26B on an AMD MI300X through Ollama at the
+              hackathon. When a request failed, the workflow could send it to
+              GLM 5.2 on Fireworks. Each specialist kept the code behind its
+              calculation.
             </p>
             <p>
               The team worked across several time zones, and I also contributed

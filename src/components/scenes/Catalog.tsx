@@ -40,9 +40,7 @@ export default function Catalog({ art }: { art: Record<string, ReactNode> }) {
       </span>
       <div className={active === "All" ? "catalog" : "catalog filtered"}>
         {projects.map(([slug, item]) => (
-          <Link
-            href={`/work/${slug}`}
-            prefetch={false}
+          <article
             key={slug}
             hidden={active !== "All" && active !== item.filter}
             className={`cover ${item.theme}`}
@@ -59,11 +57,21 @@ export default function Catalog({ art }: { art: Record<string, ReactNode> }) {
               <div className="tag">{item.subject}</div>
             )}
             <h2>
-              {item.name}
-              <Arrow />
+              <Link href={"/work/" + slug} prefetch={false}>
+                {item.name}
+                <Arrow />
+              </Link>
             </h2>
             <p className="cover-purpose">{item.preview}</p>
-          </Link>
+            <Link
+              className="cover-demo"
+              href={"/work/" + slug + item.introLink}
+              prefetch={false}
+            >
+              {item.example}
+              <Arrow icon="right" />
+            </Link>
+          </article>
         ))}
       </div>
     </>

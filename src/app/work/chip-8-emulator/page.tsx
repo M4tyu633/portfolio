@@ -1,3 +1,4 @@
+import SpriteLab from "@/components/experiments/SpriteLab";
 import { pageMetadata } from "@/content/metadata";
 import ProjectHero from "@/components/work/ProjectHero";
 import type { Metadata } from "next";
@@ -21,6 +22,7 @@ export default function Chip8Page() {
       <Nav tick={{ n: "04", title: "CHIP-8" }} />
       <main id="main">
         <ProjectHero project={chip8} />
+        <SpriteLab />
         <div className="mx-auto max-w-[88rem] px-5 sm:px-8">
           <div id="machine" className="scroll-mt-20">
             <MachineFigure />

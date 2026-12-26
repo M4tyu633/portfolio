@@ -16,6 +16,8 @@
 @import "./css/manila.css";
 @import "./css/exhibits.css";
 @import "./css/portfolio.css";
+@import "./css/experiments.css";
+@import "./css/reading.css";
 
 /* Shared gallery tokens. Each project world overrides its own palette.
    Current art direction: docs/RESEARCH-AND-ART-DIRECTION.md. */

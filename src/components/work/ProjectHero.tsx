@@ -87,8 +87,7 @@ export default function ProjectHero({ project }: { project: Project }) {
                 </a>
               )}
               <a className="inside" href={data.introLink}>
-                {data.theme === "chip" ? "Debug it here" : "Case study"}{" "}
-                <Arrow icon="down" />
+                {data.example} <Arrow icon="down" />
               </a>
             </div>
           </div>

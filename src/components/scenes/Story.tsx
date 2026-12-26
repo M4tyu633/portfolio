@@ -1,5 +1,5 @@
 import { PracticeSteps, ProjectImage } from "./SceneControls";
-import Link from "next/link";
+export { default as ProjectExit } from "./ProjectLine";
 import type { Project } from "@/content/types";
 import { scenes } from "@/content/scenes";
 import { stories } from "@/content/stories";
@@ -73,22 +73,5 @@ export default function Story({
         </div>
       </div>
     </div>
-  );
-}
-
-export function ProjectExit({ slug }: { slug: string }) {
-  const keys = Object.keys(scenes);
-  const next = keys[(keys.indexOf(slug) + 1) % keys.length];
-  return (
-    <nav className="exhibit" aria-label="More projects">
-      <div className={`world ${scenes[slug].theme}`}>
-        <div className="shell exits">
-          <Link href="/work">← All projects</Link>
-          <Link href={`/work/${next}`} prefetch={false}>
-            Next <strong>{scenes[next].name}</strong> <Arrow icon="right" />
-          </Link>
-        </div>
-      </div>
-    </nav>
   );
 }

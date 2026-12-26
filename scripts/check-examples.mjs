@@ -1,0 +1,108 @@
+// Usage: node scripts/check-examples.mjs http://127.0.0.1:3826
+import { chromium, expect } from "@playwright/test";
+
+const baseURL = process.argv[2] ?? "http://127.0.0.1:3826";
+const checks = {
+  async khanpanion(panel) {
+    await panel.getByRole("button", { name: "Show hint" }).click();
+    await panel.getByRole("button", { name: /^−/ }).click();
+    await expect(panel).toContainText("0 of 2");
+    await panel.getByRole("button", { name: /Next problem/ }).click();
+    await panel.getByRole("button", { name: /^−/ }).click();
+    await expect(panel).toContainText("1 of 2");
+  },
+  async egovmed(panel) {
+    await panel.getByLabel("Offline").check();
+    await panel.getByRole("button", { name: /Book a sample/ }).click();
+    await expect(panel).toContainText("Delivery failed");
+    await expect(panel).toContainText("Booked");
+    await panel.getByLabel("Working").check();
+    await expect(panel).toContainText("Sent");
+    await expect(panel).toContainText("Booked");
+  },
+  async "tumbang-preso"(panel) {
+    const hits = panel.locator('[data-hit="true"]');
+    await expect(hits).toHaveCount(20);
+    await panel.getByRole("radio", { name: "Host distance" }).check();
+    await expect(hits).toHaveCount(36);
+  },
+  async "chip-8-emulator"(panel) {
+    await panel.getByRole("slider").press("Home");
+    const lit = panel.locator('[data-lit="true"]');
+    await expect(lit).toHaveCount(0);
+    await expect(panel).toContainText("VF = 1");
+    await panel.getByRole("button", { name: "Draw again" }).click();
+    await expect(lit).toHaveCount(30);
+    await expect(panel).toContainText("VF = 0");
+  },
+  async "glycoswarm-ai"(panel) {
+    const switches = panel.getByRole("switch");
+    await switches.first().press("Space");
+    await expect(panel.getByRole("status")).toContainText("GLM");
+    await switches.last().press("Space");
+    await expect(panel.getByRole("status")).toContainText("No result");
+    await panel.getByRole("button", { name: "Restore all models" }).click();
+    await expect(switches.first()).toBeChecked();
+  },
+  async "knee-mri-reader"(panel) {
+    await panel.getByRole("button", { name: "Axial" }).click();
+    const plane = panel.locator(".orientation-details strong");
+    await expect(plane).toHaveText("Axial");
+    await panel.getByRole("slider").press("End");
+    await expect(plane).toHaveText("Sagittal");
+  },
+  async "heart-disease-prediction"(panel) {
+    const probability = panel.locator(".curve-readout strong");
+    await expect(probability).toHaveText("53.7%");
+    await panel.getByRole("slider").press("Home");
+    await expect(probability).toHaveText("74.0%");
+    await panel.getByRole("button", { name: "Restore original" }).click();
+    await expect(probability).toHaveText("53.7%");
+  },
+};
+
+const browser = await chromium.launch();
+try {
+  const page = await browser.newPage({
+    baseURL,
+    hasTouch: true,
+    reducedMotion: "reduce",
+  });
+  page.setDefaultTimeout(10_000);
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: width > 700 ? 900 : 844 });
+    for (const [slug, check] of Object.entries(checks)) {
+      // Exercise the two entry points, including the tap target inside each cover.
+      const path = "/work/" + slug;
+      await page.goto(width === 390 ? "/work" : path);
+      const link =
+        width === 390
+          ? page.locator('.cover-demo[href^="' + path + '#"]')
+          : page.locator(".inside");
+      if (width === 390) await link.tap();
+      else await link.press("Enter");
+      const id =
+        slug === "tumbang-preso"
+          ? "#s03"
+          : slug === "glycoswarm-ai"
+            ? "#s01"
+            : "#experiment";
+      await page.waitForURL(path + id);
+      const panel = page.locator(id);
+      await expect(panel).toBeInViewport();
+      await check(panel);
+      await expect(
+        page.getByRole("navigation", { name: "More projects" }),
+      ).toBeVisible();
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+      ).toBeLessThanOrEqual(width);
+      console.log(width, slug, "passed");
+    }
+  }
+  expect(errors).toEqual([]);
+} finally {
+  await browser.close();
+}

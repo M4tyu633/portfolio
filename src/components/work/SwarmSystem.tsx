@@ -24,99 +24,183 @@ export function BranchLinks() {
 
 export default function SwarmSystem({ children }: { children: ReactNode }) {
   const [focus, setFocus] = useState(0);
-  const [offline, setOffline] = useState(false);
+  // A bit set here represents an unavailable call for this agent only.
+  const [faults, setFaults] = useState(() => specialistContracts.map(() => 0));
+  const route = (bits: number) =>
+    bits & 1 ? (bits & 2 ? "Missing" : "Backup") : "Primary";
+  const active = route(faults[focus]);
+  const count = faults.filter((x) => route(x) !== "Missing").length;
   const agent = specialistContracts[focus];
-  function choose(index: number) {
-    setFocus(index);
-    setOffline(false);
-  }
   return (
-    <SelectBranch.Provider value={choose}>
+    <SelectBranch.Provider value={setFocus}>
       {children}
       <section
-        tabIndex={-1}
-        className="swarm-system"
+        className="experiment routing"
         id="s01"
-        aria-label="GlycoSwarm specialist explorer"
+        tabIndex={-1}
+        aria-labelledby="routing-title"
       >
-        <div className="swarm-input">
-          <p className="world-kicker">Specialist inputs</p>
-          <h2>{agent.name}</h2>
-          <p>
-            The only values this specialist receives from the patient record.
-          </p>
-          <ul>
-            {agent.inputs.map((input, i) => (
-              <li key={input}>
-                <span>{input}</span>
-                <code>{agent.fields[i]}</code>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className="swarm-agents" aria-label="Select a specialist">
-          {specialistContracts.map((s, i) => (
-            <button
-              key={s.id}
-              onClick={() => choose(i)}
-              aria-pressed={focus === i}
-              style={{ "--agent-colour": s.colour } as React.CSSProperties}
-            >
-              <span aria-hidden>0{i + 1}</span>
-              <strong>{s.name}</strong>
-              <span>{focus === i ? "Selected" : "Show inputs"}</span>
-            </button>
-          ))}
-        </div>
-        <div className="swarm-contract" aria-live="polite">
-          <p className="world-kicker">{agent.name} → synthesis</p>
-          <h3>{offline ? "No result available" : "What the agent returns"}</h3>
-          <p>{agent.responsibility}</p>
-          <div className="contract-fields">
-            {(offline
-              ? [
-                  "risk_score · empty",
-                  "flag · empty",
-                  "reasoning · why it’s unavailable",
-                ]
-              : [
-                  "risk_score · result of the calculation",
-                  "flag · set from the score",
-                  "reasoning · values and cutoffs used",
-                  "thresholds_used · each cutoff by name",
-                ]
-            ).map((x) => (
-              <p key={x}>{x}</p>
-            ))}
-          </div>
-          <button
-            className="world-button"
-            onClick={() => setOffline(!offline)}
-            aria-pressed={offline}
-          >
-            {offline
-              ? "Bring the models back"
-              : "What if both models are down?"}
-          </button>
-        </div>
-        <div className="swarm-synthesis">
-          <span aria-hidden>↓</span>
-          <div>
-            <h3>Combining the results</h3>
+        <div className="routing-inner">
+          <div className="routing-lead">
+            <h2 id="routing-title">What if one model times out?</h2>
             <p>
-              {offline
-                ? "The other three specialists still report their results, and the missing one stays blank."
-                : "Each agent writes and runs a short Python calculation. The final step combines the scores and keeps the code behind each one."}
+              I kept the four requests independent. Choose a specialist and turn
+              off its primary model. Then take the backup offline too.
             </p>
           </div>
-          <strong>
-            {offline ? "3 / 4" : "4 / 4"}
-            <br /> specialists
-          </strong>
+          <div className="signal-deck">
+            <div
+              className="branch-list"
+              role="group"
+              aria-label="Select a specialist"
+            >
+              {specialistContracts.map((s, i) => (
+                <button
+                  key={s.id}
+                  type="button"
+                  aria-pressed={focus === i}
+                  onClick={() => setFocus(i)}
+                  style={{ "--agent": s.colour } as React.CSSProperties}
+                >
+                  <span>{s.name}</span>
+                  <small>{route(faults[i])}</small>
+                </button>
+              ))}
+            </div>
+            <div
+              className="signal-route"
+              style={{ "--agent": agent.colour } as React.CSSProperties}
+            >
+              <div className="signal-reading">
+                <strong>{agent.name}</strong>
+                <span>{agent.inputs.join(" · ")}</span>
+              </div>
+              <div className="signal-circuit">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 500 180"
+                  preserveAspectRatio="none"
+                >
+                  {[
+                    "M24 90H56C93 90 78 40 115 40H385C422 40 407 90 444 90H476",
+                    "M24 90H56C93 90 78 140 115 140H385C422 140 407 90 444 90H476",
+                  ].map((d, i) => (
+                    <g key={d}>
+                      <path d={d} />
+                      {active === (i ? "Backup" : "Primary") && (
+                        <path className="signal-lit" d={d} />
+                      )}
+                    </g>
+                  ))}
+                  <circle cx={24} cy={90} r={8} fill="var(--agent)" />
+                  <circle
+                    cx={476}
+                    cy={90}
+                    r={8}
+                    fill={active === "Missing" ? "#697581" : "var(--agent)"}
+                  />
+                </svg>
+                {["Gemma 4", "GLM 5.2"].map((name, i) => {
+                  const on = !(faults[focus] & (1 << i));
+                  return (
+                    <button
+                      type="button"
+                      key={name}
+                      role="switch"
+                      aria-checked={on}
+                      aria-label={name + " available for " + agent.name}
+                      onClick={() =>
+                        setFaults((old) =>
+                          old.map((bits, j) =>
+                            focus === j ? bits ^ (1 << i) : bits,
+                          ),
+                        )
+                      }
+                      data-routed={active === (i ? "Backup" : "Primary")}
+                    >
+                      <span>
+                        <small>{i ? "Backup" : "Primary"}</small>
+                        {name}
+                      </span>
+                      <span className="switch-state">
+                        {on ? "On" : "Off"}
+                        <i />
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+              <div className="signal-response" role="status">
+                {active === "Missing"
+                  ? "No result. The score stays empty so a failed request can’t look like a zero."
+                  : active === "Backup"
+                    ? "Gemma didn’t respond. GLM supplies this result."
+                    : "Gemma returns the result. The request stops here."}
+              </div>
+            </div>
+            <div className="signal-summary">
+              <svg viewBox="0 0 144 144" aria-hidden="true">
+                {specialistContracts.map((c, i) => (
+                  <circle
+                    key={c.id}
+                    cx="72"
+                    cy="72"
+                    r="60"
+                    pathLength="100"
+                    strokeDasharray="23.6 76.4"
+                    strokeWidth="9"
+                    fill="none"
+                    stroke={
+                      route(faults[i]) === "Missing" ? "#344752" : c.colour
+                    }
+                    transform={"rotate(" + (-87.5 + i * 90) + " 72 72)"}
+                  />
+                ))}
+              </svg>
+              <strong>
+                {count}
+                <span> / 4</span>
+              </strong>
+              <p>
+                {count === 4
+                  ? "All results available"
+                  : count === 0
+                    ? "No results to combine"
+                    : count + " of 4 results available"}
+              </p>
+              <button
+                disabled={faults.every((b) => !b)}
+                onClick={() => setFaults(specialistContracts.map(() => 0))}
+              >
+                Restore all models
+              </button>
+            </div>
+          </div>
+          <details className="signal-fields">
+            <summary>
+              What the {agent.name.toLowerCase()} agent receives
+            </summary>
+            <p>{agent.responsibility}</p>
+            <dl>
+              {agent.inputs.map((input, i) => (
+                <div key={input}>
+                  <dt>{input}</dt>
+                  <dd>
+                    <code>{agent.fields[i]}</code>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <p>
+              Each result includes the score, flag, explanation and cutoffs. If
+              both requests fail, the score and flag stay empty and the
+              explanation records why.
+            </p>
+          </details>
+          <p className="routing-caption">
+            This simulation follows the hackathon workflow. No models run here.
+          </p>
         </div>
-        <p className="world-note">
-          This walkthrough follows the original hackathon workflow.
-        </p>
       </section>
     </SelectBranch.Provider>
   );
