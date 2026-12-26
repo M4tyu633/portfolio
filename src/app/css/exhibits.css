@@ -1361,6 +1361,10 @@
   }
   .exhibit .facts {
     font-size: 13px;
+    gap: 1.6vw;
+  }
+  .exhibit .facts span + span {
+    padding-left: 1.6vw;
   }
   .exhibit .filters {
     gap: 4px;

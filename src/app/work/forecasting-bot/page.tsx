@@ -1,3 +1,4 @@
+import projectRoles from "@/content/project-roles.json";
 import Nav from "@/components/chrome/Nav";
 import { pageMetadata } from "@/content/metadata";
 import {
@@ -32,9 +33,9 @@ export default function ForecastPage() {
                 Forecasting <span>Bot</span>
               </h1>
               <p>
-                I built software for <strong>{contest.name}</strong>, a
-                Philippine competition that asks for the probability of ten
-                different outcomes in every NBA game.
+                I built statistical models for <strong>{contest.name}</strong>.
+                My bot estimates the probability of ten different outcomes per
+                NBA game.
               </p>
               <div className="fc-actions">
                 <a href="#experiment" className="inside">
@@ -52,8 +53,9 @@ export default function ForecastPage() {
             <CourtArt priority />
           </div>
           <div className="shell fc-base">
+            <span className="project-role">{projectRoles[bot.slug]}</span>
             <div>
-              <strong>{contest.count}</strong> forecasts submitted
+              <strong>{contest.count}</strong> forecasts
             </div>
             <div>
               <strong>₱50,000</strong> monthly prize pool
@@ -67,8 +69,7 @@ export default function ForecastPage() {
         <ForecastCourt />
         <section className="shell fc-story" aria-labelledby="fc-work">
           <div>
-            <p className="fc-meta">My role · Developer</p>
-            <h2 id="fc-work">Ten questions before tipoff.</h2>
+            <h2 id="fc-work">How the challenge works</h2>
             <p>
               Will the home team win? Will anyone score 30 points? Those are two
               of the ten questions I’m scored on for each game.
@@ -76,9 +77,9 @@ export default function ForecastPage() {
           </div>
           <div>
             <p>
-              I built and maintained the forecasting software throughout the
-              competition. The work brings together statistics, data analysis
-              and software engineering.
+              I trained and evaluated the models and ran the bot throughout the
+              competition. I was responsible for both the accuracy of the
+              forecasts and getting them in before tipoff.
             </p>
             <p>
               Two people can pick the same winner and earn very different

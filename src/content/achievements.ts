@@ -1,3 +1,4 @@
+import projectRoles from "./project-roles.json";
 import type { Achievement } from "./types";
 
 /* ===========================================================================
@@ -49,7 +50,7 @@ export const achievements: Achievement[] = [
     facts: [
       { label: "Event", value: "Gear Up NCR Esports Game Dev Challenge" },
       { label: "Dates", value: "6 to 8 August 2026" },
-      { label: "My role", value: "Lead Developer" },
+      { label: "My role", value: projectRoles["tumbang-preso"] },
       {
         label: "Result",
         value: "Grand Champion, representing NCR at Nationals",
@@ -125,7 +126,7 @@ export const achievements: Achievement[] = [
       { label: "Event", value: "eGov Hackathon PH 2026" },
       {
         label: "My role",
-        value: "Full-stack development · API integrations · patient workflows",
+        value: projectRoles.egovmed,
       },
       { label: "Result", value: "Grand Champion" },
       { label: "Pilot target", value: "Philippine General Hospital" },

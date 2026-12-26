@@ -21,7 +21,7 @@ export const forecastingBot: Project = {
   display: "mono",
   oneLiner:
     "I ranked #1 in back-to-back months in The Forecasters Challenge, an NBA forecasting competition with a ₱50,000 monthly prize pool.",
-  did: "I built software that estimates the probability of ten outcomes per NBA game.",
+  did: "I built and evaluated statistical models to forecast ten outcomes per NBA game.",
   outcome: contest.rank,
   media: {
     src: "/work/forecasting-bot/basketball.svg",
@@ -32,7 +32,7 @@ export const forecastingBot: Project = {
     { label: "Result", value: contest.rank },
     { label: "Forecasts", value: contest.count },
   ],
-  lede: "I combined statistical modeling and software engineering to make thousands of NBA forecasts.",
+  lede: "I built and ran the machine learning system behind 3,880 NBA forecasts.",
   sections: [],
-  built: ["Statistical modeling", "Data analysis", "Software engineering"],
+  built: ["Machine learning", "Statistical modeling", "Data analysis"],
 };

@@ -1,3 +1,4 @@
+import projectRoles from "@/content/project-roles.json";
 import Image from "next/image";
 import Link from "next/link";
 import { championFor } from "@/content/champions";
@@ -71,7 +72,7 @@ export default function ProjectHero({ project }: { project: Project }) {
                 <span>{champion.title} 2026</span>
               </Link>
             ) : (
-              <div className="tag">{data.tag}</div>
+              <div className="tag">{data.tag ?? data.subject}</div>
             )}
             <h1>
               <ProjectName name={data.name} theme={data.theme} />
@@ -99,6 +100,7 @@ export default function ProjectHero({ project }: { project: Project }) {
         </div>
         <div className="station shell">
           <div className="facts">
+            <span className="project-role">{projectRoles[project.slug]}</span>
             {data.facts.map((f) => (
               <span key={f}>{f}</span>
             ))}

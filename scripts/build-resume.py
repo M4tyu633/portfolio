@@ -10,6 +10,7 @@ The PDF is exported by Microsoft Word (Windows only).
 
 from argparse import ArgumentParser
 from pathlib import Path
+import json
 import subprocess
 
 from docx import Document
@@ -33,6 +34,14 @@ CONTACT = [
         ("linkedin.com/in/m4tyuuu1", "https://www.linkedin.com/in/m4tyuuu1/"),
     ],
 ]
+
+PROJECT_ROLES = json.loads((ROOT / "src/content/project-roles.json").read_text(encoding="utf-8"))
+
+
+def project(name, slug, year, bullets):
+    """The italic field always describes Matthew’s role. Events and results belong in bullets."""
+    return (name, PROJECT_ROLES[slug], year, f"{SITE}/work/{slug}", bullets)
+
 
 # Section -> entries of (name, role, date, link, lines). A line starting with
 # "-" is a bullet. **Double asterisks** set bold text.
@@ -58,25 +67,26 @@ RESUME = {
         ]),
     ],
     "Selected Projects": [
-        ("Khanpanion", "Team Lead and Developer", "2026", SITE + "/work/khanpanion", [
+        project("Khanpanion", "khanpanion", "2026", [
             "- **Grand Champion**, Khan Academy Education Impact Challenge 2026, with a ₱200,000 team grand prize.",
             "- Led the team, built a TypeScript engine that traces errors to missing skills and pitched it to the judges.",
         ]),
-        ("eGovMed", "Full-Stack Developer", "2026", SITE + "/work/egovmed", [
+        project("eGovMed", "egovmed", "2026", [
             "- **Grand Champion**, eGov Hackathon PH 2026. Presented the live demo to the judges.",
             "- Linked eight government services in React and Express for sign-in, symptom checks, booking and payment.",
         ]),
-        ("Tumbang Preso", "Lead Developer", "2026", SITE + "/work/tumbang-preso", [
+        project("Tumbang Preso", "tumbang-preso", "2026", [
             "- **Grand Champion**, Gear Up NCR Esports Game Dev Challenge 2026. Selected to represent NCR at nationals.",
             "- Built a four-player game in five days with Godot and ENet, hosted it on Linux and presented it to the judges.",
-            "- Replaced engine collision callbacks with host-side distance checks after they missed 16 of 36 test contacts.",
+            "- Detected all 36 test contacts with host-side distance checks after collision callbacks missed 16.",
         ]),
-        ("Forecasting Bot", "The Forecasters Challenge", "2026", SITE + "/work/forecasting-bot", [
-            "- **Ranked #1 in back-to-back months** in an NBA forecasting contest with a ₱50,000 monthly prize pool.",
-            "- Built a statistical forecasting system that submitted 3,880 predictions across ten questions per NBA game.",
+        project("Forecasting Bot", "forecasting-bot", "2026", [
+            "- **Ranked #1 in back-to-back months** in The Forecasters Challenge (₱50,000 monthly prize pool).",
+            "- Built and evaluated statistical models that produced 3,880 probability forecasts for NBA games.",
         ]),
-        ("Knee MRI Reader", "Machine Learning Project", "2026", SITE + "/work/knee-mri-reader", [
-            "- Trained a PyTorch ensemble on 4,407 MRI studies to score 12 findings and built a web viewer for comparing its scores with radiology reports. Measured 0.843 macro AUC, strict out-of-fold, on 58 expert-labeled studies.",
+        project("Knee MRI Reader", "knee-mri-reader", "2026", [
+            "- Trained a PyTorch ensemble on 4,407 knee MRI studies and built a viewer to compare scores with reports.",
+            "- Achieved an out-of-fold macro AUC of 0.843 across 12 findings on 58 expert-labeled studies.",
         ]),
     ],
     "Technical Skills": [

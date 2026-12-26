@@ -1,3 +1,11 @@
+# Project roles, December 26, 2026
+
+The site and résumé read project roles from src/content/project-roles.json. The first item in each project’s summary and the italic text beside each résumé project name identify Matthew’s role. Put event names beside results and describe the technical contribution in the body. Forecasting Bot and Knee MRI Reader both use Machine Learning Engineer. The forecasting case study stays at the level of statistical modeling and aggregate results.
+
+After a role change, regenerate the one-page PDF with scripts/build-resume.py and test scripts/check-examples.mjs against a production preview. This revision passed lint and the production build. All eight titles were checked at 23 widths from 320 to 1920 px. The Word export was inspected and verified against the five résumé project entries and their links.
+
+---
+
 # Forecasting Bot and presentations, December 26, 2026
 
 The homepage shows the engineering and presentation sides of the three Grand Champion projects. The About page covers technical leadership across time zones and public speaking. Use Lead Developer for Tumbang Preso. Keep personal team rosters off the site.

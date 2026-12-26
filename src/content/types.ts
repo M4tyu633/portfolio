@@ -1,3 +1,5 @@
+import type projectRoles from "./project-roles.json";
+
 /* ===========================================================================
  * CONTENT TYPES
  *
@@ -125,7 +127,7 @@ export type ProjectLink = {
 export type Project = {
   /** Catalogue number. Shown everywhere the project is, in every world. */
   n: string;
-  slug: string;
+  slug: keyof typeof projectRoles;
   title: string;
   /** The archive row's classification, e.g. "Game / Multiplayer". */
   category: string;

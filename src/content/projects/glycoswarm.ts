@@ -1,3 +1,4 @@
+import projectRoles from "../project-roles.json";
 import type { Project } from "../types";
 
 // Verified against the July 12 source archive: specialists.py, run_pipeline.py,
@@ -40,7 +41,7 @@ export const glycoswarm: Project = {
   facts: [
     {
       label: "My role",
-      value: "Lead developer · agent orchestration · FastAPI · frontend",
+      value: projectRoles["glycoswarm-ai"],
     },
     { label: "Team", value: "Snowfall, international and cross-timezone" },
     { label: "Event", value: "AMD Developer Hackathon 2026, Track 3: Unicorn" },

@@ -1,3 +1,4 @@
+import projectRoles from "../project-roles.json";
 import type { Project } from "../types";
 
 /* ===========================================================================
@@ -40,7 +41,7 @@ export const egovmed: Project = {
   facts: [
     {
       label: "My role",
-      value: "Full-stack development · API adapters · patient workflows",
+      value: projectRoles["egovmed"],
     },
     { label: "Team", value: "Bisaya Hackers, UP Manila" },
     { label: "Event", value: "eGov Hackathon PH 2026" },

@@ -1,3 +1,4 @@
+import projectRoles from "./project-roles.json";
 import type { WorldId } from "./types";
 
 type Presentation = {
@@ -25,7 +26,7 @@ export const presentations: Partial<Record<WorldId, Presentation>> = {
     caption: "Your health visit starts on your phone.",
     technical: "React / Express / Eight government integrations",
     signals: [
-      { label: "My role", value: "Full-stack development · service adapters" },
+      { label: "My role", value: projectRoles.egovmed },
       { label: "Architecture", value: "Live and offline adapters" },
       { label: "Recognition", value: "Grand Champion · eGov Hackathon PH" },
     ],
@@ -36,7 +37,7 @@ export const presentations: Partial<Record<WorldId, Presentation>> = {
     caption: "Four perspectives. One inspectable workflow.",
     technical: "LangGraph / FastAPI / Next.js",
     signals: [
-      { label: "My role", value: "Agent graph · API · frontend" },
+      { label: "My role", value: projectRoles["glycoswarm-ai"] },
       { label: "Architecture", value: "Four specialists → synthesis" },
       { label: "Artifact", value: "Preserved research prototype" },
     ],

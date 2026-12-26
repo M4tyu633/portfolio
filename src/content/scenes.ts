@@ -4,7 +4,7 @@ export type Scene = {
   theme: string;
   subject: string;
   filter: string;
-  tag: string;
+  tag?: string;
   preview: string;
   intro: string;
   action: string;
@@ -18,16 +18,11 @@ export const scenes: Record<string, Scene> = {
     theme: "khan",
     subject: "Education",
     filter: "Apps",
-    tag: "Team lead and developer",
     preview: "Find the skill behind a wrong answer and practice it.",
     intro:
       "When a student gets a problem wrong, Khanpanion works backward to the skill they missed. I led the team, built the learning engine and gave the winning pitch.",
     action: "Try Khanpanion",
-    facts: [
-      "Team lead and developer",
-      "Next.js and TypeScript",
-      "₱200,000 grand prize",
-    ],
+    facts: ["Next.js and TypeScript", "₱200,000 grand prize"],
     introLink: "#experiment",
     example: "Try a problem",
   },
@@ -36,16 +31,11 @@ export const scenes: Record<string, Scene> = {
     theme: "gov",
     subject: "Civic technology",
     filter: "Apps",
-    tag: "Full-stack developer",
     preview: "Book a hospital visit and pay from one phone.",
     intro:
       "Patients can sign in, describe symptoms, book a hospital visit and pay from one phone. I integrated eight government services and demonstrated them live to the judges.",
     action: "Try a sample visit",
-    facts: [
-      "Full-stack developer",
-      "React and Express",
-      "8 government services",
-    ],
+    facts: ["React and Express", "8 government services"],
     introLink: "#experiment",
     example: "Test a booking",
   },
@@ -54,12 +44,11 @@ export const scenes: Record<string, Scene> = {
     theme: "tump",
     subject: "Multiplayer",
     filter: "Games",
-    tag: "Lead Developer",
     preview: "Play the Filipino street game online with four players.",
     intro:
       "I led development of this four-player Filipino street game. I had five days to build the slipper physics, bots and networking before I pitched it to the judges.",
     action: "Watch gameplay",
-    facts: ["Lead Developer", "Godot and ENet", "Built in five days"],
+    facts: ["Godot and ENet", "Built in five days"],
     introLink: "#s03",
     example: "Compare hits",
   },
@@ -68,8 +57,8 @@ export const scenes: Record<string, Scene> = {
     theme: "court",
     subject: contest.rank,
     filter: "AI & data",
-    tag: contest.name,
-    preview: "I built a bot to predict ten outcomes per NBA game.",
+    preview:
+      "I built statistical models to forecast ten outcomes per NBA game.",
     intro: forecastingBot.did,
     action: "View competition",
     facts: [contest.name, contest.pool, contest.period],
@@ -109,7 +98,7 @@ export const scenes: Record<string, Scene> = {
     theme: "mri",
     subject: "Computer vision",
     filter: "AI & data",
-    tag: "Machine learning  /  Research viewer",
+    tag: "Computer vision  /  Research viewer",
     preview: "Compare 12 model scores with a radiologist’s report.",
     intro:
       "I trained a model that scores 12 findings from six MRI views, then built a viewer for comparing those scores with the original radiology reports.",

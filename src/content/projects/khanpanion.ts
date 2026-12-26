@@ -1,3 +1,4 @@
+import projectRoles from "../project-roles.json";
 import type { Project } from "../types";
 
 export const khanpanion: Project = {
@@ -26,7 +27,7 @@ export const khanpanion: Project = {
   facts: [
     {
       label: "My role",
-      value: "Developer · team lead · application architecture",
+      value: projectRoles["khanpanion"],
     },
     { label: "Result", value: "Grand Champion, KEIC 2026 · ₱200,000 prize" },
     { label: "Stack", value: "Next.js · React · TypeScript" },

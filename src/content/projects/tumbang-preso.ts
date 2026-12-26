@@ -1,3 +1,4 @@
+import projectRoles from "../project-roles.json";
 import type { Project } from "../types";
 
 /* ===========================================================================
@@ -47,7 +48,7 @@ export const tumbangPreso: Project = {
       "https://drive.google.com/file/d/1zadxFIYe46-x3y5XQiFOI0cB80uuZlGs/view?usp=drive_link",
   },
   facts: [
-    { label: "Role", value: "Lead Developer" },
+    { label: "My role", value: projectRoles["tumbang-preso"] },
     { label: "Event", value: "Gear Up NCR, August 6–8, 2026" },
     { label: "Result", value: "Grand Champion" },
     { label: "Nationals", value: "Selected to represent NCR" },

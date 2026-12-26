@@ -1,5 +1,6 @@
 // Usage: node scripts/check-examples.mjs http://127.0.0.1:3826
 import { chromium, expect } from "@playwright/test";
+import projectRoles from "../src/content/project-roles.json" with { type: "json" };
 
 const baseURL = process.argv[2] ?? "http://127.0.0.1:3826";
 const checks = {
@@ -110,6 +111,9 @@ try {
             ? "#s01"
             : "#experiment";
       await page.waitForURL(path + id);
+      const credit = page.locator(".project-role");
+      await expect(credit).toHaveText(projectRoles[slug]);
+      await expect(credit).toBeVisible();
       const panel = page.locator(id);
       await expect(panel).toBeInViewport();
       await check(panel);
