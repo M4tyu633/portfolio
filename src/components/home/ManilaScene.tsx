@@ -22,12 +22,13 @@ const ripples = [
   [13, 13, 13],
   [-25, 9, 8],
 ];
+// A separate glide and downstroke cadence for each bird.
 const birds = [
-  [0, 14, 1],
-  [12, 2, 0.75],
-  [19, 19, 0.66],
-  [31, 7, 0.9],
-  [45, 16, 0.55],
+  [0, 12, 1, 4.63],
+  [10, 1, 0.77, 3.97],
+  [21, 18, 0.72, 4.34],
+  [33, 7, 0.88, 5.21],
+  [47, 15, 0.61, 3.71],
 ];
 
 export default function ManilaScene() {
@@ -53,6 +54,7 @@ export default function ManilaScene() {
                   left: x / 8.64 + "%",
                   top: y / 4.4 + "%",
                   animationDelay: -i * 1.61 + "s",
+                  animationDuration: 5.4 + i * 0.63 + "s",
                 }}
               />
             ))}
@@ -67,16 +69,27 @@ export default function ManilaScene() {
             alt=""
           />
           <div className="ml-flock">
-            {birds.map(([x, y, size], i) => (
+            {birds.map(([x, y, size, period], i) => (
               <span
                 key={x}
-                style={{ left: x + "%", top: y + "%", width: size * 7 + "%" }}
+                style={{
+                  left: x + "%",
+                  top: y + "%",
+                  width: size * 8.4 + "%",
+                  animationDuration: period * 1.8 + "s",
+                  animationDelay: -i * 1.3 + "s",
+                }}
               >
-                <svg viewBox="0 0 12 7">
-                  <path
-                    d="M0 1h3v1h2v1h2V2h2V1h3v1H9v1H8v1H7v1H5V4H4V3H3V2H0z"
-                    style={{ animationDelay: -i * 0.36 + "s" }}
-                  />
+                <svg viewBox="0 0 16 12">
+                  <path d="M6 5.6h4l1.6.75L9.5 7H7z" />
+                  <g
+                    style={{
+                      animationDuration: period + "s",
+                      animationDelay: -i * 0.69 + "s",
+                    }}
+                  >
+                    <path d="M.2 2.3 Q4.9 1.7 8 5.9 Q12.3 1 15.9 2.9 Q12 2.5 8.1 7 Q4.2 3.1 .2 2.3Z" />
+                  </g>
                 </svg>
               </span>
             ))}
@@ -99,6 +112,7 @@ export default function ManilaScene() {
                   top: (285 + y) / 4.4 + "%",
                   width: w / 8.64 + "%",
                   animationDelay: -i * 0.77 + "s",
+                  animationDuration: 2.1 + i * 0.41 + "s",
                 }}
               />
             ))}
@@ -106,7 +120,6 @@ export default function ManilaScene() {
           <div className="ml-trains">
             {[0, 1].map((i) => (
               <div className="ml-train" key={i}>
-                {" "}
                 <Image
                   unoptimized
                   loading="eager"

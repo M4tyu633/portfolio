@@ -69,7 +69,7 @@ RESUME = {
     "Selected Projects": [
         project("Khanpanion", "khanpanion", "2026", [
             "- **Grand Champion**, Khan Academy Education Impact Challenge (₱200,000 team prize).",
-            "- Led the team and pitched the app. Wrote a TypeScript engine that traces errors to missing skills.",
+            "- Pitched the app and built a TypeScript engine that traces mistakes to gaps in prerequisite skills.",
         ]),
         project("eGovMed", "egovmed", "2026", [
             "- **Grand Champion**, eGov Hackathon PH. Demonstrated all eight government integrations live.",
@@ -77,8 +77,8 @@ RESUME = {
         ]),
         project("Tumbang Preso", "tumbang-preso", "2026", [
             "- **Grand Champion**, Gear Up NCR Esports Game Dev Challenge. Selected to represent NCR at nationals.",
-            "- Built a four-player online game with Godot and ENet and presented it at the regional finals.",
-            "- Implemented throwing physics and computer-controlled opponents for single-player matches.",
+            "- Led the team that built the four-player game in five days and presented it at the regional finals.",
+            "- Implemented throwing physics, computer-controlled opponents and online matches with Godot and ENet.",
         ]),
         project("Forecasting Bot", "forecasting-bot", "2026", [
             "- **Ranked #1** in The Forecasters Challenge for **two consecutive months** (₱50,000 monthly prize pool).",

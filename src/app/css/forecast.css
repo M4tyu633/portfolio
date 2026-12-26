@@ -213,11 +213,6 @@
   font-size: clamp(16px, 1.46vw, 23px);
   letter-spacing: -0.015em;
 }
-.fc-win svg {
-  flex: none;
-  width: 1.12em;
-  height: 1.12em;
-}
 .fc-page .fc-hero h1 {
   font:
     700 clamp(72px, 8.1vw, 132px)/0.86 var(--font-gallery),
@@ -334,20 +329,26 @@
 @media (prefers-reduced-motion: no-preference) {
   .fc-hero .fc-ball,
   .cover .fc-ball {
-    animation: fc-flight 8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    animation: fc-flight 12s ease-in-out infinite;
   }
   .fc-hero .fc-chalk {
     stroke-dasharray: 620;
-    animation: fc-draw 7s ease-in-out infinite;
+    animation: fc-draw 11s ease-in-out infinite;
   }
 }
 @keyframes fc-flight {
   0%,
   100% {
-    transform: translate(0, 0) rotate(-6deg);
+    transform: translate(0, 0) rotate(-3deg);
   }
-  50% {
-    transform: translate(1.8%, -3.5%) rotate(9deg);
+  28% {
+    transform: translate(1.2%, -2.1%) rotate(3.4deg);
+  }
+  58% {
+    transform: translate(0.7%, -0.8%) rotate(1.3deg);
+  }
+  77% {
+    transform: translate(-0.4%, -1.5%) rotate(-1.5deg);
   }
 }
 @keyframes fc-draw {
@@ -355,8 +356,8 @@
   100% {
     stroke-dashoffset: 620;
   }
-  28%,
-  70% {
+  17%,
+  81% {
     stroke-dashoffset: 0;
   }
   94%,
@@ -434,12 +435,11 @@
     0 6px #080a1f,
     0 8px #8983ad66;
   border-radius: 15px;
-  padding: clamp(22px, 2.7vw, 42px) clamp(22px, 2.9vw, 44px) 16px;
+  padding: clamp(22px, 2.7vw, 42px) clamp(22px, 2.9vw, 44px);
 }
 .fc-board .fc-pick,
 .fc-scoreline,
-.fc-ticks,
-.fc-reset {
+.fc-ticks {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -500,30 +500,30 @@
   stroke: #a4a4c9;
 }
 .fc-games button svg path {
-  transform-origin: center;
-  transition: transform 0.3s;
+  transform-origin: 20px 20px;
+  transform: rotate(-32deg);
+  transition: transform 0.32s var(--settle);
 }
 .fc-games button[aria-pressed="true"] svg {
   fill: #fc9758;
   stroke: #1d1938;
 }
 .fc-games button[aria-pressed="true"] svg path {
-  transform: rotate(13deg);
+  transform: rotate(15deg);
 }
 .fc-games button:is(:hover, :focus-visible) {
   background: #ffffff18;
 }
 .fc-results {
-  border-block: 1px solid #ffffff27;
-  padding: 23px 0;
+  border-top: 1px solid #ffffff27;
+  padding-top: 23px;
   display: grid;
   grid-template-columns: 38% 1fr;
   align-items: center;
   gap: 16px;
-  margin: 22px 0 6px;
+  margin: 22px 0 0;
 }
-.fc-results span,
-.fc-reset {
+.fc-results span {
   color: #cccbe3;
   font-size: 15px;
 }
@@ -537,12 +537,6 @@
   font-size: 16px;
   line-height: 1.45;
   text-wrap: pretty;
-}
-.fc-reset button {
-  color: #ffbf88;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  font-weight: 550;
 }
 .fc-story {
   padding-block: clamp(60px, 7vw, 110px);
@@ -803,12 +797,12 @@
     font-size: 18px;
   }
   .fc-board {
-    padding: 18px 16px 10px;
+    padding: 18px 16px 22px;
   }
   .fc-results {
     gap: 13px;
-    padding: 18px 0;
-    margin: 16px 0 5px;
+    padding-top: 18px;
+    margin: 16px 0 0;
   }
   .fc-scoreline,
   .fc-results p,
@@ -819,12 +813,8 @@
   .fc-results strong {
     font-size: 39px;
   }
-  .fc-results span,
-  .fc-reset {
+  .fc-results span {
     font-size: 13px;
-  }
-  .fc-reset button {
-    white-space: nowrap;
   }
   .fc-games {
     gap: 5px 10px;

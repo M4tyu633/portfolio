@@ -1,8 +1,8 @@
 /* Short entrances run once. Content is readable without the observer. */
 @keyframes content-arrive {
   from {
-    opacity: 0.62;
-    translate: 0 12px;
+    opacity: 0.8;
+    translate: 0 6px;
   }
 }
 @keyframes sweep {
@@ -70,7 +70,7 @@
 @keyframes unfold {
   from {
     opacity: 0;
-    transform: perspective(900px) rotateX(-6deg) translateY(-5px);
+    transform: translateY(-6px) scale(0.992);
   }
 }
 @keyframes darken {
@@ -82,7 +82,6 @@
   from {
     opacity: 0.5;
     translate: var(--direction) 0;
-    scale: 0.985;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -93,38 +92,11 @@
     animation: unfold 0.26s var(--settle);
     transform-origin: center top;
   }
-  :is(
-    .ml-sectionhead,
-    .fc-feature,
-    .speaking,
-    .ml-life,
-    .ml-cert,
-    .event-account,
-    .ml-results-head,
-    .spec,
-    .experiment,
-    .world-ending,
-    .fc-story
-  )[data-in] {
-    animation: content-arrive 0.56s var(--settle) backwards;
-  }
-  .ml-sectionhead[data-in] .ml-more,
-  .feature[data-in] .article,
-  .event-account[data-in] > div {
-    animation: content-arrive 0.58s 0.05s var(--settle) backwards;
-  }
-  .ml-project[data-in]:nth-child(2),
-  .tool-group[data-in]:nth-child(even) {
-    animation-delay: 0.06s;
-  }
-  .ml-project[data-in]:nth-child(3) {
-    animation-delay: 0.12s;
-  }
-  .ml-projects[data-view] .ml-project .ml-poster {
+  .ml-projects[data-switched] .ml-project .ml-poster {
     --direction: -9px;
-    animation: reel 0.44s var(--settle) backwards;
+    animation: reel 0.31s var(--settle) backwards;
   }
-  .ml-projects[data-view="stage"] .ml-project .ml-poster {
+  .ml-projects[data-switched][data-view="stage"] .ml-project .ml-poster {
     --direction: 9px;
   }
   .ml-projects[data-view] .ml-caption p {
@@ -134,7 +106,7 @@
     transition: transform 0.6s var(--settle);
   }
   .ml-project:hover .ml-story-photo img {
-    transform: scale(1.045);
+    transform: scale(1.025);
   }
   .ml-project:nth-child(2) .ml-poster {
     animation-delay: 35ms;
@@ -152,16 +124,13 @@
   .ml-home .ml-profile figure:hover::after {
     transform: rotate(90deg);
   }
-  .ml-role .ml-company,
-  .team-demo img {
+  .ml-role .ml-company {
     transition: transform 0.42s var(--settle);
   }
   .ml-role:has(.ml-more:hover) .ml-company {
     transform: translateX(4px);
   }
-  .team-demo:is(:hover, :focus-visible) img {
-    transform: translateY(-4px);
-  }
+
   .tool-group dt a:is(:hover, :focus-visible) svg {
     transform: translate(2px, -2px);
   }
@@ -274,17 +243,13 @@
     translate: calc(var(--pan-x) * -12) calc(var(--pan-y) * -10);
     transition: translate 1.1s var(--settle);
   }
-  .ml-project .ml-poster {
-    transform: perspective(980px) rotateX(calc(-5deg * var(--drift-y, 0)))
-      rotateY(calc(5deg * var(--drift-x, 0)));
-    transition: transform 0.5s var(--settle);
-  }
+
   .ml-project .ml-tump img:last-child,
   .exhibit .portraits .trophy,
   .exhibit .frame .buddy,
   .exhibit .fc-hero .fc-ball,
   .exhibit .frame .tlogo {
-    translate: calc(var(--pan-x) * 14) calc(var(--pan-y) * 14);
+    translate: calc(var(--pan-x) * 10) calc(var(--pan-y) * 10);
     transition:
       translate 0.55s var(--settle),
       transform 0.49s var(--settle);
@@ -303,7 +268,7 @@
     transition: translate 0.69s var(--settle);
   }
   .exhibit .cover:hover .art {
-    scale: 1.032;
+    scale: 1.022;
   }
   .exhibit .award:hover .award-shot img {
     translate: calc(var(--pan-x) * 7) calc(var(--pan-y) * 6);
@@ -330,16 +295,7 @@
     fill: #8de78f;
   }
 }
-@keyframes phone-shine {
-  0%,
-  68% {
-    transform: translateX(-100%);
-  }
-  88%,
-  100% {
-    transform: translateX(120%);
-  }
-}
+
 @keyframes bounce-brick {
   0%,
   24%,
@@ -400,14 +356,7 @@
     stroke-dashoffset: -184;
   }
 }
-@keyframes plane {
-  from {
-    clip-path: inset(0 0 96% 0);
-  }
-  to {
-    clip-path: inset(0);
-  }
-}
+
 @keyframes inlet {
   from {
     opacity: 0.35;
@@ -431,28 +380,6 @@
 }
 .exhibit .drawings .fraction-shade:last-of-type {
   animation-delay: 1.75s;
-}
-.exhibit .device::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(
-    111deg,
-    transparent 31%,
-    #ffffff43 47%,
-    transparent 57%
-  );
-  animation: phone-shine 10s ease-in-out infinite;
-}
-.exhibit .device:first-child::after {
-  animation-delay: -0.55s;
-}
-.exhibit .flags b:nth-child(3n) {
-  animation-duration: 5.45s;
-}
-.exhibit .flags b:nth-child(3n + 2) {
-  animation-duration: 5.25s;
 }
 .exhibit .tube::before {
   content: "";
@@ -515,8 +442,8 @@
   .exhibit .fc-head {
     animation: arrive 0.5s var(--settle);
   }
-  .exhibit .films .mr[aria-hidden="false"] {
-    animation: plane 0.34s var(--settle);
+  .exhibit .films .mr {
+    transition: opacity 0.32s ease-in-out;
   }
   .exhibit .radiograph .filmnav button {
     position: relative;
@@ -538,7 +465,7 @@
       transform 0.23s var(--settle);
   }
   .exhibit .fc-games button:active {
-    transform: scale(0.89);
+    transform: scale(0.955);
   }
   .exhibit .exercise-answers button:active {
     scale: 0.98;
@@ -555,7 +482,6 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .exhibit .device::after,
   .exhibit .tube::before {
     display: none;
   }
@@ -588,12 +514,6 @@
 @media (prefers-reduced-motion: no-preference) {
   .pixel-screen i[data-erased="true"] {
     animation: pixel-off 0.18s ease-out;
-  }
-  .fc-games button svg {
-    transition: rotate 0.32s var(--settle);
-  }
-  .fc-games button[aria-pressed="true"] svg {
-    rotate: 36deg;
   }
   .axis-bar b {
     transition: width 0.1s linear;

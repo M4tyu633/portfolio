@@ -7,7 +7,6 @@ import Nav from "@/components/chrome/Nav";
 import Image from "next/image";
 import { achievementBySlug, achievementPages } from "@/content/achievements";
 import { champions } from "@/content/champions";
-import { Cup } from "@/components/ui/Signal";
 
 export function generateStaticParams() {
   return achievementPages.map((a) => ({ slug: a.slug }));
@@ -47,7 +46,7 @@ const stories = {
   },
   egovmed: {
     intro:
-      "I presented eGovMed at eGov Hackathon PH. All eight government integrations ran live.",
+      "I led the eGovMed team and demonstrated all eight government integrations live at eGov Hackathon PH.",
     heading: "One hospital visit",
     paragraphs: [
       "I built the patient workflow across the front end and backend. A patient can describe symptoms, verify their identity and book an appointment, then get a queue number and pay through the app.",
@@ -98,9 +97,7 @@ export default async function AchievementPage({
         <header className="event-heading">
           <Link href="/awards">← Awards</Link>
           <ProjectMedal slug={win.slug} />
-          <p className="win-line">
-            <Cup /> Grand Champion
-          </p>
+          <p className="win-line">Grand Champion</p>
           <h1>{win.name}</h1>
           <p>{win.title} 2026</p>
         </header>

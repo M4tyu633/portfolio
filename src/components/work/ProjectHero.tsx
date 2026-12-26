@@ -2,7 +2,7 @@ import projectRoles from "@/content/project-roles.json";
 import Image from "next/image";
 import Link from "next/link";
 import { championFor } from "@/content/champions";
-import { Cup, Arrow } from "@/components/ui/Signal";
+import { Arrow } from "@/components/ui/Signal";
 import { Artwork } from "@/components/scenes/Artwork";
 import { ScenePause, MatchClip } from "@/components/scenes/SceneControls";
 import { scenes } from "@/content/scenes";
@@ -65,10 +65,7 @@ export default function ProjectHero({ project }: { project: Project }) {
                 href={"/achievements/" + champion.event}
                 prefetch={false}
               >
-                <strong className="win-line">
-                  <Cup />
-                  Grand Champion
-                </strong>
+                <strong className="win-line">Grand Champion</strong>
                 <span>{champion.title} 2026</span>
               </Link>
             ) : (

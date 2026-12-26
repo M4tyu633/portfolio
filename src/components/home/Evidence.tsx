@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Cup, Arrow } from "@/components/ui/Signal";
+import { Arrow } from "@/components/ui/Signal";
 import { achievementBySlug } from "@/content/achievements";
 import { champions } from "@/content/champions";
 function Laurel() {
@@ -61,9 +61,7 @@ export default function Evidence() {
                 sizes="(max-width: 740px) 88vw, 30vw"
               />
             </div>
-            <span className="tag win-line">
-              <Cup /> Grand Champion · 2026
-            </span>
+            <span className="tag win-line">Grand Champion · 2026</span>
             <h2>{p.title}</h2>
             <p>{achievementBySlug(p.event)?.summary}</p>
             <span className="awardname">

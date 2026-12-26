@@ -33,7 +33,7 @@ export const scenes: Record<string, Scene> = {
     filter: "Apps",
     preview: "A hospital visit from sign-in to payment on one phone.",
     intro:
-      "I built the patient workflow for a hospital visit. Patients can describe symptoms, verify their identity, book an appointment and pay from one phone.",
+      "I led the team behind eGovMed and connected eight government services so patients could book and pay for a hospital visit from their phones.",
     action: "Try a sample visit",
     facts: ["React and Express", "8 government services"],
     introLink: "#experiment",
@@ -46,7 +46,7 @@ export const scenes: Record<string, Scene> = {
     filter: "Games",
     preview: "A Filipino street game for four players online.",
     intro:
-      "I led development of a four-player version of the Filipino street game. You can play against bots or join a match with friends.",
+      "I led the team that turned this Filipino street game into a four-player online game. Play against bots or join a match with friends.",
     action: "Watch gameplay",
     facts: ["Godot and ENet", "Built in five days"],
     introLink: "#s03",

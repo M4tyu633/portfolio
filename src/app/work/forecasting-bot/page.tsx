@@ -9,7 +9,7 @@ import { CourtArt } from "@/components/scenes/ForecastArt";
 import { ScenePause } from "@/components/scenes/SceneControls";
 import ProjectLine from "@/components/scenes/ProjectLine";
 import ForecastCourt from "@/components/experiments/ForecastCourt";
-import { Arrow, Cup } from "@/components/ui/Signal";
+import { Arrow } from "@/components/ui/Signal";
 
 export const metadata = pageMetadata(
   "/work/" + bot.slug,
@@ -25,10 +25,7 @@ export default function ForecastPage() {
         <section className="scene court" aria-labelledby="fc-title">
           <div className="shell fc-hero">
             <div className="fc-head">
-              <p className="fc-win">
-                <Cup />
-                {contest.rank}
-              </p>
+              <p className="fc-win">{contest.rank}</p>
               <h1 id="fc-title">
                 Forecasting <span>Bot</span>
               </h1>

@@ -7,23 +7,25 @@ export default function SoundToggle() {
   const music = useSound();
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
-  const settingsButton = useRef<HTMLButtonElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     if (!open) return;
     const key = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setOpen(false);
-        settingsButton.current?.focus();
+        trigger.current?.focus();
       }
     };
-    const outside = (event: PointerEvent) => {
+    const outside = (event: Event) => {
       if (!root.current?.contains(event.target as Node)) setOpen(false);
     };
     document.addEventListener("keydown", key);
     document.addEventListener("pointerdown", outside);
+    document.addEventListener("focusin", outside);
     return () => {
       document.removeEventListener("keydown", key);
       document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("focusin", outside);
     };
   }, [open]);
   return (
@@ -31,7 +33,24 @@ export default function SoundToggle() {
       <button
         className="music-toggle"
         type="button"
-        onClick={music.toggle}
+        ref={trigger}
+        aria-expanded={open}
+        aria-controls="music-settings"
+        aria-keyshortcuts="ArrowDown"
+        onClick={() => {
+          setOpen(!music.enabled && !music.loading);
+          music.toggle();
+        }}
+        onKeyDown={(e) => {
+          if (e.key !== "ArrowDown") return;
+          e.preventDefault();
+          setOpen(true);
+          requestAnimationFrame(() =>
+            root.current
+              ?.querySelector<HTMLInputElement>("#music-volume")
+              ?.focus(),
+          );
+        }}
         aria-pressed={music.enabled}
         aria-label={
           music.enabled
@@ -56,21 +75,10 @@ export default function SoundToggle() {
           {music.loading ? "Loading" : music.enabled ? "Music on" : "Music off"}
         </span>
       </button>
-      <button
-        ref={settingsButton}
-        className="music-settings-button"
-        type="button"
-        onClick={() => setOpen((value) => !value)}
-        aria-expanded={open}
-        aria-controls="music-settings"
-        aria-label="Music settings"
-      >
-        <span aria-hidden="true">⌄</span>
-      </button>
       <div id="music-settings" className="music-panel" hidden={!open}>
         <div className="music-panel-heading">
-          <span>THE SOUNDTRACK</span>
-          <span>{music.enabled ? "PLAYING" : "PAUSED"}</span>
+          <span>Soundtrack</span>
+          <span>{music.enabled ? "Playing" : "Paused"}</span>
         </div>
         <strong>{soundtrack.title}</strong>
         <p>{soundtrack.artist}</p>
@@ -97,8 +105,7 @@ export default function SoundToggle() {
           Original game interface sounds
         </label>
         <p className="music-panel-note">
-          Music keeps playing between pages and gets quieter when a project has
-          sound.
+          Music fades when a project plays sound.
         </p>
         {music.error ? (
           <p className="music-error" role="status">

@@ -145,24 +145,11 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .ml-cover h1,
-  .ml-cover .ml-kicker,
-  .ml-cover .ml-intro,
-  .ml-cover .ml-links,
-  .ml-cover .ml-wins {
-    animation: arrive 0.61s cubic-bezier(0.18, 0.78, 0.2, 1) backwards;
-  }
   .ml-cover h1 {
-    animation-delay: 0.04s;
+    animation: arrive 0.6s var(--settle) backwards;
   }
   .ml-cover .ml-intro {
-    animation-delay: 0.105s;
-  }
-  .ml-cover .ml-wins {
-    animation-delay: 0.14s;
-  }
-  .ml-cover .ml-links {
-    animation-delay: 0.17s;
+    animation: arrive 0.55s 0.06s var(--settle) backwards;
   }
   .ml-point {
     animation: pixel-land 0.54s 0.35s cubic-bezier(0.15, 0.77, 0.26, 1)
@@ -184,23 +171,18 @@
 }
 @keyframes arrive {
   from {
-    opacity: 0.32;
-    translate: 0 0.8rem;
+    opacity: 0.64;
+    translate: 0 7px;
   }
 }
 @keyframes pixel-land {
   0% {
     opacity: 0;
-    translate: 0 -130%;
-    rotate: -75deg;
+    translate: 0 -55%;
   }
-  60% {
+  68% {
     opacity: 1;
-    translate: 0 8%;
-    rotate: 0deg;
-  }
-  78% {
-    translate: 0 -17%;
+    translate: 0 6%;
   }
   100% {
     translate: none;
@@ -321,10 +303,31 @@
   animation: cross-bay 76s -24s linear infinite;
 }
 .bay-ferry svg {
-  animation: bay-bob 4.2s ease-in-out infinite;
+  animation: bay-bob 6.7s ease-in-out infinite;
 }
 .bay-ferry .wake {
-  animation: bay-glint 2s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: right center;
+  animation: bay-wake 2.75s ease-in-out infinite;
+}
+@keyframes bay-wake {
+  0%,
+  100% {
+    transform: scaleX(0.8);
+    opacity: 0.43;
+  }
+  33% {
+    transform: scaleX(1.12);
+    opacity: 0.77;
+  }
+  61% {
+    transform: scaleX(0.93);
+    opacity: 0.5;
+  }
+  84% {
+    transform: scaleX(1.04);
+    opacity: 0.69;
+  }
 }
 @keyframes bay-glint {
   0%,
@@ -351,10 +354,23 @@
   0%,
   100% {
     translate: 0 0;
+    rotate: 0deg;
   }
-  50% {
+  18% {
+    translate: 0 -1.2px;
+    rotate: 0.55deg;
+  }
+  43% {
+    translate: 0 0.7px;
+    rotate: -0.7deg;
+  }
+  59% {
+    translate: 0 -0.3px;
+    rotate: 0.3deg;
+  }
+  81% {
     translate: 0 1px;
-    rotate: 1deg;
+    rotate: -0.4deg;
   }
 }
 .bay-control {

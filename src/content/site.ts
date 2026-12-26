@@ -7,7 +7,7 @@ export const site = {
   title: "Matthew Labrador · Software Engineer in Manila",
   titleTemplate: "%s · Matthew Labrador",
   description:
-    "Software engineering intern at PC Express and NVIDIA Campus Ambassador. Matthew led development on two Grand Champion projects and presented all three.",
+    "Software engineering intern at PC Express and NVIDIA Campus Ambassador. Matthew led and presented three Grand Champion projects in education, health care and game development.",
   locale: "en_PH",
 };
 

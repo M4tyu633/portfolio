@@ -4,7 +4,7 @@ import Link from "next/link";
 import Nav from "@/components/chrome/Nav";
 import GalleryProjects from "@/components/home/GalleryProjects";
 import ManilaScene from "@/components/home/ManilaScene";
-import { Arrow, Flag, Cup } from "@/components/ui/Signal";
+import { Arrow, Flag } from "@/components/ui/Signal";
 import { contact } from "@/content/site";
 import { experience } from "@/content/experience";
 import { projects } from "@/content/projects";
@@ -32,11 +32,10 @@ export default function Home() {
                 <Link href="/experience#nvidia">
                   NVIDIA Campus&nbsp;Ambassador
                 </Link>
-                . I presented three Grand Champion projects and led development
-                on two.
+                . I was team lead and presenter for three Grand Champion
+                projects.
               </p>
               <Link href="/awards" className="ml-wins">
-                <Cup />
                 2026 competition results <Arrow />
               </Link>
               <div className="ml-links">
@@ -60,13 +59,7 @@ export default function Home() {
           className="ml-selection ml-wrap"
           aria-labelledby="work-title"
         >
-          <div className="ml-sectionhead">
-            <h2 id="work-title">Selected work</h2>
-            <Link className="ml-more" href="/work">
-              All {projects.length} projects <Arrow />
-            </Link>
-          </div>
-          <GalleryProjects />
+          <GalleryProjects count={projects.length} />
           <ForecastFeature />
         </section>
         <section

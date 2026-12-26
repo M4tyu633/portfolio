@@ -10,8 +10,39 @@ import { Arrow } from "@/components/ui/Signal";
 export const metadata: Metadata = pageMetadata(
   "/about",
   "About",
-  "My background in competitive debate, my role leading GlycoSwarm and my workshops as an NVIDIA Campus Ambassador.",
+  "The teams I led at four competitions, my years in competitive debate and the workshops I teach as an NVIDIA Campus Ambassador.",
 );
+
+const leadership = [
+  {
+    slug: "khanpanion",
+    name: "Khanpanion",
+    event: "Khan Academy Education Impact Challenge",
+    photo: "khanpanion/award-stage",
+    note: "I led the team and wrote the learning engine. When a student gets a problem wrong, it finds the missing skill and gives them a new question to try.",
+  },
+  {
+    slug: "egovmed",
+    name: "eGovMed",
+    event: "eGov Hackathon PH",
+    photo: "egovmed/team",
+    note: "I connected eight government services and took the judges through a hospital visit, from signing in to paying for the appointment. All eight services ran live.",
+  },
+  {
+    slug: "tumbang-preso",
+    name: "Tumbang Preso",
+    event: "Gear Up NCR Esports Game Dev Challenge",
+    photo: "tumbang/team-stage",
+    note: "We had five days to build a four-player game. I led development and handled the throwing physics, computer opponents and online matches.",
+  },
+  {
+    slug: "glycoswarm-ai",
+    name: "GlycoSwarm AI",
+    event: "AMD Developer Hackathon",
+    photo: "glycoswarm/atlas",
+    note: "I coordinated an international team across time zones. I defined the data each of our four AI agents would send and receive so we could build them in parallel.",
+  },
+] as const;
 
 export default function AboutPage() {
   return (
@@ -30,17 +61,18 @@ export default function AboutPage() {
                   <span className="ml-point" />
                 </h1>
                 <p>
-                  I’m a computer science student at UP Manila. I write software
-                  and I’m usually the person who presents it.
+                  I study computer science at UP Manila. I spent three years on
+                  the national debate circuit and now lead AI workshops as an
+                  NVIDIA Campus Ambassador.
                 </p>
                 <p>
-                  I spent three years on the national debate circuit. Now I give
-                  competition pitches and run hands-on workshops as an NVIDIA
-                  Campus Ambassador.
+                  In 2026, I led the teams behind Khanpanion, eGovMed and
+                  Tumbang Preso. I pitched all three projects to the judges.
+                  Each won Grand Champion.
                 </p>
                 <div className="ml-links">
                   <Link href="#leadership" className="textlink">
-                    Leadership and speaking <Arrow icon="down" />
+                    Projects I led <Arrow icon="down" />
                   </Link>
                   <a href={contact.resume} className="textlink" download>
                     Résumé <Arrow icon="download" />
@@ -65,43 +97,43 @@ export default function AboutPage() {
                   height={1600}
                   sizes="(max-width:740px) 38vw, 18vw"
                 />
-                <figcaption>Pitching eGovMed, 2026</figcaption>
+                <figcaption>eGov Hackathon PH, 2026</figcaption>
               </figure>
             </header>
+
             <section
-              className="speaking leadership"
+              className="leadership"
               id="leadership"
               aria-labelledby="leadership-title"
             >
-              <div>
-                <h2 id="leadership-title">Leading a team</h2>
-                <Link className="team-demo" href="/work/glycoswarm-ai">
-                  <Image
-                    width={1440}
-                    height={810}
-                    src="/work/glycoswarm/atlas.webp"
-                    alt="GlycoSwarm’s sample case and specialist results"
-                    sizes="(max-width:740px) 87vw, 35vw"
-                  />
-                  <span className="ml-more">
-                    Explore GlycoSwarm <Arrow icon="right" />
-                  </span>
+              <header>
+                <h2 id="leadership-title">Projects I led</h2>
+                <Link className="ml-more" href="/work">
+                  All projects <Arrow />
                 </Link>
-              </div>
-              <div>
-                <h3>Coordinating across time zones</h3>
-                <p>
-                  I led an international team building GlycoSwarm for the AMD
-                  Developer Hackathon. We had four AI agents working on a single
-                  lab report. Each needed different inputs, and all four results
-                  had to fit on one screen.
-                </p>
-                <p>
-                  I defined the inputs and outputs for each agent, built the API
-                  and worked on the interface. The shared format let us work on
-                  different parts of the app in parallel.
-                </p>
-              </div>
+              </header>
+              <ul>
+                {leadership.map(({ slug, name, event, photo, note }) => (
+                  <li key={slug}>
+                    <Image
+                      src={"/work/" + photo + ".webp"}
+                      width={320}
+                      height={200}
+                      sizes="(max-width:740px) 90px, (max-width:1000px) 134px, 198px"
+                      alt=""
+                    />
+                    <div>
+                      <h3>
+                        <Link href={"/work/" + slug} prefetch={false}>
+                          {name} <Arrow />
+                        </Link>
+                      </h3>
+                      <p>{event}</p>
+                    </div>
+                    <p>{note}</p>
+                  </li>
+                ))}
+              </ul>
             </section>
             <div className="ml-life" id="education">
               <div>
@@ -141,10 +173,13 @@ export default function AboutPage() {
                   strokeLinecap="round"
                 >
                   {Array.from({ length: 70 }, (_, i) => {
+                    const envelope = [
+                      1, 3, 10, 20, 12, 5, 1, 1, 4, 12, 27, 8, 15, 7, 3, 1, 1,
+                      6, 15, 19, 5, 3, 7, 14, 6, 3, 1, 1,
+                    ][Math.floor((i * 28) / 70)];
                     const h =
                       1 +
-                      Math.pow(Math.sin(i * 0.17), 4) *
-                        (4 + Math.pow(Math.sin(i * 1.22), 2) * 23);
+                      envelope * (0.36 + 0.64 * Math.abs(Math.cos(2.1 * i)));
                     return (
                       <path
                         key={i}

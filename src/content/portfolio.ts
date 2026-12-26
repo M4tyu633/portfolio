@@ -38,7 +38,7 @@ export const projectNotes = [
     presentation: {
       image: "/work/tumbang/event-wall.webp",
       alt: "Tumbang Preso running on the main display at Intel Gamer Days.",
-      text: "I was the lead developer and presenter at Gear Up NCR. The game was selected to represent the region at nationals.",
+      text: "I led the team and presented our game at Gear Up NCR. The game was selected to represent the region at nationals.",
     },
     example: { label: "Try a throw", anchor: "s03" },
     credit: championFor("tumbang-preso")?.title,

@@ -194,11 +194,11 @@
   mask-image: linear-gradient(125deg, transparent 15%, black);
 }
 .exhibit .buddy {
-  animation: folio-sail 5s ease-in-out infinite;
+  animation: folio-sail 7.2s ease-in-out infinite;
   transform-origin: 130px 355px;
 }
 .exhibit .blink {
-  animation: folio-blink 5s infinite;
+  animation: folio-blink 6.3s infinite;
   transform-origin: 75px 75px;
 }
 .exhibit .scratch {
@@ -253,12 +253,13 @@
   border-radius: 12%/5.7%;
   transform: rotate(9deg);
   overflow: hidden;
-  animation: folio-phone 6s ease-in-out infinite alternate;
+  animation: folio-phone 9.4s ease-in-out infinite;
 }
 .exhibit .device img {
   width: 100%;
 }
 .exhibit .device:first-child {
+  animation-duration: 11.8s;
   left: 16%;
   top: 12%;
   width: 32.5%;
@@ -360,7 +361,7 @@
   height: 51%;
   clip-path: polygon(0% 0%, 100% 0%, 50% 100%);
   transform-origin: top;
-  animation: folio-flag 4.9s ease-in-out infinite;
+  animation: folio-flag 7.4s ease-in-out infinite;
   animation-delay: calc(-0.65s * var(--n));
   margin-left: 1%;
 }
@@ -1004,10 +1005,10 @@
 .exhibit .card-gpu {
   width: 100%;
   filter: drop-shadow(0 16px 13px #0008);
-  animation: folio-floaty 6s ease-in-out infinite;
 }
 .exhibit .rotor {
-  animation: folio-circle 11s linear infinite;
+  animation: folio-circle 5.25s linear infinite;
+  transform-origin: 0 0;
 }
 .exhibit .nv {
   background: repeating-radial-gradient(
@@ -1063,7 +1064,6 @@
 .exhibit .portraits {
   position: relative;
   padding: 2% 12% 5% 5%;
-  transform: rotate(3deg);
 }
 .exhibit .portraits .onstage {
   width: 93%;
@@ -1075,21 +1075,21 @@
 .exhibit .trophy {
   width: 39%;
   position: absolute;
-  bottom: 10%;
+  bottom: 16%;
   right: 1%;
-  transform: rotate(-10deg);
-  border: 7px solid #fff4d7;
+  transform: rotate(4deg);
+  border: 4px solid #f7f1e9;
   box-shadow: 0 8px 35px #0006;
   transition: transform 0.45s;
 }
 .exhibit .portraits:hover .trophy {
-  transform: translate(-5%, 4%) rotate(-4deg);
+  transform: translate(-2%, 1%) rotate(2deg);
 }
 .exhibit .portraits figcaption {
-  font: 400 clamp(20px, 2vw, 33px) Caveat;
-  color: #fcd4a5;
-  margin-top: 12px;
-  transform: rotate(-5deg);
+  font: 480 clamp(14px, 1.07vw, 16px)/1.4 var(--ml-face);
+  color: #d5c8d5;
+  margin-top: 15px;
+  letter-spacing: -0.012em;
 }
 .exhibit .biofoot {
   border-top: 1px solid #fff3;
@@ -1187,12 +1187,12 @@
     transform: translate(0, 0) rotate(-4deg);
   }
   50% {
-    transform: translate(10px, -18px) rotate(3deg);
+    transform: translate(6px, -10px) rotate(0.5deg);
   }
 }
 @keyframes folio-blink {
   0%,
-  47%,
+  48%,
   52%,
   100% {
     transform: scaleY(1);
@@ -1235,26 +1235,45 @@
   }
 }
 @keyframes folio-phone {
-  to {
-    translate: 0 -3.5%;
+  0%,
+  100% {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+  36% {
+    translate: 0 -1.3%;
+    rotate: -0.42deg;
+  }
+  68% {
+    translate: 0.3% -0.45%;
+    rotate: 0.17deg;
   }
 }
 @keyframes folio-flag {
   0%,
   100% {
-    transform: skewX(0deg) scaleY(1);
+    transform: skewX(2deg) scaleY(1);
   }
-  26% {
-    transform: skewX(13deg) scaleY(0.84);
+  10% {
+    transform: skewX(9deg) scaleY(0.95);
   }
-  42% {
-    transform: skewX(7deg) scaleY(0.94);
+  23% {
+    transform: skewX(4deg) scaleY(0.98);
   }
-  64% {
-    transform: skewX(18deg) scaleY(0.78);
+  39% {
+    transform: skewX(21deg) scaleY(0.8);
   }
-  81% {
-    transform: skewX(-3deg) scaleY(0.95);
+  47% {
+    transform: skewX(13deg) scaleY(0.94);
+  }
+  54% {
+    transform: skewX(17deg) scaleY(0.86);
+  }
+  72% {
+    transform: skewX(-1deg) scaleY(1);
+  }
+  85% {
+    transform: skewX(5deg) scaleY(0.99);
   }
 }
 @keyframes folio-flash {
@@ -1331,15 +1350,7 @@
     opacity: 0;
   }
 }
-@keyframes folio-floaty {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-12px);
-  }
-}
+
 @keyframes folio-glow {
   to {
     box-shadow:
@@ -1750,9 +1761,7 @@
 .exhibit .khan .brief h1 {
   font-style: normal;
 }
-.exhibit .card-gpu {
-  animation: folio-floaty 5s ease-in-out infinite;
-}
+
 .exhibit .dirhead .filters button:focus-visible {
   outline: 2px solid white;
 }
@@ -1864,10 +1873,6 @@
 .exhibit .profile .onstage {
   aspect-ratio: 0.9;
   object-position: 50% 36%;
-}
-.exhibit .profile .portraits figcaption {
-  font-family: Caveat, cursive;
-  color: #ffd8ae;
 }
 .exhibit .personal .ml-life {
   gap: 7%;
@@ -2372,18 +2377,17 @@ main:has(.scene.gov) {
   .exhibit .frame > .art,
   .exhibit .portraits img,
   .exhibit .award,
-  .exhibit .catalog:not(.filtered) .cover:not([hidden]),
   .exhibit .hardware {
     animation: folio-lift 0.65s cubic-bezier(0.24, 0.75, 0.23, 0.99) both;
   }
-  .exhibit .award:nth-child(2),
-  .exhibit .cover:nth-child(2),
   .exhibit .portraits .trophy {
-    animation-delay: 0.09s;
+    animation-delay: 0.1s;
   }
-  .exhibit .award:nth-child(3),
-  .exhibit .cover:nth-child(n + 3) {
-    animation-delay: 0.15s;
+  .exhibit .award:nth-child(2) {
+    animation-delay: 0.045s;
+  }
+  .exhibit .award:nth-child(3) {
+    animation-delay: 0.09s;
   }
   .exhibit .cover:is(:hover, :focus-visible) .ml-ic,
   .exhibit .launch:hover .ml-ic {
@@ -2407,8 +2411,6 @@ main:has(.scene.gov) {
       background 0.25s,
       border-color 0.25s;
   }
-  .exhibit .filters button:hover,
-  .exhibit .filmnav button:hover,
   .exhibit .launch:hover {
     transform: translateY(-2px);
   }
@@ -2428,38 +2430,18 @@ main:has(.scene.gov) {
   }
 
   .ml-top .ml-logo:hover {
-    transform: translateY(-2px) rotate(-3deg);
-  }
-  .ml-top .ml-navlinks.ml-open a {
-    animation: folio-enter 0.29s ease both;
-  }
-  .ml-navlinks.ml-open a:nth-child(2) {
-    animation-delay: 0.04s;
-  }
-  .ml-navlinks.ml-open a:nth-child(3) {
-    animation-delay: 0.08s;
-  }
-  .ml-navlinks.ml-open a:nth-child(4) {
-    animation-delay: 0.12s;
+    transform: translateY(-1px);
   }
   .ml-menu span {
     transition: transform 0.24s cubic-bezier(0.2, 0.72, 0.3, 1);
   }
   [data-seq="exhibit"][data-in] > .piece,
-  .ml-project[data-in],
-  .ml-role[data-in],
-  .ml-profile[data-in],
-  .tool-group[data-in],
-  .ml-results > ul > li[data-in],
-  .career-row[data-in] > .role,
-  .ml-footer[data-in] .ml-contact,
-  .egov-page [data-in].visit,
-  .glyco-page [data-in].swarm-system,
-  .tp-world section[data-in] {
-    animation: content-arrive 0.56s var(--settle) backwards;
+  .career-row[data-in] .report-example,
+  .ml-profile[data-in] figure {
+    animation: content-arrive 0.46s var(--settle) backwards;
   }
   .exhibit .frame .device:first-child {
-    animation-delay: -4.6s;
+    animation-delay: -2.85s;
   }
   .exhibit .role summary:after {
     transition: transform 0.28s;
@@ -2482,8 +2464,8 @@ main:has(.scene.gov) {
 }
 @keyframes folio-enter {
   from {
-    opacity: 0.1;
-    translate: 0 12px;
+    opacity: 0.52;
+    translate: 0 6px;
   }
   to {
     opacity: 1;
@@ -2492,9 +2474,9 @@ main:has(.scene.gov) {
 }
 @keyframes folio-lift {
   from {
-    opacity: 0;
-    translate: 0 18px;
-    scale: 0.98;
+    opacity: 0.35;
+    translate: 0 9px;
+    scale: 0.993;
   }
   to {
     opacity: 1;
@@ -2705,11 +2687,6 @@ body[data-asleep] :is(.ml-city, .bay, .exhibit) *,
   letter-spacing: -0.015em;
   color: #ffda7a;
 }
-.exhibit .win-line svg,
-.event-heading .win-line svg {
-  flex: none;
-  align-self: center;
-}
 .exhibit .brief a.tag.champion {
   display: flex;
   align-items: flex-start;
@@ -2728,10 +2705,6 @@ body[data-asleep] :is(.ml-city, .bay, .exhibit) *,
   font-size: clamp(17px, 1.35vw, 21px);
   color: #ffda73;
 }
-.exhibit .champion .win-line svg {
-  width: 1.08em;
-  height: 1.08em;
-}
 .exhibit .champion:hover > span {
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -2746,17 +2719,9 @@ body[data-asleep] :is(.ml-city, .bay, .exhibit) *,
   letter-spacing: 0;
   text-transform: none;
 }
-.exhibit .tag.win-line svg {
-  width: 16px;
-  height: 16px;
-}
 .exhibit .award .tag.win-line {
   margin-top: 20px;
   font-size: 14px;
-}
-.exhibit .award .tag.win-line svg {
-  width: 16px;
-  height: 16px;
 }
 .exhibit .tump .brief .champion {
   filter: drop-shadow(0 2px 4px #210d04);
@@ -2802,10 +2767,6 @@ body[data-asleep] :is(.ml-city, .bay, .exhibit) *,
 }
 .event-heading .win-line {
   font-size: clamp(18px, 1.5vw, 24px);
-}
-.event-heading .win-line svg {
-  width: 1em;
-  height: 1em;
 }
 .event-heading p:last-child {
   margin: 0;
@@ -2866,15 +2827,6 @@ body[data-asleep] :is(.ml-city, .bay, .exhibit) *,
   text-underline-offset: 5px;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .win-line svg,
-  .ml-prize svg {
-    transition: transform 0.3s ease;
-  }
-  :is(.cover, .champion, .award, .ml-project):hover
-    :is(.win-line, .ml-prize)
-    svg {
-    transform: translateY(-2px) rotate(-8deg);
-  }
   .event-heading,
   .event-cover {
     animation: folio-enter 0.5s ease-out;

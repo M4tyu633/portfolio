@@ -1,3 +1,13 @@
+# Team leadership, gallery navigation and motion, December 26, 2026
+
+Matthew led the teams and presented all three Grand Champion entries. This supersedes the earlier two-project wording. The About page puts those projects and GlycoSwarm AI together. For eGovMed, use Team Lead and Full-Stack Developer. Keep Lead Developer for Tumbang Preso and state team leadership in the description. The website and one-page résumé read project titles from src/content/project-roles.json. The editable Word export and linked PDF were checked together.
+
+Keep the results link and short win labels free of trophy icons. Use Projects and On stage for the two gallery views. The music waveform controls playback, with volume available on play and by pressing Arrow Down. Forecasting Bot has no restore control. Toggle a game twice to return to its original outcome.
+
+Local checks before release covered the updated résumé, touch and keyboard navigation, the eight desktop and mobile interactive examples, automated accessibility and WebKit scene controls. Confirm the deployed revision and PDF separately after publication.
+
+---
+
 # Skyline and portfolio motion, December 26, 2026
 
 The Manila hero now returns as an illustrated waterfront after dark at the contact section. Redraw the original night panorama with node scripts/draw-waterfront.mjs. Its 1080 × 184 source coordinates also determine the moon, lights and boat positions in skyline.css. The project medals are custom decorative illustrations. Competition photos, captions, dates and roles still come from the existing entries.

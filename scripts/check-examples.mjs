@@ -14,15 +14,14 @@ const checks = {
     await expect(panel.locator(".fc-scoreline")).toContainText(
       "3 wins · 7 losses",
     );
-    await panel.getByRole("button", { name: "Restore example" }).click();
+    await expect(result).toContainText("0.3700");
     await panel.getByRole("slider").press("End");
-    await expect(result).toContainText("0.3000");
-    await panel
-      .getByRole("button", { name: "Game 3, home win" })
-      .press("Space");
-    await expect(result).toContainText("0.2000");
-    await panel.getByRole("button", { name: "Restore example" }).click();
-    await expect(result).toContainText("0.2100");
+    await expect(result).toContainText("0.7000");
+    const third = panel.getByRole("button", { name: "Game 3, home win" });
+    await third.press("Space");
+    await expect(result).toContainText("0.8000");
+    await third.press("Space");
+    await expect(result).toContainText("0.7000");
   },
   async khanpanion(panel) {
     await panel.getByRole("button", { name: "Show hint" }).click();

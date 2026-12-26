@@ -3,7 +3,7 @@ import { useState } from "react";
 import { championFor } from "@/content/champions";
 import Image from "next/image";
 import Link from "next/link";
-import { Arrow, Cup } from "@/components/ui/Signal";
+import { Arrow } from "@/components/ui/Signal";
 import { projectNotes } from "@/content/portfolio";
 
 function Poster({ slug, image }: { slug: string; image?: string }) {
@@ -43,58 +43,40 @@ function Poster({ slug, image }: { slug: string; image?: string }) {
   );
 }
 
-export default function GalleryProjects({ all = false }: { all?: boolean }) {
-  const [stage, setStage] = useState(false);
+export default function GalleryProjects({ count }: { count: number }) {
+  const [view, setView] = useState<"build" | "stage" | null>(null);
+  const stage = view === "stage";
   return (
     <>
-      {!all && (
-        <div
-          className="ml-view"
-          role="group"
-          aria-label="My work on the winning projects"
-        >
-          {["What I built", "What I presented"].map((label, i) => (
+      <div className="ml-sectionhead gallery-heading">
+        <h2 id="work-title">Selected work</h2>
+        <div className="ml-view" role="group" aria-label="Selected work view">
+          {(["build", "stage"] as const).map((key, i) => (
             <button
-              key={label}
+              key={key}
               type="button"
               aria-pressed={stage === (i === 1)}
               aria-controls="selected-projects"
-              onClick={() => setStage(i === 1)}
+              onClick={() => {
+                if ((view ?? "build") !== key) setView(key);
+              }}
             >
-              <svg
-                viewBox="0 0 24 24"
-                width="19"
-                height="19"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path
-                  d={
-                    i === 0
-                      ? "M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"
-                      : "M8 6a4 4 0 0 1 8 0v5a4 4 0 0 1-8 0zM5 10v1a7 7 0 0 0 14 0v-1M12 18v4M9 22h6"
-                  }
-                />
-              </svg>
-              {label}
+              {key === "build" ? "Projects" : "On stage"}
             </button>
           ))}
         </div>
-      )}
+        <Link className="ml-more" href="/work">
+          All {count} projects <Arrow />
+        </Link>
+      </div>
       <div
         className="ml-projects"
         id="selected-projects"
-        data-view={stage ? "stage" : "build"}
+        data-view={view ?? "build"}
+        data-switched={view ? "" : undefined}
       >
-        {projectNotes.slice(0, all ? projectNotes.length : 3).map((project) => (
-          <article
-            className={project.credit ? "ml-project" : "ml-project ml-extra"}
-            key={project.slug}
-          >
+        {projectNotes.slice(0, 3).map((project) => (
+          <article className="ml-project" key={project.slug}>
             {stage && project.presentation ? (
               <div className="ml-poster ml-story-photo">
                 <Image
@@ -118,10 +100,9 @@ export default function GalleryProjects({ all = false }: { all?: boolean }) {
                   ? project.presentation.text
                   : project.description}
               </p>
-              {all && <span className="ml-stack">{project.stack}</span>}
+
               {project.credit && (
                 <div className="ml-prize">
-                  <Cup />
                   <span>
                     <strong>Grand Champion</strong>
                     {project.credit}

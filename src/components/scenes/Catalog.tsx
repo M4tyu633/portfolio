@@ -2,7 +2,7 @@
 import { useState, useLayoutEffect, useRef, type ReactNode } from "react";
 import Link from "next/link";
 import { championFor } from "@/content/champions";
-import { Cup, Arrow } from "@/components/ui/Signal";
+import { Arrow } from "@/components/ui/Signal";
 import { useMotion } from "../chrome/Motion";
 import { ScenePause } from "./SceneControls";
 import { scenes } from "@/content/scenes";
@@ -33,24 +33,35 @@ export default function Catalog({ art }: { art: Record<string, ReactNode> }) {
       end: el.getBoundingClientRect(),
     }));
     starts.clear();
-    const animations = moves.map(({ el, start, end }) => {
-      const x = start ? start.left - end.left : 0,
-        y = start ? start.top - end.top : 0;
-      const nearby =
-        start && Math.abs(y) < innerHeight && Math.abs(x) < innerWidth;
-      return el.animate(
-        [
+    const animations = moves
+      .filter(({ end }) => end.top < innerHeight && end.bottom > 0)
+      .map(({ el, start, end }, index) => {
+        const x = start ? start.left - end.left : 0,
+          y = start ? start.top - end.top : 0;
+        const nearby =
+          start &&
+          start.top < innerHeight &&
+          start.bottom > 0 &&
+          Math.abs(y) < innerHeight * 0.78;
+        const distance = nearby ? Math.hypot(x, y) : 0;
+        return el.animate(
+          [
+            {
+              transform: nearby
+                ? "translate(" + x + "px," + y + "px)"
+                : "translateY(7px)",
+              opacity: nearby ? 1 : 0.2,
+            },
+            { transform: "none", opacity: 1 },
+          ],
           {
-            transform: nearby
-              ? "translate(" + x + "px," + y + "px)"
-              : "translateY(9px)",
-            opacity: nearby ? 1 : 0.5,
+            duration: nearby ? Math.min(430, 205 + distance * 0.3) : 245,
+            easing: "cubic-bezier(.21,.75,.24,1)",
+            delay: nearby ? 0 : Math.min(75, index * 25),
+            fill: "backwards",
           },
-          { transform: "none", opacity: 1 },
-        ],
-        { duration: 320, easing: "cubic-bezier(.2,.78,.18,1)" },
-      );
-    });
+        );
+      });
     return () => animations.forEach((a) => a.cancel());
   }, [active]);
   const projects = Object.entries(scenes);
@@ -96,15 +107,9 @@ export default function Catalog({ art }: { art: Record<string, ReactNode> }) {
               {art[slug]}
             </div>
             {championFor(slug) ? (
-              <div className="tag win-line">
-                <Cup />
-                Grand Champion
-              </div>
+              <div className="tag win-line">Grand Champion</div>
             ) : item.theme === "court" ? (
-              <div className="tag win-line">
-                <Cup />
-                {item.subject}
-              </div>
+              <div className="tag win-line">{item.subject}</div>
             ) : (
               <div className="tag">{item.subject}</div>
             )}

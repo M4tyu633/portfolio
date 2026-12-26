@@ -32,6 +32,7 @@ export default function Waterfront() {
                 left: x + "%",
                 top: [22, 17, 13, 9, 29, 17, 20][i] + "%",
                 animationDelay: -i * 2.21 + "s",
+                animationDuration: 4.6 + i * 0.48 + "s",
               }}
             />
           ))}
@@ -43,6 +44,7 @@ export default function Waterfront() {
                 left: x + "%",
                 top: [81, 84, 87, 82, 85][i] + "%",
                 animationDelay: -i * 0.59 + "s",
+                animationDuration: 2.5 + i * 0.57 + "s",
               }}
             />
           ))}

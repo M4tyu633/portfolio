@@ -4,31 +4,8 @@ import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import { useMotion } from "./Motion";
 
-const reveal = [
-  "[data-seq]",
-  ".ml-project",
-  ".ml-role",
-  ".ml-profile",
-  ".ml-results > ul > li",
-  ".ml-footer",
-  ".career-row",
-  ".visit",
-  ".swarm-system",
-  ".tp-world section",
-  ".ml-sectionhead",
-  ".fc-feature",
-  ".tool-group",
-  ".speaking",
-  ".ml-cert",
-  ".ml-life",
-  ".event-account",
-  ".project-line",
-  ".spec",
-  ".ml-results-head",
-  ".experiment",
-  ".world-ending",
-  ".fc-story",
-].join(",");
+const reveal =
+  "[data-seq],.ml-profile,.career-row,.speaking,.project-line,.tp-world .upm-stage";
 const loops = ".cover,.scene,.hardware,.wreath,.ml-cover,.waterfront";
 
 // A single observer per route also suspends looping artwork outside the viewport.
@@ -71,7 +48,7 @@ export default function Choreograph() {
     if (paused || !matchMedia("(hover:hover) and (pointer:fine)").matches)
       return;
     const regions = document.querySelectorAll<HTMLElement>(
-      ".ml-cover,.ml-project,.cover,.scene .frame,.profile .portraits,.fc-hero,.hardware,.award",
+      ".ml-cover,.ml-project:has(.ml-tump),.cover,.scene .frame,.profile .portraits,.fc-hero,.hardware,.award",
     );
     let frame = 0;
     const move = (event: PointerEvent) => {

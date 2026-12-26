@@ -90,10 +90,7 @@ export default function ForecastCourt() {
                   strokeWidth="2"
                 >
                   <circle cx="20" cy="20" r="18" />
-                  <path
-                    d="M2 20H38M20 2V38M8 6Q22 20 8 34M32 6Q18 20 32 34"
-                    transform="rotate(-32 20 20)"
-                  />
+                  <path d="M2 20H38M20 2V38M8 6Q22 20 8 34M32 6Q18 20 32 34" />
                 </svg>
                 <span>{win ? "W" : "L"}</span>
               </button>
@@ -116,18 +113,6 @@ export default function ForecastCourt() {
                   wins * 10 +
                   "% win rate."}
             </p>
-          </div>
-          <div className="fc-reset">
-            <span>Lower scores are better</span>
-            <button
-              type="button"
-              onClick={() => {
-                setChance(70);
-                setGames(sample);
-              }}
-            >
-              Restore example
-            </button>
           </div>
         </div>
       </div>
