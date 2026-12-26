@@ -46,11 +46,6 @@ const SHOWCASE = [
     caption: "The game on the LED wall.",
   },
   {
-    src: `${M}/event-stage.webp`,
-    alt: "The BH Studios team on stage with the Tumbang Preso menu behind them.",
-    caption: "The menu on the big screen.",
-  },
-  {
     src: `${M}/event-crowd.webp`,
     alt: "A seated audience watching a presentation about the game.",
     caption: "The audience at Intel Gamer Days.",
@@ -197,11 +192,9 @@ export default function TumbangPage() {
                 <p className="game-label">Gear Up NCR 2026</p>
                 <h2 id="result">Grand Champion</h2>
                 <p>
-                  BH Studios won the regional challenge and was selected to
-                  represent NCR at the national finals. I built the game and
-                  presented it to the judges. Paul Andrei Recio, Clarence
-                  Pagaduan, Harry Gomez and Hans Xavier Lao handled the work
-                  outside the code.
+                  As lead developer, I presented the game to the judges. Tumbang
+                  Preso won the regional challenge and was selected to represent
+                  NCR at the national finals.
                 </p>
                 <Link href="/achievements/gear-up-ncr" className="game-link">
                   Read the competition story →

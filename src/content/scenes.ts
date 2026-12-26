@@ -1,3 +1,4 @@
+import { contest, forecastingBot } from "./projects/forecasting-bot";
 export type Scene = {
   name: string;
   theme: string;
@@ -20,7 +21,7 @@ export const scenes: Record<string, Scene> = {
     tag: "Team lead and developer",
     preview: "Find the skill behind a wrong answer and practice it.",
     intro:
-      "When a student gets a problem wrong, Khanpanion works backward to the skill they missed. I led the team and built the learning engine.",
+      "When a student gets a problem wrong, Khanpanion works backward to the skill they missed. I led the team, built the learning engine and gave the winning pitch.",
     action: "Try Khanpanion",
     facts: [
       "Team lead and developer",
@@ -38,7 +39,7 @@ export const scenes: Record<string, Scene> = {
     tag: "Full-stack developer",
     preview: "Book a hospital visit and pay from one phone.",
     intro:
-      "Patients can sign in, describe symptoms, book a hospital visit and pay from one phone. I worked across the full stack and integrated the eight government services behind it.",
+      "Patients can sign in, describe symptoms, book a hospital visit and pay from one phone. I integrated eight government services and demonstrated them live to the judges.",
     action: "Try a sample visit",
     facts: [
       "Full-stack developer",
@@ -53,14 +54,27 @@ export const scenes: Record<string, Scene> = {
     theme: "tump",
     subject: "Multiplayer",
     filter: "Games",
-    tag: "Sole developer",
+    tag: "Lead Developer",
     preview: "Play the Filipino street game online with four players.",
     intro:
-      "The Filipino street game, rebuilt for four players online. I made it alone in five days, from the slipper physics to the multiplayer servers.",
+      "I led development of this four-player Filipino street game. I had five days to build the slipper physics, bots and networking before I pitched it to the judges.",
     action: "Watch gameplay",
-    facts: ["Sole developer", "Godot and ENet", "Built in five days"],
+    facts: ["Lead Developer", "Godot and ENet", "Built in five days"],
     introLink: "#s03",
     example: "Compare hits",
+  },
+  "forecasting-bot": {
+    name: forecastingBot.title,
+    theme: "court",
+    subject: contest.rank,
+    filter: "AI & data",
+    tag: contest.name,
+    preview: "I built a bot to predict ten outcomes per NBA game.",
+    intro: forecastingBot.did,
+    action: "View competition",
+    facts: [contest.name, contest.pool, contest.period],
+    introLink: "#experiment",
+    example: "Make a prediction",
   },
   "chip-8-emulator": {
     name: "CHIP-8",

@@ -18,6 +18,7 @@
 @import "./css/portfolio.css";
 @import "./css/experiments.css";
 @import "./css/reading.css";
+@import "./css/forecast.css";
 
 /* Shared gallery tokens. Each project world overrides its own palette.
    Current art direction: docs/RESEARCH-AND-ART-DIRECTION.md. */

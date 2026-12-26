@@ -1,3 +1,4 @@
+import { ForecastFeature } from "@/components/scenes/ForecastArt";
 import Image from "next/image";
 import Link from "next/link";
 import Nav from "@/components/chrome/Nav";
@@ -31,8 +32,8 @@ export default function Home() {
                 <Link href="/experience#nvidia">
                   NVIDIA Campus&nbsp;Ambassador
                 </Link>
-                . I design interfaces, build tools for retail teams and teach
-                people to run AI locally.
+                . I led development on two of my winning projects and pitched
+                all three to the judges.
               </p>
               <Link href="/awards" className="ml-wins">
                 <Cup />
@@ -66,6 +67,7 @@ export default function Home() {
             </Link>
           </div>
           <GalleryProjects />
+          <ForecastFeature />
         </section>
         <section
           id="experience"
@@ -115,21 +117,21 @@ export default function Home() {
           <div>
             <h2 id="bio-title">About me</h2>
             <p>
-              I study computer science at UP Manila, where I’m a University
-              Scholar and a DOST Undergraduate Scholar. Before I started
-              entering hackathons, I spent three years in competitive debate.
+              I’m a computer science student at UP Manila and a DOST scholar. I
+              spent three years in competitive debate before my first hackathon.
             </p>
             <p>
-              I also give talks and hands-on workshops about local AI. At eGov
-              Hackathon PH, I presented a patient’s visit from sign-in to
-              payment.
+              At the AMD Developer Hackathon, I led an international team across
+              time zones. I also give NVIDIA workshops on running AI locally,
+              from a first demo for beginners to technical sessions for
+              developers.
             </p>
             <div className="ml-links">
               <Link className="ml-more" href="/about">
                 More about me <Arrow icon="right" />
               </Link>
-              <Link className="ml-more" href="/about#speaking">
-                Talks and workshops <Arrow icon="right" />
+              <Link className="ml-more" href="/about#leadership">
+                Leadership and speaking <Arrow icon="right" />
               </Link>
             </div>
           </div>

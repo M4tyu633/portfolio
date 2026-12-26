@@ -7,7 +7,7 @@ if (!["localhost", "127.0.0.1"].includes(new URL(base).hostname))
   throw Error("Use a local preview");
 const sections = [
   ["home", "Matthew Labrador", "Software engineering in Manila", "scene"],
-  ["work", "Seven projects", "Apps, games and machine learning", "shelf"],
+  ["work", "Eight projects", "Apps, games and machine learning", "shelf"],
   ["experience", "Experience", "PC Express and NVIDIA Philippines", "board"],
   [
     "about",
@@ -25,7 +25,7 @@ const sections = [
     "gear-up-ncr",
     "Tumbang Preso",
     "Gear Up NCR Esports Game Dev Challenge",
-    "/work/tumbang/team-stage.webp",
+    "/work/tumbang/gamer-days-match.webp",
   ],
   ["egov-hackathon", "eGovMed", "eGov Hackathon PH", "/work/egovmed/team.webp"],
   [
@@ -57,13 +57,11 @@ try {
         ),
       );
     });
-    await p
-      .locator(".share-stage")
-      .screenshot({
-        path: "public/share/" + key + ".jpg",
-        quality: 94,
-        animations: "disabled",
-      });
+    await p.locator(".share-stage").screenshot({
+      path: "public/share/" + key + ".jpg",
+      quality: 94,
+      animations: "disabled",
+    });
   };
   await load("/work");
   const projects = await p
@@ -78,6 +76,8 @@ try {
       ]),
     );
   for (const [key, title, desc, visual, art] of [...projects, ...sections]) {
+    if (process.argv.length > 2 && !process.argv.slice(2).includes(key))
+      continue;
     await load(
       art
         ? "/work"
@@ -148,7 +148,10 @@ try {
             '<div class="name"></div><div class="desc"></div></div>',
         );
         stage.querySelector(".name").textContent = title;
-        stage.querySelector(".desc").textContent = desc;
+        stage.querySelector(".desc").textContent =
+          key === "forecasting-bot"
+            ? "Ranked #1 in back-to-back months in The Forecasters Challenge."
+            : desc;
         stage.querySelectorAll("img").forEach((img) => (img.loading = "eager"));
         document.body.prepend(stage);
         document

@@ -1,3 +1,4 @@
+import { forecastingBot } from "./forecasting-bot";
 import type { Project } from "../types";
 import { khanpanion } from "./khanpanion";
 import { chip8 } from "./chip8";
@@ -17,6 +18,7 @@ export const projects: Project[] = [
   kneeMri,
   heartDisease,
   khanpanion,
+  forecastingBot,
 ];
 
 /** The four that take over the homepage, in homepage order. */

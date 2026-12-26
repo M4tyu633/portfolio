@@ -49,10 +49,6 @@
 }
 .exhibit .catalog .cover:nth-child(n) {
   padding: 26px 26px 13px;
-  min-height: clamp(340px, 27vw, 425px);
-}
-.exhibit .catalog .cover:is(:nth-child(-n + 2), :nth-child(n + 6)),
-.exhibit .catalog.filtered .cover:nth-child(n) {
   min-height: clamp(390px, 31.5vw, 490px);
 }
 .exhibit .catalog .cover:after {
@@ -84,30 +80,6 @@
   font-size: clamp(15px, 1.1vw, 17px);
   line-height: 1.45;
   max-width: 42ch;
-}
-.exhibit .catalog.filtered .cover:not([hidden]):last-child {
-  grid-column: 1/-1;
-}
-.exhibit .catalog.filtered .cover:not([hidden]):last-child .art {
-  max-width: 680px;
-  left: auto;
-  width: 64%;
-  bottom: 0;
-}
-.exhibit .catalog.filtered .cover:not([hidden]):last-child:after {
-  background: linear-gradient(90deg, #100a19f0, transparent 83%);
-}
-.exhibit .catalog.filtered .cover:not([hidden]):last-child .cover-purpose {
-  max-width: 36%;
-}
-.exhibit .catalog.filtered .cover:not([hidden]):last-child h2 {
-  max-width: 44%;
-}
-.exhibit .catalog.filtered .cover:not([hidden]):last-child .art .coronary {
-  width: 55%;
-}
-.exhibit .catalog.filtered .cover:not([hidden]):last-child {
-  justify-content: center;
 }
 .exhibit .directory .ml-tech {
   margin-top: clamp(60px, 6vw, 100px);
@@ -351,27 +323,6 @@
   .exhibit .catalog .cover .drawings {
     width: 67%;
   }
-  .exhibit .catalog.filtered .cover:not([hidden]):last-child {
-    justify-content: flex-end;
-  }
-  .exhibit .catalog.filtered .cover:not([hidden]):last-child .art {
-    width: 100%;
-    bottom: 27%;
-  }
-  .exhibit .catalog.filtered .cover:not([hidden]):last-child:after {
-    background: linear-gradient(
-      transparent 22%,
-      #04071854 39%,
-      #050717ec 71%,
-      #050717 100%
-    );
-  }
-  .exhibit
-    .catalog.filtered
-    .cover:not([hidden]):last-child
-    :is(.cover-purpose, h2) {
-    max-width: 100%;
-  }
   .exhibit .catalog .cover h2 {
     font-size: 27px;
   }
@@ -470,7 +421,7 @@
   position: relative;
   isolation: isolate;
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-columns: repeat(8, minmax(0, 1fr));
   gap: 6px;
   list-style: none;
   margin: 0;
@@ -479,8 +430,8 @@
 .stop-list:before {
   content: "";
   position: absolute;
-  left: 7%;
-  right: 7%;
+  left: 6.25%;
+  right: 6.25%;
   top: 24px;
   border-top: 1px solid #ffffff36;
   z-index: -1;

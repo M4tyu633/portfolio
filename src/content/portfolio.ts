@@ -7,6 +7,11 @@ export const projectNotes = [
     image: "/work/khanpanion/desk.webp",
     description:
       "I led the team and built the learning engine that traces a student’s mistake to the earlier skill they need to practice.",
+    presentation: {
+      image: "/work/khanpanion/award-stage.webp",
+      alt: "The Khan Academy Education Impact Challenge awards ceremony.",
+      text: "I showed the judges how a wrong answer about ratios could lead a student back to an earlier lesson on fractions.",
+    },
     example: { label: "Try a math problem", anchor: "experiment" },
     credit: championFor("khanpanion")?.title,
     stack: "Next.js · TypeScript",
@@ -16,6 +21,11 @@ export const projectNotes = [
     name: "eGovMed",
     description:
       "I worked across the full stack and integrated eight government services, so one app can take a patient from sign-in to payment.",
+    presentation: {
+      image: "/work/egovmed/pitch.webp",
+      alt: "Matthew pitching eGovMed on stage.",
+      text: "On my phone, I took the judges through one patient’s visit, from signing in to paying. All eight government services ran live.",
+    },
     example: { label: "Simulate a missed text", anchor: "experiment" },
     credit: championFor("egovmed")?.title,
     stack: "React · Express · Redis",
@@ -24,7 +34,12 @@ export const projectNotes = [
     slug: "tumbang-preso",
     name: "Tumbang Preso",
     description:
-      "I built this four-player version of the Filipino street game by myself in five days, including the physics, bots and online play.",
+      "As lead developer, I built the slipper physics, bots and online multiplayer for this four-player Filipino street game in five days.",
+    presentation: {
+      image: "/work/tumbang/event-wall.webp",
+      alt: "Tumbang Preso running on the main display at Intel Gamer Days.",
+      text: "I presented the game to the judges and answered their questions. Over three days on site, I also ran matches for visitors.",
+    },
     example: { label: "Compare the hit tests", anchor: "s03" },
     credit: championFor("tumbang-preso")?.title,
     stack: "Godot · GDScript · ENet",

@@ -820,7 +820,7 @@
   gap: 26px;
 }
 .exhibit .cover {
-  grid-column: span 2;
+  grid-column: span 3;
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -836,11 +836,6 @@
 }
 .exhibit .cover[hidden] {
   display: none;
-}
-.exhibit .cover:nth-child(-n + 2),
-.exhibit .cover:nth-child(n + 6) {
-  grid-column: span 3;
-  min-height: clamp(290px, 25vw, 392px);
 }
 .exhibit .cover .art {
   position: absolute;

@@ -1,3 +1,4 @@
+import { ForecastFeature } from "@/components/scenes/ForecastArt";
 import { pageMetadata } from "@/content/metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -10,7 +11,7 @@ import type { Achievement } from "@/content/types";
 export const metadata: Metadata = pageMetadata(
   "/awards",
   "Awards",
-  "Grand Champion at the Khan Academy Education Impact Challenge, eGov Hackathon PH and Gear Up NCR in 2026, plus other competitions, scholarships and AMD AI Academy training.",
+  "Three Grand Champion wins in 2026 and a #1 ranking in back-to-back months in The Forecasters Challenge. Competition results, scholarships and training.",
 );
 
 export default function AchievementsPage() {
@@ -21,6 +22,7 @@ export default function AchievementsPage() {
         <div className="honors">
           <div className="shell ml-archive">
             <Evidence />
+            <ForecastFeature awards />
             {awardGroups.map((group) => (
               <section
                 key={group.id}

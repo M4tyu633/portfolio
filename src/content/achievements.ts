@@ -19,7 +19,7 @@ export const awardGroups = [
     id: "competitions",
     title: "Other competitions",
     intro:
-      "I didn’t take first place in these, but each one shaped how I work.",
+      "More results in AI, programming, cybersecurity and debate.",
   },
   {
     id: "school",
@@ -39,18 +39,17 @@ export const achievements: Achievement[] = [
     slug: "gear-up-ncr",
     title: "Gear Up NCR Esports Game Dev Challenge",
     result: "Grand Champion",
-    org: "Team BH Studios",
+    org: "Gear Up NCR",
     year: "2026",
     tier: "A",
     project: "tumbang-preso",
     summary:
-      "I was the sole developer of Tumbang Preso for BH Studios. The game was selected to represent NCR at the national finals.",
+      "As lead developer, I built and presented the multiplayer game selected to represent NCR at nationals.",
     lede: "We waded in through knee-deep floodwater on the first morning. On the third, the game was going to nationals.",
     facts: [
       { label: "Event", value: "Gear Up NCR Esports Game Dev Challenge" },
       { label: "Dates", value: "6 to 8 August 2026" },
-      { label: "Team", value: "BH Studios" },
-      { label: "My role", value: "Lead developer, built the game solo" },
+      { label: "My role", value: "Lead Developer" },
       {
         label: "Result",
         value: "Grand Champion, representing NCR at Nationals",
@@ -64,18 +63,17 @@ export const achievements: Achievement[] = [
         blocks: [
           {
             kind: "p",
-            text: "A regional game development challenge, three days on site, judged on the build and on the pitch. BH Studios entered as a team: Paul Andrei Recio, Clarence Pagaduan, Harry Gomez, Hans Xavier Lao and me.",
+            text: "I had five days to build the competition version of Tumbang Preso. The judges scored both the game and the pitch.",
           },
           {
             kind: "p",
-            text: "I developed the game end to end: gameplay, level assembly, interface, sound integration, bots, physics and multiplayer networking. I also prepared the presentation and answered the judges' questions. The game combines custom work with licensed asset kits, as recorded in the original project.",
+            text: "As lead developer, I worked on the gameplay, levels, interface, sound, bots, physics and multiplayer networking. I also prepared the presentation and answered the judges' questions. The game combines custom work with licensed asset kits, as recorded in the original project.",
           },
           {
             kind: "figures",
             items: [
               { value: "5", label: "Days, empty project to shipped build" },
               { value: "4", label: "Players, networked" },
-              { value: "1", label: "Developer" },
             ],
           },
         ],
@@ -91,11 +89,7 @@ export const achievements: Achievement[] = [
           },
           {
             kind: "p",
-            text: "Nobody on the team ever raised missing a day as an option, which is not nothing when the water is at your knees at 7am.",
-          },
-          {
-            kind: "p",
-            text: "I built the game alone. I did not get through those three days alone.",
+            text: "I spent the next three days running matches for visitors and answering questions from the judges.",
           },
         ],
       },
@@ -120,7 +114,7 @@ export const achievements: Achievement[] = [
     slug: "egov-hackathon",
     title: "eGov Hackathon PH",
     result: "Grand Champion",
-    org: "Team Bisaya Hackers",
+    org: "UP Manila",
     year: "2026",
     tier: "A",
     project: "egovmed",
@@ -129,7 +123,6 @@ export const achievements: Achievement[] = [
     lede: "Grand Champion.",
     facts: [
       { label: "Event", value: "eGov Hackathon PH 2026" },
-      { label: "Team", value: "BH Studios, UP Manila" },
       {
         label: "My role",
         value: "Full-stack development · API integrations · patient workflows",
@@ -194,25 +187,25 @@ export const achievements: Achievement[] = [
     slug: "amd-developer-hackathon",
     title: "AMD Developer Hackathon ACT II",
     result: "Track 3 entry",
-    org: "Team Snowfall",
+    org: "GlycoSwarm AI",
     year: "2026",
     tier: "B",
     group: "competitions",
     project: "glycoswarm-ai",
     summary:
-      "I led an international team working across several time zones. We built GlycoSwarm AI, where four agents each check a different diabetes-related risk in the same lab report. I designed it so that if one agent goes down, the others still finish. I plan for failure like this in most of what I build, including eGovMed’s sample mode and Khanpanion’s saved exams.",
+      "I led an international team across time zones, coordinated how four AI agents would work together and presented GlycoSwarm to the judges.",
   },
   {
     n: "04",
     slug: "kaspersky-ctf",
     title: "Kaspersky International CTF 2026",
     result: "42nd in Asia & Oceania",
-    org: "Team Bisaya Hackers",
+    org: "UP Manila",
     year: "2026",
     tier: "B",
     group: "competitions",
     summary:
-      "Clarence Pagaduan and I were invited to represent UP Manila and the Philippines. We spent 24 hours on security challenges against teams that included working professionals and finished with 1,263 points. It was my first international CTF. I learn fastest when the people around me know more than I do.",
+      "I was invited to represent UP Manila and the Philippines. I spent 24 hours on security challenges against teams that included working professionals and finished with 1,263 points. It was my first international CTF. I learn fastest when the people around me know more than I do.",
   },
   {
     n: "05",

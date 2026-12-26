@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 420">
+  <defs>
+    <radialGradient id="leather" cx="34%" cy="19%" r="78%" fx="23%" fy="23%">
+      <stop stop-color="#ffd388"/><stop offset=".36" stop-color="#ff9643"/><stop offset=".66" stop-color="#f75720"/><stop offset=".89" stop-color="#b32d25"/><stop offset="1" stop-color="#421d30"/>
+    </radialGradient>
+    <radialGradient id="edge" cx="59%" cy="58%" r="59%">
+      <stop offset=".76" stop-color="#fff5c3" stop-opacity="0"/><stop offset=".96" stop-color="#ffd984" stop-opacity=".48"/><stop offset="1" stop-color="#fff3c7"/>
+    </radialGradient>
+    <linearGradient id="seam" x2=".8" y2="1">
+      <stop stop-color="#5e241d"/><stop offset=".4" stop-color="#2b1726"/><stop offset="1" stop-color="#100f23"/>
+    </linearGradient>
+    <pattern id="grip" width="7" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-14)">
+      <path fill="#ffd196" opacity=".65" d="M0 5a2.7 2.7 0 0 1 5.4 0M3.5 10a2.7 2.7 0 0 1 5.4 0"/>
+      <circle cx="2.7" cy="4.5" r="2.35" fill="#7f201e"/><circle cx="6" cy="10" r="2.2" fill="#7f201e"/>
+    </pattern>
+    <clipPath id="ball"><circle cx="210" cy="210" r="204"/></clipPath>
+    <path id="panels" d="M-4 199C112 112 263 124 428 241 M181 -5C250 97 259 264 192 430 M-9 132 C107 152 211 107 292 18 M-6 260 C133 147 300 195 369 373"/>
+  </defs>
+  <g clip-path="url(#ball)">
+    <circle cx="210" cy="210" r="204" fill="url(#leather)"/>
+    <circle cx="210" cy="210" r="204" fill="url(#grip)" opacity=".24"/>
+    <g transform="rotate(-27 210 210)" fill="none">
+      <use href="#panels" stroke="#ffbc66" stroke-width="14" opacity=".48" y="1.7"/>
+      <use href="#panels" stroke="#92301a" stroke-width="13" opacity=".6" y="-1.3"/>
+      <use href="#panels" stroke="url(#seam)" stroke-width="10.3"/>
+    </g>
+    <circle cx="210" cy="210" r="205" fill="url(#edge)"/>
+    <path d="M94 373A201 201 0 0 0 411 212" stroke="#c278b8" stroke-width="3" fill="none" opacity=".42"/>
+  </g>
+</svg>

@@ -1,3 +1,4 @@
+import { CourtArt } from "./ForecastArt";
 import Image from "next/image";
 import Notebook from "./Notebook";
 import Swarm from "./Swarm";
@@ -74,6 +75,8 @@ export function Artwork({
           )}
         </>
       );
+    case "court":
+      return <CourtArt />;
     case "chip":
       return <Arcade />;
     case "gly":

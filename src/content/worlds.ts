@@ -153,7 +153,7 @@ export const entrances: Entrance[] = [
     n: "01",
     title: "Tumbang Preso",
     line: "A four-player online game of the Filipino street game, built from an empty project to a competition build in five days.",
-    did: "I built the whole game.",
+    did: "I led development of the game.",
     result: "Grand Champion · Gear Up NCR 2026",
     href: "/work/tumbang-preso",
     action: "Enter the build",

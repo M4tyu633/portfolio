@@ -1,3 +1,13 @@
+# Forecasting Bot and presentations, December 26, 2026
+
+The homepage shows the engineering and presentation sides of the three Grand Champion projects. The About page covers technical leadership across time zones and public speaking. Use Lead Developer for Tumbang Preso. Keep personal team rosters off the site.
+
+Forecasting Bot is project eight at /work/forecasting-bot. Its rank is a combined record for two consecutive months in The Forecasters Challenge. The organizer confirmed the first round win. The second round was still running on December 26. The 3,880 forecasts are a dated total across the two competition rounds. ₱50,000 is the monthly pool. The case study uses a fictional exercise with standard Brier scoring. Keep private forecasting code, actual forecasts, correspondence and repository links out of the project and résumé.
+
+Run node scripts/check-examples.mjs against the local production preview. The share card builder now accepts an optional list of slugs. The one-page Word résumé and PDF were rendered with Microsoft Word, with five project links. The release checks before publication included lint, a production build, 16 routes at 22 widths in Chromium, 48 filtered card checks, all 92 internal destinations and 32 automated accessibility checks across phone and desktop views. WebKit also passed 21 focused layouts. Two additional accessibility checks covered the open scoring explanation and presentation view. All 1,111 probability and win-count combinations matched the mean squared error independently calculated over ten results. The example check includes simultaneous outcome changes. No manual screen reader test was run.
+
+---
+
 # Interactive engineering examples, December 26, 2026
 
 The Work covers now have separate links to the case study and its interactive example. Home links to the three championship examples. Each project retains its primary demo and ends with a seven-project navigation line that collapses on phones. The earlier story sections still have their original links.

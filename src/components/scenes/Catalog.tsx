@@ -53,6 +53,11 @@ export default function Catalog({ art }: { art: Record<string, ReactNode> }) {
                 <Cup />
                 Grand Champion
               </div>
+            ) : item.theme === "court" ? (
+              <div className="tag win-line">
+                <Cup />
+                {item.subject}
+              </div>
             ) : (
               <div className="tag">{item.subject}</div>
             )}

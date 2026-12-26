@@ -60,16 +60,20 @@ RESUME = {
     "Selected Projects": [
         ("Khanpanion", "Team Lead and Developer", "2026", SITE + "/work/khanpanion", [
             "- **Grand Champion**, Khan Academy Education Impact Challenge 2026, with a ₱200,000 team grand prize.",
-            "- Engineered a TypeScript learning engine that traces mistakes to prerequisite skills and requires two unassisted correct answers to new problems before recording progress.",
+            "- Led the team, built a TypeScript engine that traces errors to missing skills and pitched it to the judges.",
         ]),
         ("eGovMed", "Full-Stack Developer", "2026", SITE + "/work/egovmed", [
             "- **Grand Champion**, eGov Hackathon PH 2026. Presented the live demo to the judges.",
-            "- Integrated eight government services into a React and Express app for patient sign-in, symptom assessment, booking and payment, with a sample mode that keeps the app usable when a service is offline.",
+            "- Linked eight government services in React and Express for sign-in, symptom checks, booking and payment.",
         ]),
-        ("Tumbang Preso", "Sole Developer, BH Studios", "2026", SITE + "/work/tumbang-preso", [
+        ("Tumbang Preso", "Lead Developer", "2026", SITE + "/work/tumbang-preso", [
             "- **Grand Champion**, Gear Up NCR Esports Game Dev Challenge 2026. Selected to represent NCR at nationals.",
-            "- Programmed a four-player online game in five days with Godot and ENet. Deployed dedicated Linux servers with join codes for matches between players on different networks.",
+            "- Built a four-player game in five days with Godot and ENet, hosted it on Linux and presented it to the judges.",
             "- Replaced engine collision callbacks with host-side distance checks after they missed 16 of 36 test contacts.",
+        ]),
+        ("Forecasting Bot", "The Forecasters Challenge", "2026", SITE + "/work/forecasting-bot", [
+            "- **Ranked #1 in back-to-back months** in an NBA forecasting contest with a ₱50,000 monthly prize pool.",
+            "- Built a statistical forecasting system that submitted 3,880 predictions across ten questions per NBA game.",
         ]),
         ("Knee MRI Reader", "Machine Learning Project", "2026", SITE + "/work/knee-mri-reader", [
             "- Trained a PyTorch ensemble on 4,407 MRI studies to score 12 findings and built a web viewer for comparing its scores with radiology reports. Measured 0.843 macro AUC, strict out-of-fold, on 58 expert-labeled studies.",

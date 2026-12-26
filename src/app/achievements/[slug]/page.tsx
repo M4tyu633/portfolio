@@ -60,15 +60,15 @@ const stories = {
       "Our idea was to assess patients before they line up, so they could find the right department before leaving home. We proposed Philippine General Hospital as a pilot site.",
   },
   "tumbang-preso": {
-    intro: "We waded through knee-deep water with our laptops over our heads.",
+    intro: "I carried my laptop through knee-deep water to get to the competition.",
     heading: "Three days in a typhoon",
     paragraphs: [
-      "The competition ran through a typhoon. Paul Andrei Recio, Clarence Pagaduan, Harry Gomez, Hans Xavier Lao and I entered as BH Studios.",
-      "I had five days to build the game. After that came three days on site, playing matches with visitors and answering the judges’ questions.",
+      "As lead developer, I built the game’s physics, bots and networking. The deadline was five days.",
+      "A typhoon hit during the competition. I still made it to the venue all three days, ran matches for visitors and presented the game to the judges.",
     ],
-    caption: "BH Studios on stage after winning Gear Up NCR.",
+    caption: "A visitor playing Tumbang Preso at Intel Gamer Days.",
     detail: "/work/tumbang/trophies.webp",
-    detailAlt: "The Gear Up NCR trophy surrounded by the team’s certificates.",
+    detailAlt: "The Gear Up NCR trophy, medals and certificates.",
     outcome: "Representing NCR",
     after:
       "Tumbang Preso was selected to represent NCR at the national finals in General Santos City. People have also played it at PC Express’s Intel Gamer Days booth and in a tournament at UP Manila.",

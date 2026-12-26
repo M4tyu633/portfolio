@@ -2,11 +2,13 @@ import Link from "next/link";
 import { scenes } from "@/content/scenes";
 import { Arrow } from "@/components/ui/Signal";
 
-// Small marks for the seven projects, drawn on the same 24-unit grid.
+// Small marks for the projects, drawn on the same 24-unit grid.
 const marks: Record<string, string> = {
   khan: "M5 21V3h10l4 4v14l-7-4z M14 3v5h5 M9 10h.1M15 10h.1 M9 13q3 3 6 0",
   gov: "M5 2h14v20H5z M12 6v8m-4-4h8 M11 18h2",
   tump: "M7 5c0-3 10-3 10 0s-10 3-10 0v14c0 3 10 3 10 0V5 M7 10q5 2 10 0M7 16q5 2 10 0M3 9l-1-2M21 14l1 2",
+  court:
+    "M22 12a10 10 0 1 1-20 0a10 10 0 0 1 20 0M5 5l14 14M5 19 19 5M2 10Q10 10 10 2M14 22Q14 14 22 14",
   chip: "M2 4h20v14H2zM6 8h3m3 0h2m3 0h1M6 11h2m3 0h2m1 4h3M8 21h8",
   gly: "M4 10a2 2 0 1 0 0 4a2 2 0 1 0 0-4 M20 10a2 2 0 1 0 0 4a2 2 0 1 0 0-4M6 12h12M6 11l5-6h2l5 6M6 13l5 6h2l5-6",
   mri: "M2 7l10-5 10 5-10 5z M2 12l10 5 10-5M2 17l10 5 10-5",

@@ -8,7 +8,7 @@ import { technicalIndex } from "@/content/site";
 export const metadata: Metadata = pageMetadata(
   "/work",
   "Work",
-  "A study app, a hospital visit app, an online street game, a CHIP-8 emulator and three AI projects. Three of the seven were Grand Champions in 2026.",
+  "Eight projects, including three Grand Champion builds and an NBA forecasting bot that ranked #1 in back-to-back months in The Forecasters Challenge.",
 );
 export default function Work() {
   return (

@@ -57,7 +57,7 @@ function RoomExit({ href, label }: { href: string; label: string }) {
  *
  * Under it, the credit block. It is a list of the things he personally made,
  * set like film credits rather than as six capability cards, because the claim
- * being made — one person made all of this in five days — is a LIST, and the
+ * being made — a five-day build — is a LIST, and the
  * card version of a list is just a list with more boxes.
  * ------------------------------------------------------------------------ */
 const TUMBANG_CREDITS = [
@@ -191,7 +191,7 @@ export function TumbangWorld({ project }: { project: Project }) {
             claim being made; it is now a list that looks like this game. */}
         <div className="tp-credits tp-plaque" data-seq="credits">
           <p className="tp-label tp-credits-head">
-            Built by one person · 5 days
+            Lead Developer · 5 days
           </p>
           <ol className="tp-ledger">
             {TUMBANG_CREDITS.map(([what, how]) => (

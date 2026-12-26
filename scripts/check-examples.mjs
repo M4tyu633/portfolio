@@ -3,6 +3,26 @@ import { chromium, expect } from "@playwright/test";
 
 const baseURL = process.argv[2] ?? "http://127.0.0.1:3826";
 const checks = {
+  async "forecasting-bot"(panel) {
+    const result = panel.getByRole("status");
+    await expect(result).toContainText("0.2100");
+    const games = panel.locator(".fc-games button");
+    await games.evaluateAll((buttons) =>
+      buttons.forEach((button) => button.click()),
+    );
+    await expect(panel.locator(".fc-scoreline")).toContainText(
+      "3 wins · 7 losses",
+    );
+    await panel.getByRole("button", { name: "Restore example" }).click();
+    await panel.getByRole("slider").press("End");
+    await expect(result).toContainText("0.3000");
+    await panel
+      .getByRole("button", { name: "Game 3, home win" })
+      .press("Space");
+    await expect(result).toContainText("0.2000");
+    await panel.getByRole("button", { name: "Restore example" }).click();
+    await expect(result).toContainText("0.2100");
+  },
   async khanpanion(panel) {
     await panel.getByRole("button", { name: "Show hint" }).click();
     await panel.getByRole("button", { name: /^−/ }).click();

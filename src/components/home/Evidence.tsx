@@ -42,8 +42,8 @@ export default function Evidence() {
         <Laurel />
       </header>
       <p className="honors-intro">
-        Three Grand Champion wins in 2026, then my other competitions,
-        scholarships and training.
+        Three Grand Champion wins and a #1 ranking in back-to-back months in The
+        Forecasters Challenge.
       </p>
       <div className="podium">
         {champions.map((p) => (

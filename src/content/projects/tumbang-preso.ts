@@ -17,8 +17,8 @@ export const tumbangPreso: Project = {
   world: "tumbang",
   display: "daruma",
   oneLiner:
-    "A four-player online version of the Filipino street game, built solo in five days. Grand Champion, Gear Up NCR Esports Game Dev Challenge 2026.",
-  did: "I built the whole game.",
+    "A four-player online version of the Filipino street game, built in five days. Grand Champion, Gear Up NCR Esports Game Dev Challenge 2026.",
+  did: "I led game development and presented the competition build.",
   outcome: "Grand Champion · Gear Up NCR 2026",
   media: {
     src: "/work/tumbang/original/round-capture.webp",
@@ -47,8 +47,7 @@ export const tumbangPreso: Project = {
       "https://drive.google.com/file/d/1zadxFIYe46-x3y5XQiFOI0cB80uuZlGs/view?usp=drive_link",
   },
   facts: [
-    { label: "Role", value: "Sole developer" },
-    { label: "Team", value: "BH Studios" },
+    { label: "Role", value: "Lead Developer" },
     { label: "Event", value: "Gear Up NCR, August 6–8, 2026" },
     { label: "Result", value: "Grand Champion" },
     { label: "Nationals", value: "Selected to represent NCR" },
@@ -57,7 +56,7 @@ export const tumbangPreso: Project = {
 
   home: {
     headline: "Five days. Four players. One tin can.",
-    body: "BH Studios entered as a team. I developed the gameplay, level assembly, interface, sound integration, bots, physics and multiplayer networking.",
+    body: "As lead developer, I worked on gameplay, level assembly, interface, sound integration, bots, physics and multiplayer networking.",
     coda: "It won Grand Champion at Gear Up NCR.",
     figure: "tp-throw",
     figureCaption:
@@ -103,7 +102,7 @@ export const tumbangPreso: Project = {
     },
     {
       n: "02",
-      heading: "The team built the entry. I built the game.",
+      heading: "My work as lead developer",
       blocks: [
         {
           kind: "p",
@@ -235,7 +234,7 @@ export const tumbangPreso: Project = {
         },
         {
           kind: "p",
-          text: "I built the game alone. I did not get through those three days alone. BH Studios is Paul Andrei Recio, Clarence Pagaduan, Harry Gomez and Hans Xavier Lao, and they carried everything that was not the codebase.",
+          text: "After five days of development, I had three days on site to run matches and present the game to the judges.",
         },
       ],
     },

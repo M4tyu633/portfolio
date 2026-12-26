@@ -7,7 +7,7 @@ export const site = {
   title: "Matthew Labrador · Software Engineer in Manila",
   titleTemplate: "%s · Matthew Labrador",
   description:
-    "Software engineering intern at PC Express, NVIDIA Campus Ambassador and computer science student at UP Manila. Three Grand Champion wins in 2026 for education, health care and game development.",
+    "Software engineering intern at PC Express, NVIDIA Campus Ambassador and computer science student at UP Manila. Three Grand Champion wins and a #1 ranking in back-to-back months in The Forecasters Challenge.",
   locale: "en_PH",
 };
 
