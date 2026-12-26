@@ -1,15 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState, useSyncExternalStore } from "react";
-
-const motionQuery = "(prefers-reduced-motion: reduce)";
-
-function subscribe(callback: () => void) {
-  const media = window.matchMedia(motionQuery);
-  media.addEventListener("change", callback);
-  return () => media.removeEventListener("change", callback);
-}
+import { MotionButton, useMotion } from "../chrome/Motion";
 
 // Coordinates follow the 864 × 440 illustration so the highlights stay on the bay.
 const stars = [
@@ -39,25 +31,9 @@ const birds = [
 ];
 
 export default function ManilaScene() {
-  const reduce = useSyncExternalStore(
-    subscribe,
-    () => matchMedia(motionQuery).matches,
-    () => true,
-  );
-  const [preference, setPreference] = useState<boolean>();
-  const [inView, setInView] = useState(true);
-  const paused = preference ?? reduce;
-  useEffect(() => {
-    const scene = document.querySelector("#manila .ml-scene");
-    if (!scene || !("IntersectionObserver" in window)) return;
-    const observer = new IntersectionObserver(([entry]) =>
-      setInView(entry.isIntersecting),
-    );
-    observer.observe(scene);
-    return () => observer.disconnect();
-  }, []);
+  const { paused } = useMotion();
   return (
-    <div className="ml-scenery" id="manila" data-paused={paused || !inView}>
+    <div className="ml-scenery" id="manila" data-paused={paused}>
       <div className="ml-scene" aria-hidden="true">
         <div className="ml-city">
           <Image
@@ -69,6 +45,7 @@ export default function ManilaScene() {
             alt=""
           />
           <div className="ml-stars">
+            <b className="meteor" />
             {stars.map(([x, y], i) => (
               <i
                 key={x}
@@ -113,6 +90,7 @@ export default function ManilaScene() {
             alt=""
           />
           <div className="ml-water">
+            <b className="tower-beacon" />
             {ripples.map(([x, y, w], i) => (
               <i
                 key={x}
@@ -127,16 +105,18 @@ export default function ManilaScene() {
           </div>
           <div className="ml-trains">
             {[0, 1].map((i) => (
-              <Image
-                key={i}
-                unoptimized
-                loading="eager"
-                className="ml-train"
-                src="/manila/cars.png"
-                width={326}
-                height={40}
-                alt=""
-              />
+              <div className="ml-train" key={i}>
+                {" "}
+                <Image
+                  unoptimized
+                  loading="eager"
+                  src="/manila/cars.png"
+                  width={326}
+                  height={40}
+                  alt=""
+                />
+                <i className="train-light" />
+              </div>
             ))}
           </div>
           <Image
@@ -150,17 +130,7 @@ export default function ManilaScene() {
         </div>
         <div className="ml-mask" />
       </div>
-      <button
-        className="ml-motion"
-        type="button"
-        onClick={() => setPreference(!paused)}
-        title={paused ? "Play animation" : "Pause animation"}
-        aria-label={paused ? "Play animation" : "Pause animation"}
-      >
-        <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor">
-          <path d={paused ? "M5 3l12 7-12 7z" : "M5 4h3v12H5zm7 0h3v12h-3z"} />
-        </svg>
-      </button>
+      <MotionButton className="ml-motion" />
     </div>
   );
 }

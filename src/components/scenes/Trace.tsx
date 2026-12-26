@@ -7,6 +7,7 @@ export default function Trace() {
       preserveAspectRatio="none"
     >
       <path
+        pathLength="1000"
         fill="none"
         stroke="currentColor"
         strokeWidth="2.5"

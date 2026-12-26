@@ -22,6 +22,7 @@ export function CourtArt({ priority = false }: { priority?: boolean }) {
         </g>
         <g strokeLinecap="round" strokeLinejoin="round">
           <path
+            className="court-route"
             d="M37 302Q68 79 253 83"
             stroke="#ffce74"
             strokeWidth="3"

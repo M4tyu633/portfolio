@@ -1,3 +1,4 @@
+import ProjectMedal from "@/components/scenes/ProjectMedal";
 import { pageMetadata } from "@/content/metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -96,6 +97,7 @@ export default async function AchievementPage({
       <main id="main" className={"event-story event-" + win.slug}>
         <header className="event-heading">
           <Link href="/awards">← Awards</Link>
+          <ProjectMedal slug={win.slug} />
           <p className="win-line">
             <Cup /> Grand Champion
           </p>

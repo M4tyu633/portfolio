@@ -19,6 +19,9 @@
 @import "./css/experiments.css";
 @import "./css/reading.css";
 @import "./css/forecast.css";
+@import "./css/skyline.css";
+@import "./css/details.css";
+@import "./css/choreography.css";
 
 /* Shared gallery tokens. Each project world overrides its own palette.
    Current art direction: docs/RESEARCH-AND-ART-DIRECTION.md. */
@@ -644,7 +647,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     /* The skyline has its own pause state and a manual opt-in. */
-    *:not(.ml-city *, .exhibit *),
+    *:not(.ml-city *, .exhibit *, .bay *),
     *::before,
     *::after {
       animation-duration: 0.01ms !important;

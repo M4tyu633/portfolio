@@ -228,9 +228,17 @@ export default function Notebook() {
         />
         <g stroke="#203556" strokeWidth="3.8">
           <circle cx="246" cy="312" r="48" />
-          <path d="M246 264a48 48 0 0 1 0 96Z" fill="#14c795" />
+          <path
+            className="fraction-shade"
+            d="M246 264a48 48 0 0 1 0 96Z"
+            fill="#14c795"
+          />
           <circle cx="382" cy="312" r="48" />
-          <path d="M382 264a48 48 0 0 1 0 96Z" fill="#14c795" />
+          <path
+            className="fraction-shade"
+            d="M382 264a48 48 0 0 1 0 96Z"
+            fill="#14c795"
+          />
           <path d="M334 312h96" />
         </g>
         <path

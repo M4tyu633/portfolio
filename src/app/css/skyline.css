@@ -1,0 +1,418 @@
+/* The same train, birds and skyline stay registered against the 864x440 artwork. */
+.ml-city .ml-train {
+  position: absolute;
+}
+.train-light {
+  position: absolute;
+  left: 2%;
+  top: 55%;
+  width: 1%;
+  height: 8%;
+  box-shadow:
+    0 0 5px 2px #fff0b0b8,
+    0 0 22px 7px #ffa84482;
+  background: #fff6c6;
+}
+.train-light::before {
+  content: "";
+  position: absolute;
+  right: 100%;
+  top: -185%;
+  width: 1800%;
+  height: 620%;
+  background: linear-gradient(90deg, transparent, #ffbd5c50);
+  clip-path: polygon(0% 0%, 100% 28%, 100% 42%, 0% 100%);
+}
+.tower-beacon {
+  position: absolute;
+  left: 59.97%;
+  top: 31.64%;
+  height: 2px;
+  width: 2px;
+  background: #ffc9ab;
+  box-shadow: 0 0 6px 2px #ff582f;
+  animation: beacon 5.4s ease infinite;
+}
+@keyframes beacon {
+  0%,
+  7%,
+  14%,
+  100% {
+    opacity: 0.16;
+  }
+  3%,
+  10% {
+    opacity: 1;
+  }
+}
+.ml-cover.scene-idle .ml-city *,
+.waterfront.scene-idle .bay *,
+.waterfront:has([data-motion="paused"]) .bay * {
+  animation-play-state: paused !important;
+}
+.meteor {
+  position: absolute;
+  left: 71%;
+  top: 7%;
+  width: 7%;
+  height: 2px;
+  opacity: 0;
+  background: linear-gradient(90deg, #fff8d1, #ffbb986e 20%, transparent);
+  transform: rotate(-26deg);
+  animation: night-flight 21s 3s linear infinite;
+}
+@keyframes night-flight {
+  0% {
+    translate: 0 0;
+    opacity: 0;
+  }
+  1.1% {
+    opacity: 1;
+  }
+  4.7%,
+  100% {
+    translate: -260% 0;
+    transform: rotate(-26deg) translate(-20%, 4500%);
+    opacity: 0;
+  }
+}
+.ml-cover .ml-intro {
+  text-wrap: pretty;
+}
+.ml-cover h1 {
+  text-shadow: 0 2px 22px #100d2218;
+}
+.ml-cover .ml-primary {
+  background: linear-gradient(#ffc57c, #ffae5d);
+  box-shadow:
+    0 1px #ffdd9e inset,
+    0 4px 15px -7px #ff94467a;
+}
+.ml-cover .ml-secondary {
+  background: #10112ad1;
+  border-color: #a6a4be70;
+}
+.ml-cover .ml-primary:hover {
+  background: #ffcb91;
+}
+.ml-cover .ml-secondary:hover {
+  background: #24253e;
+}
+.ml-cover .ml-wins {
+  min-height: 36px;
+}
+.ml-cover .ml-motion,
+.bay-control {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #ffffff52;
+  color: #fffaf0;
+  border-radius: 50%;
+  background: #0b0c1c94;
+  transition:
+    background 0.22s,
+    border-color 0.22s;
+}
+:is(.ml-motion, .bay-control):hover {
+  background: #1b1a34;
+  color: var(--ml-sun);
+  border-color: currentColor;
+}
+@media (min-width: 741px) {
+  .ml-mask::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      ellipse 43% 47% at 17% 66%,
+      #090b1ac7 5%,
+      #090b1a70 55%,
+      transparent 91%
+    );
+  }
+}
+@media (max-width: 740px) {
+  .ml-city .ml-stars {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .ml-scene .meteor {
+    top: 22%;
+    left: 81%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ml-cover h1,
+  .ml-cover .ml-kicker,
+  .ml-cover .ml-intro,
+  .ml-cover .ml-links,
+  .ml-cover .ml-wins {
+    animation: arrive 0.61s cubic-bezier(0.18, 0.78, 0.2, 1) backwards;
+  }
+  .ml-cover h1 {
+    animation-delay: 0.04s;
+  }
+  .ml-cover .ml-intro {
+    animation-delay: 0.105s;
+  }
+  .ml-cover .ml-wins {
+    animation-delay: 0.14s;
+  }
+  .ml-cover .ml-links {
+    animation-delay: 0.17s;
+  }
+  .ml-point {
+    animation: pixel-land 0.54s 0.35s cubic-bezier(0.15, 0.77, 0.26, 1)
+      backwards;
+  }
+  .ml-cover .ml-primary:hover svg {
+    transform: translateX(3px);
+  }
+  .ml-cover .ml-button:active {
+    translate: 0 1px;
+  }
+  .ml-motion svg,
+  .bay-control svg {
+    transition: scale 0.22s;
+  }
+  :is(.ml-motion, .bay-control):hover svg {
+    scale: 1.13;
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0.32;
+    translate: 0 0.8rem;
+  }
+}
+@keyframes pixel-land {
+  0% {
+    opacity: 0;
+    translate: 0 -130%;
+    rotate: -75deg;
+  }
+  60% {
+    opacity: 1;
+    translate: 0 8%;
+    rotate: 0deg;
+  }
+  78% {
+    translate: 0 -17%;
+  }
+  100% {
+    translate: none;
+  }
+}
+
+/* Return to the bay after dark. The reflection band is kept in view on phones. */
+.ml-footer {
+  isolation: isolate;
+  overflow: clip;
+  background: var(--ml-bg);
+  border-top: 1px solid var(--ml-rule);
+}
+.ml-footer .ml-contact {
+  padding: clamp(56px, 5.5vw, 96px) 0 24px;
+  align-items: flex-end;
+  position: relative;
+  z-index: 1;
+}
+.ml-footer .ml-contact h2 {
+  font-size: clamp(50px, 5.35vw, 94px);
+  line-height: 1.03;
+  letter-spacing: -0.064em;
+}
+.ml-footer .ml-address {
+  margin-top: 19px;
+  gap: 16px;
+}
+.ml-footer .ml-address > a {
+  color: #d8d7e9;
+  font-size: clamp(19px, 1.87vw, 31px);
+}
+.ml-footer .ml-address > a:hover {
+  color: var(--ml-sun);
+}
+.ml-footer .ml-channels a {
+  min-height: 44px;
+  padding: 0 0 3px;
+}
+.ml-address .contact-copy button {
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.ml-address .contact-copy button svg {
+  height: 16px;
+  width: 16px;
+}
+.ml-footer .ml-end {
+  background: #0a0b19;
+  border: 0;
+  position: relative;
+  min-height: 76px;
+  padding: 16px 0;
+  gap: 16px;
+}
+.ml-end a {
+  min-height: 44px;
+}
+.ml-end a:last-child svg {
+  width: 18px;
+}
+.ml-end::before {
+  content: "";
+  position: absolute;
+  inset: 0 -50vw;
+  background: inherit;
+  z-index: -1;
+}
+.waterfront {
+  position: relative;
+  height: clamp(153px, 17.037vw, 440px);
+}
+.bay {
+  position: absolute;
+  width: 100vw;
+  height: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  overflow: hidden;
+}
+.bay-sky {
+  position: absolute;
+  inset: 0;
+  margin-inline: auto;
+  width: max(100%, 898px);
+  background: url(/manila/waterfront.webp) center/100% 100% no-repeat;
+  image-rendering: pixelated;
+  mask-image: linear-gradient(transparent 0, #000 15%);
+}
+.bay .meteor {
+  left: 49%;
+  top: 15%;
+  animation-delay: 1s;
+  animation-duration: 17s;
+}
+.bay-star {
+  position: absolute;
+  background: #fff6ca;
+  width: 2px;
+  height: 2px;
+  animation: ml-spark 5.5s infinite;
+}
+.bay-light {
+  position: absolute;
+  width: 1.4%;
+  height: 2px;
+  background: #ffc486;
+  animation: bay-glint 3.7s ease-in-out infinite;
+}
+.bay-ferry {
+  position: absolute;
+  bottom: 5%;
+  left: 0;
+  width: clamp(89px, 8.8vw, 208px);
+  animation: cross-bay 76s -24s linear infinite;
+}
+.bay-ferry svg {
+  animation: bay-bob 4.2s ease-in-out infinite;
+}
+.bay-ferry .wake {
+  animation: bay-glint 2s ease-in-out infinite;
+}
+@keyframes bay-glint {
+  0%,
+  100% {
+    opacity: 0.16;
+    translate: -50% 0;
+    scale: 0.25 1;
+  }
+  50% {
+    opacity: 0.84;
+    translate: 0 2px;
+    scale: 1 1;
+  }
+}
+@keyframes cross-bay {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100vw);
+  }
+}
+@keyframes bay-bob {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 1px;
+    rotate: 1deg;
+  }
+}
+.bay-control {
+  position: absolute;
+  right: 0;
+  bottom: 4%;
+  z-index: 1;
+  background: #090a1bdb;
+}
+@media (max-width: 897px) {
+  .bay-sky {
+    left: 62%;
+    right: auto;
+    transform: translateX(-62%);
+  }
+  .ml-footer .ml-contact {
+    align-items: start;
+    gap: 20px;
+    flex-direction: column;
+    padding-bottom: 6px;
+  }
+  .ml-footer .ml-address {
+    gap: 12px;
+  }
+  .ml-footer .ml-channels {
+    gap: 24px;
+  }
+  .ml-footer .ml-address > a {
+    font-size: clamp(16px, 4.7vw, 23px);
+  }
+  .ml-footer .ml-address .contact-copy button {
+    padding: 0;
+    width: 42px;
+    justify-content: center;
+  }
+  .ml-footer .ml-address .contact-copy button span {
+    position: absolute;
+    clip-path: inset(50%);
+    overflow: hidden;
+    white-space: nowrap;
+    width: 1px;
+    height: 1px;
+  }
+  .ml-footer .contact-copy-status {
+    right: 0;
+    top: 100%;
+  }
+  .ml-footer .ml-end {
+    padding-block: 10px;
+    min-height: 64px;
+    gap: 6px;
+  }
+}
+@media (max-width: 370px) {
+  .ml-footer .ml-end {
+    font-size: 12px;
+  }
+  .ml-footer .ml-address {
+    gap: 8px;
+  }
+}

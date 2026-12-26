@@ -1,0 +1,618 @@
+/* Short entrances run once. Content is readable without the observer. */
+@keyframes content-arrive {
+  from {
+    opacity: 0.62;
+    translate: 0 12px;
+  }
+}
+@keyframes sweep {
+  from {
+    scale: 0 1;
+  }
+  to {
+    scale: 1 1;
+  }
+}
+@keyframes wave {
+  0%,
+  100% {
+    scale: 1 1;
+  }
+  42% {
+    scale: 1 0.22;
+    stroke: #ffe2aa;
+  }
+  68% {
+    scale: 1 1.04;
+  }
+}
+@keyframes laurel {
+  from {
+    opacity: 0.3;
+    fill: #ac734c;
+  }
+  60% {
+    opacity: 1;
+    fill: #ffedb8;
+  }
+}
+@keyframes receipt {
+  from {
+    translate: 0 -5px;
+    opacity: 0.45;
+  }
+}
+@keyframes stamp {
+  0% {
+    scale: 1.11;
+    opacity: 0.48;
+    rotate: -3deg;
+  }
+  72% {
+    scale: 0.985;
+  }
+  100% {
+    scale: 1;
+    opacity: 1;
+  }
+}
+@keyframes station {
+  0% {
+    scale: 1;
+  }
+  55% {
+    scale: 1.11;
+  }
+  100% {
+    scale: 1;
+  }
+}
+@keyframes unfold {
+  from {
+    opacity: 0;
+    transform: perspective(900px) rotateX(-6deg) translateY(-5px);
+  }
+}
+@keyframes darken {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes reel {
+  from {
+    opacity: 0.5;
+    translate: var(--direction) 0;
+    scale: 0.985;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ml-top .ml-logo:hover path:last-child {
+    animation: pixel-land 0.55s var(--settle);
+  }
+  .ml-navlinks.ml-open {
+    animation: unfold 0.26s var(--settle);
+    transform-origin: center top;
+  }
+  :is(
+    .ml-sectionhead,
+    .fc-feature,
+    .speaking,
+    .ml-life,
+    .ml-cert,
+    .event-account,
+    .ml-results-head,
+    .spec,
+    .experiment,
+    .world-ending,
+    .fc-story
+  )[data-in] {
+    animation: content-arrive 0.56s var(--settle) backwards;
+  }
+  .ml-sectionhead[data-in] .ml-more,
+  .feature[data-in] .article,
+  .event-account[data-in] > div {
+    animation: content-arrive 0.58s 0.05s var(--settle) backwards;
+  }
+  .ml-project[data-in]:nth-child(2),
+  .tool-group[data-in]:nth-child(even) {
+    animation-delay: 0.06s;
+  }
+  .ml-project[data-in]:nth-child(3) {
+    animation-delay: 0.12s;
+  }
+  .ml-projects[data-view] .ml-project .ml-poster {
+    --direction: -9px;
+    animation: reel 0.44s var(--settle) backwards;
+  }
+  .ml-projects[data-view="stage"] .ml-project .ml-poster {
+    --direction: 9px;
+  }
+  .ml-projects[data-view] .ml-caption p {
+    animation-duration: 0.37s;
+  }
+  .ml-projects[data-view] .ml-story-photo img {
+    transition: transform 0.6s var(--settle);
+  }
+  .ml-project:hover .ml-story-photo img {
+    transform: scale(1.045);
+  }
+  .ml-project:nth-child(2) .ml-poster {
+    animation-delay: 35ms;
+  }
+  .ml-project:nth-child(3) .ml-poster {
+    animation-delay: 70ms;
+  }
+  .ml-home .ml-profile figure::before,
+  .ml-home .ml-profile figure::after {
+    transition: transform 0.47s var(--settle);
+  }
+  .ml-home .ml-profile figure:hover::before {
+    transform: rotate(1deg) translate(3%, 3%);
+  }
+  .ml-home .ml-profile figure:hover::after {
+    transform: rotate(90deg);
+  }
+  .ml-role .ml-company,
+  .team-demo img {
+    transition: transform 0.42s var(--settle);
+  }
+  .ml-role:has(.ml-more:hover) .ml-company {
+    transform: translateX(4px);
+  }
+  .team-demo:is(:hover, :focus-visible) img {
+    transform: translateY(-4px);
+  }
+  .tool-group dt a:is(:hover, :focus-visible) svg {
+    transform: translate(2px, -2px);
+  }
+  .exhibit .honors .leaf {
+    animation: laurel 0.58s ease-out backwards;
+  }
+  .exhibit .award .awardname svg,
+  .scene-link .ml-ic,
+  .ml-end a:last-child svg {
+    transition: transform 0.3s var(--settle);
+  }
+  .exhibit .award:is(:hover, :focus-visible) .awardname svg,
+  .scene-link:hover .ml-ic {
+    transform: translate(3px, -3px);
+  }
+  .ml-end a:last-child:hover svg {
+    transform: translateY(-4px);
+  }
+  .exhibit .award .award-shot img {
+    transition:
+      transform 0.65s var(--settle),
+      translate 0.65s var(--settle);
+  }
+  .exhibit .award:is(:hover, :focus-visible) .award-shot img {
+    transform: scale(1.045);
+  }
+  .speaking[data-in] .speaker-wave path {
+    animation-name: wave;
+    animation-duration: 0.55s;
+  }
+  .exhibit .report-example[data-filed="true"] tbody tr:last-child td {
+    animation: receipt 0.32s var(--settle);
+  }
+  .exhibit .report-example[data-filed="true"] figcaption b {
+    animation: stamp 0.34s var(--settle);
+  }
+  .exhibit .report-example[data-filed="true"] figcaption b {
+    color: #206143;
+  }
+  .exhibit .role .report-example p {
+    transition:
+      color 0.31s,
+      background 0.31s;
+  }
+  .exhibit .project-line[data-in] .wide-stops ol:before {
+    transform-origin: left;
+    animation: sweep 0.88s var(--settle);
+  }
+  .exhibit .project-line[data-in] a[aria-current] svg {
+    animation: station 0.52s 0.32s ease-out;
+  }
+  .exhibit .mobile-stops[open] .stop-list {
+    animation: content-arrive 0.29s var(--settle);
+  }
+  .exhibit .exits a .ml-ic {
+    transition: transform 0.34s var(--settle);
+  }
+  .exhibit .exits a:hover .ml-ic {
+    transform: translateX(4px);
+  }
+  .exhibit dialog[open]::backdrop {
+    animation: darken 0.25s ease-out;
+  }
+  .exhibit .piece .open-capture img {
+    transition: transform 0.58s var(--settle);
+  }
+  .exhibit .piece .open-capture span {
+    transition:
+      background 0.25s,
+      transform 0.25s;
+  }
+  .exhibit .piece .open-capture:hover span {
+    transform: scale(1.09);
+  }
+  @supports (interpolate-size: allow-keywords) and
+    (transition-behavior: allow-discrete) {
+    :is(.spec, .job-details) details::details-content {
+      interpolate-size: allow-keywords;
+      block-size: 0;
+      overflow: clip;
+      transition:
+        block-size 0.3s var(--settle),
+        content-visibility 0.3s allow-discrete;
+    }
+    :is(.spec, .job-details) details[open]::details-content {
+      block-size: auto;
+    }
+  }
+}
+/* Small depth differences. No reading surface follows the pointer. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :is(
+    .ml-cover,
+    .ml-project,
+    .frame,
+    .fc-hero,
+    .hardware,
+    .award,
+    .portraits,
+    .cover
+  ) {
+    --pan-x: calc(var(--drift-x, 0) * 1px);
+    --pan-y: calc(var(--drift-y, 0) * 1px);
+  }
+  .ml-city .ml-clouds {
+    translate: calc(var(--pan-x) * -7) calc(var(--pan-y) * -4);
+    transition: translate 1.6s var(--settle);
+  }
+  .ml-city .ml-flock {
+    translate: calc(var(--pan-x) * -12) calc(var(--pan-y) * -10);
+    transition: translate 1.1s var(--settle);
+  }
+  .ml-project .ml-poster {
+    transform: perspective(980px) rotateX(calc(-5deg * var(--drift-y, 0)))
+      rotateY(calc(5deg * var(--drift-x, 0)));
+    transition: transform 0.5s var(--settle);
+  }
+  .ml-project .ml-tump img:last-child,
+  .exhibit .portraits .trophy,
+  .exhibit .frame .buddy,
+  .exhibit .fc-hero .fc-ball,
+  .exhibit .frame .tlogo {
+    translate: calc(var(--pan-x) * 14) calc(var(--pan-y) * 14);
+    transition:
+      translate 0.55s var(--settle),
+      transform 0.49s var(--settle);
+  }
+  .exhibit .hardware .card-gpu,
+  .exhibit .frame .drawings,
+  .exhibit .frame .crt,
+  .exhibit .frame .coronary,
+  .exhibit .cover .drawings,
+  .exhibit .cover .coronary,
+  .exhibit .cover .crt,
+  .exhibit .cover .fc-ball,
+  .exhibit .frame .phones,
+  .exhibit .cover .phones {
+    translate: calc(var(--pan-x) * 9) calc(var(--pan-y) * 8);
+    transition: translate 0.69s var(--settle);
+  }
+  .exhibit .cover:hover .art {
+    scale: 1.032;
+  }
+  .exhibit .award:hover .award-shot img {
+    translate: calc(var(--pan-x) * 7) calc(var(--pan-y) * 6);
+  }
+  .exhibit .frame .civicMark,
+  .exhibit .fc-hero .fc-lines {
+    translate: calc(var(--pan-x) * -12) calc(var(--pan-y) * -10);
+    transition: translate 0.95s var(--settle);
+  }
+  .exhibit .scene .radiograph {
+    transition: transform 0.6s var(--settle);
+    transform: perspective(960px) rotateX(calc(-1.8deg * var(--drift-y, 0)))
+      rotateY(calc(1.8deg * var(--drift-x, 0)));
+  }
+}
+/* Motion inside each project belongs to the object in that scene. */
+@keyframes highlight-fraction {
+  0%,
+  54%,
+  100% {
+    fill: #14c795;
+  }
+  35% {
+    fill: #8de78f;
+  }
+}
+@keyframes phone-shine {
+  0%,
+  68% {
+    transform: translateX(-100%);
+  }
+  88%,
+  100% {
+    transform: translateX(120%);
+  }
+}
+@keyframes bounce-brick {
+  0%,
+  24%,
+  30%,
+  74%,
+  80%,
+  100% {
+    fill: #ffc263;
+  }
+  25%,
+  75% {
+    fill: #fffbe9;
+  }
+}
+@keyframes sweep-light {
+  0%,
+  64% {
+    opacity: 0;
+    translate: 0 -100%;
+  }
+  69% {
+    opacity: 1;
+  }
+  90%,
+  100% {
+    opacity: 0;
+    translate: 0 490%;
+  }
+}
+@keyframes data-arrival {
+  0%,
+  30%,
+  68%,
+  100% {
+    opacity: 0.67;
+    scale: 0.85;
+  }
+  52% {
+    opacity: 1;
+    scale: 1.08;
+  }
+}
+@keyframes ink {
+  0%,
+  70%,
+  100% {
+    opacity: 1;
+  }
+  84% {
+    opacity: 0.31;
+  }
+}
+@keyframes signal {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -184;
+  }
+}
+@keyframes plane {
+  from {
+    clip-path: inset(0 0 96% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes inlet {
+  from {
+    opacity: 0.35;
+    translate: 0 6px;
+    scale: 0.98;
+  }
+}
+@keyframes booked {
+  0% {
+    transform: translateY(-7px);
+  }
+  65% {
+    transform: translateY(2px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+.exhibit .drawings .fraction-shade {
+  animation: highlight-fraction 6s 1s ease-in-out infinite;
+}
+.exhibit .drawings .fraction-shade:last-of-type {
+  animation-delay: 1.75s;
+}
+.exhibit .device::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    111deg,
+    transparent 31%,
+    #ffffff43 47%,
+    transparent 57%
+  );
+  animation: phone-shine 10s ease-in-out infinite;
+}
+.exhibit .device:first-child::after {
+  animation-delay: -0.55s;
+}
+.exhibit .flags b:nth-child(3n) {
+  animation-duration: 5.45s;
+}
+.exhibit .flags b:nth-child(3n + 2) {
+  animation-duration: 5.25s;
+}
+.exhibit .tube::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 78%;
+  background: linear-gradient(transparent, #ffcd7520, transparent);
+  animation: sweep-light 8s linear infinite;
+}
+.exhibit .tube .contact-block {
+  animation: bounce-brick 3.2s linear infinite;
+}
+.exhibit .tube .ball.trail {
+  animation-delay: 0.045s;
+  opacity: 0.26;
+}
+.exhibit .tube .paddle {
+  fill: #ffdc92;
+}
+.exhibit .gstream > circle {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: data-arrival 3.8s linear infinite;
+}
+.exhibit .gstream > circle:last-child {
+  animation-delay: -1.9s;
+}
+.exhibit .fc-art .court-route {
+  animation: signal 6s linear infinite;
+}
+.exhibit .fc-art .fc-ink path:last-child {
+  animation: ink 4.6s linear infinite;
+}
+.exhibit .films .beam {
+  box-shadow: 0 0 16px 4px #ffae4e4d;
+}
+.exhibit .films .beam:before {
+  position: absolute;
+  content: "";
+  left: 1%;
+  height: 6px;
+  width: 6px;
+  border-radius: 50%;
+  background: #ffcc89;
+  top: -2px;
+}
+.exhibit .radiograph .filmnav button {
+  font-size: 14px;
+  min-height: 44px;
+}
+.exhibit .curve-plot circle {
+  transition:
+    fill 0.21s,
+    stroke 0.21s;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .exhibit .khan .brief h1:after {
+    transform-origin: left;
+    animation: sweep 0.6s 0.25s var(--settle) backwards;
+  }
+  .exhibit .fc-head {
+    animation: arrive 0.5s var(--settle);
+  }
+  .exhibit .films .mr[aria-hidden="false"] {
+    animation: plane 0.34s var(--settle);
+  }
+  .exhibit .radiograph .filmnav button {
+    position: relative;
+  }
+  .exhibit .radiograph .filmnav button[aria-pressed="true"]::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -2px;
+    height: 2px;
+    background: var(--tone);
+    animation: sweep 0.24s var(--settle);
+  }
+  .exhibit .paper-ticket[data-booked="true"] {
+    animation: booked 0.38s var(--settle);
+  }
+  .exhibit .fc-games button {
+    transition:
+      background 0.2s,
+      transform 0.23s var(--settle);
+  }
+  .exhibit .fc-games button:active {
+    transform: scale(0.89);
+  }
+  .exhibit .exercise-answers button:active {
+    scale: 0.98;
+  }
+  .exhibit .experiment :is(button, input[type="range"]) {
+    touch-action: manipulation;
+  }
+  .exhibit .experiment input[type="range"] {
+    touch-action: pan-y;
+  }
+  .exhibit .orientation-result img,
+  .exhibit .practice .piece {
+    animation: inlet 0.32s var(--settle);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .exhibit .device::after,
+  .exhibit .tube::before {
+    display: none;
+  }
+  .ml-project:hover .ml-story-photo img,
+  .exhibit .portraits:hover .trophy {
+    transform: none;
+  }
+  .exhibit .art .trace {
+    stroke-dasharray: none;
+  }
+}
+
+/* Input feedback is immediate even when a panel is still entering the viewport. */
+.game-test .throw-demo [role="application"] {
+  background-color: #211d1a;
+  background-image:
+    radial-gradient(circle at 50% 40%, #d6843129, transparent 59%),
+    radial-gradient(#e4b1941f 0.8px, transparent 1px);
+  background-size:
+    100% 100%,
+    16px 16px;
+  background-position: center;
+}
+.game-test .throw-demo [role="application"]:active {
+  cursor: grabbing;
+}
+.game-test .throw-demo [role="application"] > p {
+  margin: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pixel-screen i[data-erased="true"] {
+    animation: pixel-off 0.18s ease-out;
+  }
+  .fc-games button svg {
+    transition: rotate 0.32s var(--settle);
+  }
+  .fc-games button[aria-pressed="true"] svg {
+    rotate: 36deg;
+  }
+  .axis-bar b {
+    transition: width 0.1s linear;
+  }
+  .signal-summary circle {
+    transition:
+      stroke-dashoffset 0.36s var(--settle),
+      stroke 0.25s;
+  }
+  .signal-circuit [data-routed="true"] .switch-state {
+    animation: receipt 0.21s var(--settle);
+  }
+  .exhibit .filmnav button[aria-pressed="true"] {
+    border-bottom-color: transparent;
+  }
+}
+@keyframes pixel-off {
+  from {
+    scale: 0.66;
+    opacity: 0.4;
+  }
+}

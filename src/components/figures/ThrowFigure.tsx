@@ -1,5 +1,6 @@
 "use client";
 
+import { useMotion } from "../chrome/Motion";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 // Demonstrate the difference between point samples and swept segments on the same throw.
@@ -39,6 +40,11 @@ export default function ThrowFigure({
 }: {
   compact?: boolean;
 }) {
+  const { paused } = useMotion();
+  const still = useRef(paused);
+  useEffect(() => {
+    still.current = paused;
+  }, [paused]);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
 
@@ -63,6 +69,7 @@ export default function ThrowFigure({
     vel: Sample;
     dt: number;
     spin: number;
+    contactAt: number;
     resolved: Verdict | null;
   }>({
     flying: false,
@@ -72,6 +79,7 @@ export default function ThrowFigure({
     vel: { x: 0, y: 0 },
     dt: 1 / 30,
     spin: 0,
+    contactAt: Infinity,
     resolved: null,
   });
 
@@ -108,6 +116,7 @@ export default function ThrowFigure({
     s.samples = [{ ...THROWER }];
     s.t = 0;
     s.spin = 0;
+    s.contactAt = Infinity;
     s.flying = true;
     s.resolved = null;
 
@@ -129,6 +138,17 @@ export default function ThrowFigure({
 
       // Test the whole segment between samples.
       closest = Math.min(closest, segmentDistance(prev, pos, LATA));
+      if (closest <= CONTACT_R && !Number.isFinite(s.contactAt)) {
+        const dx = pos.x - prev.x,
+          dy = pos.y - prev.y;
+        const fraction = clamp(
+          ((LATA.x - prev.x) * dx + (LATA.y - prev.y) * dy) /
+            (dx * dx + dy * dy),
+          0,
+          1,
+        );
+        s.contactAt = (i + fraction) * s.dt;
+      }
 
       s.samples.push({ ...pos });
 
@@ -171,10 +191,6 @@ export default function ThrowFigure({
 
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
-
-    const reduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
 
     let w = 0;
     let h = 0;
@@ -247,10 +263,28 @@ export default function ThrowFigure({
       ctx.stroke();
       ctx.restore();
 
+      // Keep the pitch markings in world units, including after a resize.
+      ctx.save();
+      ctx.fillStyle = "#ffc56d0c";
+      ctx.fillRect(X(bx), Y(by), BOX * scale, BOX * scale);
+      ctx.lineWidth = Math.max(1, scale * 0.034);
+      ctx.strokeStyle = "#f8c99975";
+      for (const side of [-1, 1]) {
+        for (let i = 0; i < 7; i++) {
+          const x = X(BOX_CX + side * (BOX / 2 + 0.42));
+          const y = Y(by + 0.5 * i);
+          ctx.beginPath();
+          ctx.moveTo(x, y);
+          ctx.lineTo(x + side * scale * (i % 2 ? 0.1 : 0.22), y);
+          ctx.stroke();
+        }
+      }
+      ctx.restore();
+
       // The contact radius around the lata. This is the thing both tests are
       // asking about, so it is always visible.
       ctx.save();
-      ctx.strokeStyle = faint;
+      ctx.strokeStyle = "#ffdc9ba6";
       ctx.lineWidth = 1;
       ctx.setLineDash([3, 4]);
       ctx.beginPath();
@@ -320,43 +354,18 @@ export default function ThrowFigure({
 
       /* --- the taya --- */
       ctx.save();
+      ctx.strokeStyle = "#8fd6ff";
+      ctx.lineWidth = 1.5;
       ctx.fillStyle = defense;
       ctx.beginPath();
       ctx.arc(X(BOX_CX + 0.85), Y(BOX_CY + 0.75), scale * 0.17, 0, Math.PI * 2);
       ctx.fill();
+      ctx.stroke();
       ctx.restore();
 
-      /* --- the lata --- */
-      const toppled = !!s.resolved && s.resolved.hostFired && !s.flying;
-      ctx.save();
-      ctx.translate(X(LATA.x), Y(LATA.y));
-      if (toppled) ctx.rotate(0.9);
-      ctx.fillStyle = red;
-      ctx.beginPath();
-      ctx.ellipse(
-        0,
-        0,
-        LATA.r * scale * (toppled ? 1.5 : 1),
-        LATA.r * scale * (toppled ? 0.62 : 1),
-        0,
-        0,
-        Math.PI * 2,
-      );
-      ctx.fill();
-      ctx.fillStyle = rim;
-      ctx.beginPath();
-      ctx.ellipse(
-        0,
-        toppled ? 0 : -LATA.r * scale * 0.22,
-        LATA.r * scale * (toppled ? 0.6 : 0.74),
-        LATA.r * scale * (toppled ? 0.5 : 0.34),
-        0,
-        0,
-        Math.PI * 2,
-      );
-      ctx.fill();
-      ctx.restore();
-
+      /* Tip the can at contact, even when a discrete sample misses it. */
+      const impact = clamp((s.t - s.contactAt) / 0.13, 0, 1);
+      drawCan(ctx, X(LATA.x), Y(LATA.y), LATA.r * scale, impact, red, rim);
       /* --- the thrower, and the aim --- */
       ctx.save();
       ctx.fillStyle = accent;
@@ -382,10 +391,20 @@ export default function ThrowFigure({
         ctx.restore();
       }
 
+      if (!s.flying && s.samples.length === 0)
+        drawSlipper(
+          ctx,
+          X(THROWER.x),
+          Y(THROWER.y),
+          scale,
+          -Math.PI * 0.5,
+          ink,
+        );
       /* --- the slipper in flight --- */
       const wasFlying = s.flying;
       if (s.flying) {
-        s.t += reduced ? 999 : dtReal;
+        // Slow the replay so individual sample gaps remain visible.
+        s.t += still.current ? 999 : dtReal * 0.55;
         const idx = Math.floor(s.t / s.dt);
         if (idx >= s.samples.length - 1) {
           s.flying = false;
@@ -405,7 +424,7 @@ export default function ThrowFigure({
           const f = (s.t % s.dt) / s.dt;
           const px = a.x + (b.x - a.x) * f;
           const py = a.y + (b.y - a.y) * f;
-          s.spin += dtReal * 16;
+          s.spin += dtReal * 11;
           drawSlipper(ctx, X(px), Y(py), scale, s.spin, ink);
         }
       } else if (s.samples.length > 1) {
@@ -413,8 +432,10 @@ export default function ThrowFigure({
         drawSlipper(ctx, X(rest.x), Y(rest.y), scale, s.spin, ink);
       }
 
-      // Render one last frame with the can and slipper at rest.
-      if (wasFlying) raf = requestAnimationFrame(draw);
+      // A short flight can finish before the tip animation.
+      const tipping = !s.flying && s.resolved?.hostFired && impact < 1;
+      if (tipping) s.t += dtReal;
+      if (wasFlying || tipping) raf = requestAnimationFrame(draw);
     };
     repaint.current = () => {
       if (!raf) raf = requestAnimationFrame(draw);
@@ -752,6 +773,62 @@ function wobbleRect(
   ctx.closePath();
 }
 
+function drawCan(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  r: number,
+  t: number,
+  red: string,
+  rim: string,
+) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(r, r);
+  ctx.rotate((1 - Math.pow(1 - t, 3)) * 1.24);
+  ctx.fillStyle = "#09061177";
+  ctx.beginPath();
+  ctx.ellipse(0.25, 0.5, 1.06, 0.82, 0, 0, Math.PI * 2);
+  ctx.fill();
+  const surface = ctx.createLinearGradient(-0.8, 0, 0.8, 0);
+  surface.addColorStop(0, red);
+  surface.addColorStop(0.35, "#ff7444");
+  surface.addColorStop(0.69, rim);
+  surface.addColorStop(1, "#801f24");
+  ctx.fillStyle = surface;
+  ctx.beginPath();
+  ctx.moveTo(-0.8, -0.71);
+  ctx.lineTo(-0.8, 0.68);
+  ctx.quadraticCurveTo(0, 1.23, 0.8, 0.68);
+  ctx.lineTo(0.8, -0.71);
+  ctx.closePath();
+  ctx.fill();
+  ctx.lineWidth = 0.12;
+  ctx.strokeStyle = "#ffd699";
+  for (const band of [-0.28, 0.51]) {
+    ctx.beginPath();
+    ctx.moveTo(-0.8, band);
+    ctx.quadraticCurveTo(0, band + 0.4, 0.8, band);
+    ctx.stroke();
+  }
+  ctx.fillStyle = "#592827";
+  ctx.beginPath();
+  ctx.ellipse(0, -0.71, 0.8, 0.26, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+  if (t > 0 && t < 1) {
+    ctx.globalAlpha = 1 - t;
+    for (let i = 0; i < 8; i++) {
+      ctx.rotate(Math.PI / 4);
+      ctx.beginPath();
+      ctx.moveTo(1.4 + t, 0);
+      ctx.lineTo(1.8 + t * 1.8, 0);
+      ctx.stroke();
+    }
+  }
+  ctx.restore();
+}
+
 function drawSlipper(
   ctx: CanvasRenderingContext2D,
   x: number,
@@ -763,21 +840,25 @@ function drawSlipper(
   ctx.save();
   ctx.translate(x, y);
   ctx.rotate(spin);
+  const unit = Math.max(scale * 0.025, 0.77);
+  ctx.scale(unit, unit);
   ctx.fillStyle = ink;
-  ctx.globalAlpha = 0.92;
-  const w = scale * 0.42;
-  const h = scale * 0.2;
+  ctx.strokeStyle = "#251e16";
+  ctx.lineWidth = 1.2;
   ctx.beginPath();
-  ctx.ellipse(0, 0, w / 2, h / 2, 0, 0, Math.PI * 2);
+  ctx.moveTo(-5, -4);
+  ctx.bezierCurveTo(2, -3, 3, -7, 9, -4);
+  ctx.bezierCurveTo(15, -1, 11, 6, 6, 5);
+  ctx.bezierCurveTo(1, 5, -1, 3, -6, 4);
+  ctx.bezierCurveTo(-12, 4, -12, -5, -5, -4);
   ctx.fill();
-  // The thong, so it reads as a tsinelas and not as a pebble.
-  ctx.globalAlpha = 0.45;
-  ctx.strokeStyle = ink;
-  ctx.lineWidth = Math.max(1, scale * 0.02);
+  ctx.stroke();
+  ctx.strokeStyle = "#9e2916";
+  ctx.lineWidth = 2.2;
   ctx.beginPath();
-  ctx.moveTo(-w * 0.18, -h * 0.28);
-  ctx.lineTo(w * 0.1, 0);
-  ctx.lineTo(-w * 0.18, h * 0.28);
+  ctx.moveTo(0, -3);
+  ctx.lineTo(6, 0);
+  ctx.lineTo(0, 3);
   ctx.stroke();
   ctx.restore();
 }

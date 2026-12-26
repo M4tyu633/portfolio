@@ -41,6 +41,14 @@ export default function Arcade() {
             <rect x="40" y="52" width="24" height="8" fill="#ffc263" />
             <rect x="67" y="52" width="24" height="8" fill="#ffc263" />
             <rect x="94" y="52" width="24" height="8" fill="#ffc263" />
+            <rect
+              className="contact-block"
+              x="148"
+              y="52"
+              width="24"
+              height="8"
+              fill="#ffc263"
+            />
             <rect x="175" y="52" width="24" height="8" fill="#ffc263" />
             <rect x="202" y="52" width="24" height="8" fill="#ffc263" />
             <rect x="229" y="52" width="24" height="8" fill="#ffc263" />
@@ -58,6 +66,7 @@ export default function Arcade() {
             <rect x="202" y="74" width="24" height="8" fill="#ffe5a0" />
             <rect x="256" y="74" width="24" height="8" fill="#ffe5a0" />
             <rect x="283" y="74" width="24" height="8" fill="#ffe5a0" />
+            <rect className="ball trail" x="0" y="0" width="6" height="6" />
             <rect x="0" y="0" width="6" height="6" className="ball" />
             <rect x="0" y="163" width="41" height="5" className="paddle" />
           </svg>

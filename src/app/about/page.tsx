@@ -75,8 +75,17 @@ export default function AboutPage() {
             >
               <div>
                 <h2 id="leadership-title">Leading a team</h2>
-                <Link className="ml-more" href="/work/glycoswarm-ai">
-                  Explore GlycoSwarm <Arrow icon="right" />
+                <Link className="team-demo" href="/work/glycoswarm-ai">
+                  <Image
+                    width={1440}
+                    height={810}
+                    src="/work/glycoswarm/atlas.webp"
+                    alt="GlycoSwarm’s sample case and specialist results"
+                    sizes="(max-width:740px) 87vw, 35vw"
+                  />
+                  <span className="ml-more">
+                    Explore GlycoSwarm <Arrow icon="right" />
+                  </span>
                 </Link>
               </div>
               <div>
@@ -123,6 +132,35 @@ export default function AboutPage() {
             >
               <div>
                 <h2 id="speaker-heading">Talks and workshops</h2>
+                <svg
+                  className="speaker-wave"
+                  viewBox="0 0 350 64"
+                  aria-hidden="true"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                >
+                  {Array.from({ length: 70 }, (_, i) => {
+                    const h =
+                      1 +
+                      Math.pow(Math.sin(i * 0.17), 4) *
+                        (4 + Math.pow(Math.sin(i * 1.22), 2) * 23);
+                    return (
+                      <path
+                        key={i}
+                        d={
+                          "M" +
+                          (i * 5 + 2) +
+                          " " +
+                          (32 - h).toFixed(1) +
+                          "v" +
+                          (h * 2).toFixed(1)
+                        }
+                        style={{ animationDelay: i * 13 + "ms" }}
+                      />
+                    );
+                  })}
+                </svg>
                 <a
                   className="ml-more"
                   href={emailHref + "?subject=Speaking%20invitation"}

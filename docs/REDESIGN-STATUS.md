@@ -1,3 +1,13 @@
+# Skyline and portfolio motion, December 26, 2026
+
+The Manila hero now returns as an illustrated waterfront after dark at the contact section. Redraw the original night panorama with node scripts/draw-waterfront.mjs. Its 1080 × 184 source coordinates also determine the moon, lights and boat positions in skyline.css. The project medals are custom decorative illustrations. Competition photos, captions, dates and roles still come from the existing entries.
+
+MotionProvider shares a pause state across the hero, footer and project scenes during client navigation. Choreograph watches the full hero bounds because the absolutely positioned skyline layers have a zero-height wrapper in WebKit. Keep interactive content usable without entrances or pointer movement. The Tumbang Preso simulation now animates the can at contact along the same sampled path used by the verdict, with a slower replay. There are no historical test figures.
+
+Local checks before publishing included the eight interactive examples on desktop and phone, all 94 internal destinations and axe on 32 desktop and mobile states. The receipt interaction, mobile navigation, résumé download, optional sound and media controls were also exercised. Play and pause behavior for every project, motion preference, mobile hero and control state across navigation passed in Chromium and WebKit after the hero observer fix. Check the active alias independently after a push. Use node scripts/check-motion.mjs http://127.0.0.1:3826 for Chromium and add --webkit for WebKit.
+
+---
+
 # Résumé and portfolio review, December 26, 2026
 
 The home page lets readers switch between what Matthew built and what he presented at the three Grand Champion competitions. Project roles come from src/content/project-roles.json. The one-page résumé now covers six projects, including leadership on GlycoSwarm AI. Generate it with scripts/build-resume.py. The Word export and all nine PDF link targets were checked.

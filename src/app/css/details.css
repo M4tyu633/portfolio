@@ -1,0 +1,607 @@
+/* Main navigation and the selected work switch */
+:root {
+  --settle: cubic-bezier(0.19, 0.78, 0.21, 1);
+}
+.ml-top .ml-get {
+  border-color: #e5e2fa57;
+  background: #10132b40;
+}
+.ml-top .ml-get:hover {
+  border-color: var(--ml-sun);
+  background: #161529ba;
+}
+.ml-top .ml-logo svg path:last-child {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+@media (min-width: 901px) {
+  .ml-top .ml-navlinks a::after {
+    inset-inline: 0;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.27s var(--settle);
+  }
+  .ml-top .ml-navlinks a:is(:hover, :focus-visible, [aria-current])::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+@media (max-width: 900px) {
+  .ml-navlinks.ml-open {
+    background: linear-gradient(125deg, #1d1e39, #101127);
+    border-color: #e2dfff30;
+    padding-block: 9px;
+  }
+  .ml-navlinks.ml-open a {
+    font-size: 20px;
+    letter-spacing: -0.025em;
+    padding: 16px 0;
+  }
+  .ml-navlinks.ml-open a:not(.ml-mobile-cv)::after {
+    content: "↗";
+    position: static;
+    background: none;
+    display: block;
+    color: #aaa8c6;
+    height: auto;
+    font-weight: 400;
+  }
+  .ml-navlinks.ml-open a[aria-current]::after {
+    content: "";
+    height: 8px;
+    width: 8px;
+    background: var(--ml-sun);
+  }
+  .ml-navlinks.ml-open .ml-mobile-cv {
+    font-size: 17px;
+    color: #ffc888;
+  }
+}
+.ml-home .ml-view {
+  --tab: 0.4s var(--settle);
+  width: fit-content;
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: 1fr 1.22fr;
+  gap: 0;
+  isolation: isolate;
+  border: 1px solid #35364c;
+  padding: 4px;
+  border-radius: 12px;
+  background: #111227;
+  max-width: 100%;
+  margin: 0 0 30px;
+}
+.ml-home .ml-view button {
+  justify-content: center;
+  min-width: 0;
+  padding: 0 16px;
+  color: #dad9ee;
+  transition: color 0.24s;
+  min-height: 43px;
+  font-size: 16px;
+  font-weight: 600;
+}
+.ml-home .ml-view button[aria-pressed="true"] {
+  color: #ffd099;
+}
+.ml-home .ml-view button:after {
+  display: none;
+}
+.ml-home .ml-view::before {
+  content: "";
+  position: absolute;
+  inset: 4px auto 4px 4px;
+  width: calc((100% - 8px) / 2.22);
+  border-radius: 8px;
+  background: #302535;
+  box-shadow: 0 0 0 1px #ffbd6945 inset;
+  z-index: -1;
+  transform-origin: 0 50%;
+  transition: transform var(--tab);
+}
+.ml-home .ml-view:has(:last-child[aria-pressed="true"])::before {
+  transform: translateX(100%) scaleX(1.22);
+}
+.ml-home .ml-project .ml-caption h3 a,
+.ml-home .ml-example {
+  transition: color 0.22s;
+}
+.ml-home .ml-prize {
+  min-height: 0;
+  line-height: 1.47;
+  font-size: 14.5px;
+}
+.ml-home .ml-prize strong {
+  font-size: 15px;
+  margin-bottom: 3px;
+}
+.ml-home .ml-example {
+  position: relative;
+}
+.ml-home .ml-example::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--ml-sun);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.36s var(--settle);
+}
+.ml-home .ml-example:is(:hover, :focus-visible)::before {
+  transform: scaleX(1);
+}
+.ml-home .ml-profile figure {
+  position: relative;
+  width: min(90%, 262px);
+  margin-inline: auto;
+  isolation: isolate;
+}
+.ml-home .ml-profile img {
+  border-radius: 20% 20% 20% 5%;
+  box-shadow: 0 12px 34px #0003;
+}
+.ml-home .ml-profile figure::before {
+  content: "";
+  position: absolute;
+  inset: -5% 5% 5% -5%;
+  border: 1px solid #d78b5c80;
+  border-radius: 20% 20% 20% 5%;
+  z-index: -1;
+  transform: rotate(-4deg);
+}
+.ml-home .ml-profile figure::after {
+  content: "";
+  position: absolute;
+  right: -4%;
+  top: 10%;
+  width: 13px;
+  height: 13px;
+  background: #ffbd78;
+  box-shadow: 0 0 0 5px var(--ml-bg);
+}
+.ml-role .ml-company {
+  object-position: left;
+}
+.ml-home .ml-role {
+  align-items: center;
+}
+.ml-home .ml-profile .ml-links {
+  flex-wrap: wrap;
+  gap: 10px 30px;
+}
+@media (min-width: 960px) {
+  .ml-home .ml-selection {
+    position: relative;
+  }
+  .ml-home .ml-selection .ml-sectionhead {
+    margin-bottom: 28px;
+  }
+  .ml-home .ml-view {
+    margin-bottom: 34px;
+  }
+  .ml-home .ml-project .ml-prize {
+    min-height: 68px;
+  }
+}
+@media (max-width: 740px) {
+  .ml-home .ml-view {
+    width: 100%;
+    margin: -3px 0 24px;
+  }
+  .ml-home .ml-view button {
+    font-size: clamp(13px, 3.7vw, 16px);
+    min-height: 44px;
+    padding: 0 5px;
+    gap: 6px;
+    line-height: 1.22;
+  }
+  .ml-home .ml-view svg {
+    width: 17px;
+    flex-shrink: 0;
+  }
+  .ml-home .ml-profile figure {
+    width: 146px;
+    justify-self: start;
+    margin: 0 0 0 12px;
+  }
+  .ml-home .ml-employer {
+    align-items: center;
+  }
+  .ml-home .ml-prize {
+    font-size: 14px;
+  }
+}
+@media (max-width: 360px) {
+  .ml-home .ml-view button {
+    font-size: 13px;
+    gap: 4px;
+    padding-inline: 0;
+  }
+  .ml-home .ml-view svg {
+    width: 14px;
+  }
+}
+/* The work index */
+.exhibit .catalog .cover {
+  border-color: #fff2;
+  box-shadow: 0 8px 24px #06061424;
+  transition: border-color 0.25s;
+}
+.exhibit .catalog .cover:is(:hover, :focus-within) {
+  border-color: color-mix(in srgb, var(--tone) 56%, transparent);
+}
+.exhibit .cover .cover-demo:hover svg.ml-ic {
+  transform: translateX(3px);
+}
+.exhibit .directory .filters button {
+  min-height: 42px;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.exhibit .directory .filters button:not([aria-pressed="true"]):hover {
+  color: #fff6e9;
+}
+.exhibit .directory .filters button[aria-pressed="true"] {
+  font-weight: 640;
+}
+.exhibit .directory .tool-index {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(30px, 4.4vw, 68px);
+  margin-top: 44px;
+}
+.tool-group h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.52em;
+  font-size: clamp(23px, 2vw, 32px);
+  font-weight: 600;
+  letter-spacing: -0.038em;
+  margin-bottom: 17px;
+}
+.tool-group h3 svg {
+  color: var(--ml-sun);
+  flex: none;
+}
+.exhibit .ml-tech .tool-group dl {
+  margin: 0;
+}
+.exhibit .tool-group dl > div {
+  grid-template-columns: 1fr;
+  gap: 4px;
+  padding: 17px 0;
+  position: relative;
+}
+.exhibit .tool-group dl > div dt {
+  color: #f7f4f1;
+  font: 600 17px/1.43 var(--ml-face);
+  letter-spacing: -0.02em;
+}
+.exhibit .tool-group dl > div dd {
+  font-size: 16px;
+  line-height: 1.52;
+  padding-right: 26px;
+}
+.exhibit .tool-group dt a {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+.exhibit .tool-group dt a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.exhibit .tool-group dt a:hover,
+.exhibit .tool-group dt a:hover svg {
+  color: var(--ml-sun);
+}
+.tool-group dt .ml-ic {
+  flex: none;
+  width: 17px;
+  color: #b7b6d2;
+  transition: transform 0.24s var(--settle);
+}
+@media (max-width: 900px) {
+  .exhibit .directory .tool-index {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    margin-top: 30px;
+  }
+  .exhibit .tool-group dl > div {
+    padding: 15px 0;
+  }
+  .tool-group h3 {
+    font-size: 23px;
+  }
+  .exhibit .tool-group dl > div dd {
+    padding: 0;
+  }
+}
+/* A thermal receipt on the Experience page */
+.exhibit .career .report-example {
+  background: linear-gradient(90deg, #f1e8da, #fff9ee 4%, #fcf4e7 95%, #eae2d5);
+  border-radius: 4px;
+}
+.report-example figcaption > span {
+  font:
+    500 12px/1.5 var(--font-plex-mono),
+    monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #474443;
+}
+.report-example figcaption > span b {
+  font-weight: 600;
+  order: 2;
+}
+.report-example h3 {
+  margin-top: 12px;
+  color: #231f26;
+}
+.report-example td:last-child {
+  font:
+    500 0.95em var(--font-plex-mono),
+    monospace;
+}
+.exhibit .report-example tbody tr[data-missing="true"] {
+  color: #9f332e;
+}
+.exhibit .report-example tbody tr[data-missing="false"] {
+  color: #156347;
+}
+.exhibit .report-example label {
+  min-height: 52px;
+  color: #184682;
+}
+.exhibit .report-example input {
+  accent-color: #17533e;
+}
+.exhibit .career .role .report-example p {
+  border-radius: 3px;
+  background: #efe2d2;
+  color: #342d2a;
+}
+.exhibit .career .role .report-example[data-filed="true"] p {
+  background: #deebdb;
+  color: #0c4537;
+}
+.exhibit .career .job-details summary,
+.exhibit .spec summary {
+  transition: color 0.2s ease;
+  cursor: pointer;
+}
+.exhibit .career .job-details details[open] summary,
+.exhibit .spec details[open] summary {
+  color: var(--tone, #ffcf92);
+}
+/* Photographs and speaker notes */
+.exhibit .personal .team-demo {
+  display: block;
+  max-width: 440px;
+  margin: 22px 0 0;
+}
+.exhibit .personal .team-demo img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.78;
+  object-fit: cover;
+  border: 1px solid #b1d2df36;
+  border-radius: 9px;
+  box-shadow: 0 12px 28px #100b164d;
+}
+.exhibit .personal .team-demo span {
+  margin-top: 12px;
+  color: var(--tone);
+}
+.speaker-wave {
+  width: min(85%, 298px);
+  height: auto;
+  color: #ffa774;
+  margin: 24px 0 8px;
+}
+.speaker-wave path {
+  transform-origin: 50% 50%;
+  transform-box: fill-box;
+}
+.exhibit .personal .speaking {
+  align-items: center;
+}
+.exhibit .personal .ml-life {
+  align-items: center;
+}
+.exhibit .personal .ml-life aside {
+  padding: clamp(24px, 2.5vw, 42px);
+  border-radius: 14px;
+}
+.exhibit .personal .ml-life aside > div + div {
+  border-top: 1px solid #eec9cc29;
+  padding-top: 20px;
+  margin-top: 20px;
+}
+.exhibit .personal .ml-life aside h3 {
+  color: #ffce9c;
+}
+.exhibit .profile .trophy {
+  border-bottom-width: 15px;
+}
+.exhibit .award-shot {
+  aspect-ratio: 1.34;
+  border-radius: 13px;
+  overflow: hidden;
+  position: relative;
+  isolation: isolate;
+}
+.exhibit .award-shot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid #fff2;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.exhibit .award .award-shot img {
+  margin: 0;
+  aspect-ratio: auto;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+}
+.exhibit .award .win-line.tag {
+  margin-top: 22px;
+}
+.exhibit .podium .award .awardname {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid #f8b69f3b;
+  padding-top: 14px;
+  width: 100%;
+}
+.exhibit .award .awardname svg {
+  flex: none;
+}
+.exhibit .award:focus-visible {
+  outline-offset: 7px;
+  border-radius: 5px;
+}
+.exhibit .honors .ml-results-head h2 {
+  line-height: 1.12;
+}
+@media (min-width: 971px) {
+  .exhibit .honors .ml-results-head {
+    align-self: start;
+    position: sticky;
+    top: 32px;
+  }
+  .exhibit .honors .ml-results:first-of-type {
+    margin-top: 100px;
+  }
+}
+@media (max-width: 740px) {
+  .exhibit .personal .team-demo {
+    margin-top: 16px;
+  }
+  .speaker-wave {
+    width: 176px;
+    margin: 13px 0 4px;
+  }
+  .exhibit .award .win-line.tag {
+    margin-top: 18px;
+  }
+}
+
+/* Event pages pair an enamel pin with the actual event photograph. */
+.event-heading {
+  position: relative;
+}
+.event-heading .project-medal {
+  width: clamp(138px, 14.6vw, 212px);
+  position: absolute;
+  right: 5%;
+  top: 50%;
+  translate: 0 -45%;
+  rotate: 8deg;
+  filter: drop-shadow(0 16px 17px #0b041a57);
+  pointer-events: none;
+}
+.event-account h2 {
+  text-wrap: balance;
+}
+.event-cover figcaption,
+.event-trophy figcaption {
+  font-size: 15px;
+  color: #d5d2ded9;
+}
+.event-account .event-trophy img {
+  border-radius: 9px;
+  box-shadow: 0 8px 34px #0005;
+}
+.event-account .scene-link {
+  padding-block: 11px;
+}
+@media (min-width: 741px) {
+  .event-heading > p:last-child {
+    max-width: 68%;
+  }
+  .event-story .event-last {
+    align-items: center;
+  }
+  .event-last .event-trophy {
+    width: min(78%, 388px);
+    margin-bottom: 0;
+  }
+}
+@media (max-width: 740px) {
+  .event-heading .project-medal {
+    width: clamp(67px, 18vw, 90px);
+    right: 0;
+    top: 16px;
+    translate: 0 0;
+  }
+  .event-heading .win-line {
+    font-size: 16px;
+  }
+  .event-heading h1 {
+    margin-top: 23px;
+    font-size: clamp(32px, 10vw, 51px);
+  }
+  .event-account .event-trophy {
+    max-width: 310px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .event-heading .project-medal {
+    animation: pin 0.75s 0.12s var(--settle) backwards;
+  }
+  .project-medal .polish {
+    animation: glint 1.2s 0.54s ease-in-out both;
+  }
+  .project-medal .fleck {
+    animation: gold-stars 1.3s 0.38s ease both;
+  }
+  .event-trophy {
+    transition: transform 0.36s var(--settle);
+  }
+  .event-trophy:hover {
+    transform: rotate(0deg);
+  }
+}
+@keyframes pin {
+  from {
+    opacity: 0;
+    scale: 0.8;
+    rotate: -9deg;
+  }
+  72% {
+    rotate: 11deg;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+    rotate: 8deg;
+  }
+}
+@keyframes glint {
+  to {
+    transform: translateX(330px);
+  }
+}
+@keyframes gold-stars {
+  0%,
+  41% {
+    opacity: 0;
+  }
+  65% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.6;
+  }
+}

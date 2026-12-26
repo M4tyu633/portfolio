@@ -1,3 +1,4 @@
+import Waterfront from "./Waterfront";
 import Link from "next/link";
 import { contact, emailHref } from "@/content/site";
 import CopyEmail from "./CopyEmail";
@@ -8,7 +9,10 @@ export default function Footer() {
       <div className="ml-wrap">
         <div className="ml-contact">
           <div>
-            <h2>Get in touch</h2>
+            <h2>
+              Get in touch
+              <span aria-hidden="true" className="ml-point" />
+            </h2>
             <div className="ml-address">
               <a href={emailHref}>{contact.email}</a>
               <CopyEmail />
@@ -28,6 +32,7 @@ export default function Footer() {
             </a>
           </div>
         </div>
+        <Waterfront />
         <div className="ml-end">
           <Link href="/" aria-label="Matthew Labrador, home">
             <Monogram /> Matthew Labrador

@@ -9,6 +9,7 @@ import {
   plexMono,
   plexSans,
 } from "./fonts";
+import { MotionProvider } from "@/components/chrome/Motion";
 import Choreograph from "@/components/chrome/Choreograph";
 import Footer from "@/components/chrome/Footer";
 import { SoundProvider } from "@/lib/sound";
@@ -101,10 +102,11 @@ export default function RootLayout({
             the current world's voice. It constructs no AudioContext and fetches
             no audio until the toggle in the header is pressed. */}
         <SoundProvider>
-          {/* One IntersectionObserver for every [data-seq] on the document. */}
-          <Choreograph />
-          {children}
-          <Footer />
+          <MotionProvider>
+            <Choreograph />
+            {children}
+            <Footer />
+          </MotionProvider>
         </SoundProvider>
         {/* Page views only, no cookies and no cross-site identifier. */}
         {process.env.VERCEL && <Analytics />}

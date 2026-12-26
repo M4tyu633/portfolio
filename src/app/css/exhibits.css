@@ -360,7 +360,7 @@
   height: 51%;
   clip-path: polygon(0% 0%, 100% 0%, 50% 100%);
   transform-origin: top;
-  animation: folio-flag 3s ease-in-out infinite alternate;
+  animation: folio-flag 4.9s ease-in-out infinite;
   animation-delay: calc(-0.65s * var(--n));
   margin-left: 1%;
 }
@@ -452,10 +452,10 @@
   box-shadow: inset 0 0 30px #000;
 }
 .exhibit .ball {
-  animation: folio-rebound 2.7s linear infinite;
+  animation: folio-rebound 3.2s linear infinite;
 }
 .exhibit .paddle {
-  animation: folio-rally 2.7s ease-in-out infinite;
+  animation: folio-rally 3.2s ease-in-out infinite;
 }
 .exhibit .dial {
   display: flex;
@@ -528,7 +528,7 @@
 }
 .exhibit .sparkline {
   stroke-dasharray: 38 220;
-  animation: folio-dashes 5s linear infinite;
+  animation: folio-dashes 3.8s linear infinite;
 }
 .exhibit .gly.scene:before,
 .exhibit .gly.cover:before {
@@ -693,7 +693,7 @@
   background-size: 19px 19px;
 }
 .exhibit .c-heart {
-  animation: folio-beat 2s infinite;
+  animation: folio-beat 3.6s ease-in-out infinite;
   filter: drop-shadow(0 14px 22px #19031990);
   width: 98%;
   margin: auto;
@@ -706,8 +706,8 @@
   top: 55%;
   color: #ffddcd;
   filter: drop-shadow(0 0 4px #ff6960);
-  stroke-dasharray: 1160;
-  animation: folio-line 4s linear infinite;
+  stroke-dasharray: 1000;
+  animation: folio-line 3.6s linear infinite;
 }
 .exhibit .narrative {
   padding: 35px 0 0;
@@ -1240,9 +1240,21 @@
   }
 }
 @keyframes folio-flag {
-  to {
-    rotate: 3deg;
-    scale: 0.96 0.82;
+  0%,
+  100% {
+    transform: skewX(0deg) scaleY(1);
+  }
+  26% {
+    transform: skewX(13deg) scaleY(0.84);
+  }
+  42% {
+    transform: skewX(7deg) scaleY(0.94);
+  }
+  64% {
+    transform: skewX(18deg) scaleY(0.78);
+  }
+  81% {
+    transform: skewX(-3deg) scaleY(0.95);
   }
 }
 @keyframes folio-flash {
@@ -1253,16 +1265,16 @@
 @keyframes folio-rebound {
   0%,
   100% {
-    transform: translate(54px, 156px);
+    transform: translate(54px, 157px);
   }
   25% {
-    transform: translate(151px, 68px);
+    transform: translate(151px, 60px);
   }
   50% {
-    transform: translate(247px, 156px);
+    transform: translate(247px, 157px);
   }
   75% {
-    transform: translate(151px, 68px);
+    transform: translate(151px, 60px);
   }
 }
 @keyframes folio-rally {
@@ -1284,28 +1296,39 @@
 }
 @keyframes folio-beat {
   0%,
-  14%,
-  32%,
+  12%,
+  26%,
+  42%,
+  57%,
   100% {
     transform: scale(1);
   }
-  7% {
-    transform: scale(1.042);
+  16%,
+  46% {
+    transform: scale(1.048);
   }
-  23% {
-    transform: scale(1.02);
+  19%,
+  49% {
+    transform: scale(0.995);
+  }
+  22%,
+  52% {
+    transform: scale(1.016);
   }
 }
 @keyframes folio-line {
   0% {
-    stroke-dashoffset: 1160;
+    stroke-dashoffset: 1000;
+    opacity: 0.8;
   }
-  53%,
-  88% {
+  73%,
+  82% {
     stroke-dashoffset: 0;
+    opacity: 1;
   }
   100% {
-    stroke-dashoffset: -1160;
+    stroke-dashoffset: 0;
+    opacity: 0;
   }
 }
 @keyframes folio-floaty {
@@ -2349,7 +2372,7 @@ main:has(.scene.gov) {
   .exhibit .frame > .art,
   .exhibit .portraits img,
   .exhibit .award,
-  .exhibit .cover:not([hidden]),
+  .exhibit .catalog:not(.filtered) .cover:not([hidden]),
   .exhibit .hardware {
     animation: folio-lift 0.65s cubic-bezier(0.24, 0.75, 0.23, 0.99) both;
   }
@@ -2403,9 +2426,7 @@ main:has(.scene.gov) {
   .exhibit dialog[open] {
     animation: folio-enter 0.28s ease-out;
   }
-  .exhibit .leaf {
-    animation-iteration-count: 2;
-  }
+
   .ml-top .ml-logo:hover {
     transform: translateY(-2px) rotate(-3deg);
   }
@@ -2428,14 +2449,14 @@ main:has(.scene.gov) {
   .ml-project[data-in],
   .ml-role[data-in],
   .ml-profile[data-in],
-  .ml-tech dl > div[data-in],
+  .tool-group[data-in],
   .ml-results > ul > li[data-in],
   .career-row[data-in] > .role,
   .ml-footer[data-in] .ml-contact,
   .egov-page [data-in].visit,
   .glyco-page [data-in].swarm-system,
   .tp-world section[data-in] {
-    animation: folio-enter 0.55s cubic-bezier(0.2, 0.8, 0.24, 1);
+    animation: content-arrive 0.56s var(--settle) backwards;
   }
   .exhibit .frame .device:first-child {
     animation-delay: -4.6s;
@@ -2481,11 +2502,20 @@ main:has(.scene.gov) {
     scale: 1;
   }
 }
+body[data-asleep] :is(.ml-city, .bay, .exhibit) *,
 .exhibit .scene-idle *,
+.exhibit .scene-idle *::before,
+.exhibit .scene-idle *::after,
+.exhibit:has(.stop[data-motion="paused"])
+  :is(.art, .fc-art, .flags, .hardware)
+  *::before,
+.exhibit:has(.stop[data-motion="paused"])
+  :is(.art, .fc-art, .flags, .hardware)
+  *::after,
 .exhibit .scene-idle .tag::after,
 .exhibit:has(.stop[data-motion="paused"]) .chip .tag::after,
 .exhibit:has(.stop[data-motion="paused"])
-  :is(.art, .flags, .hardware, .wreath)
+  :is(.art, .fc-art, .flags, .hardware, .wreath)
   * {
   animation-play-state: paused !important;
 }

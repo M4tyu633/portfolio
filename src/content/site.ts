@@ -52,77 +52,96 @@ export const technicalIndex: {
   name: string;
   where: string;
   slugs: string[];
+  category:
+    | "Web development"
+    | "AI and data"
+    | "Backend and deployment"
+    | "Games and emulation";
 }[] = [
   {
     name: "Next.js · React · TypeScript",
     where: "Khanpanion, the MRI viewer, CardioSense and this portfolio",
+    category: "Web development",
     slugs: ["khanpanion", "knee-mri-reader", "heart-disease-prediction"],
   },
   {
     name: "Python",
     where: "Model training, data analysis and the GlycoSwarm API",
+    category: "AI and data",
     slugs: [],
   },
   {
     name: "Shopify · Liquid · JavaScript",
     where:
       "PC Express storefront navigation, search filters and the PC builder",
+    category: "Web development",
     slugs: [],
   },
   {
     name: "FastAPI · PostgreSQL",
     where: "Data imports and dashboards at PC Express",
+    category: "Backend and deployment",
     slugs: [],
   },
   {
     name: "Node.js · Express · Redis",
     where: "eGovMed’s API and single-use identity checks",
+    category: "Backend and deployment",
     slugs: ["egovmed"],
   },
   {
     name: "Ollama · local models",
     where:
       "Internal document search at PC Express and local inference for GlycoSwarm",
+    category: "AI and data",
     slugs: ["glycoswarm-ai"],
   },
   {
     name: "LangGraph",
     where: "Coordinating GlycoSwarm’s four agents",
+    category: "AI and data",
     slugs: ["glycoswarm-ai"],
   },
   {
     name: "PyTorch · ONNX",
     where: "Training Knee MRI Reader and running the exported model",
+    category: "AI and data",
     slugs: ["knee-mri-reader"],
   },
   {
     name: "scikit-learn · pandas",
     where: "Comparing CardioSense models and preparing MRI labels",
+    category: "AI and data",
     slugs: ["heart-disease-prediction", "knee-mri-reader"],
   },
   {
     name: "C++ · Raylib · WebAssembly",
     where: "CHIP-8 interpreter, debugger and browser build",
+    category: "Games and emulation",
     slugs: ["chip-8-emulator"],
   },
   {
     name: "Godot 4 · GDScript",
     where: "Slipper physics, character controls and bots in Tumbang Preso",
+    category: "Games and emulation",
     slugs: ["tumbang-preso"],
   },
   {
     name: "ENet multiplayer",
     where: "Match discovery on local networks and dedicated servers",
+    category: "Games and emulation",
     slugs: ["tumbang-preso"],
   },
   {
     name: "Blender",
     where: "Game assets for Tumbang Preso",
+    category: "Games and emulation",
     slugs: ["tumbang-preso"],
   },
   {
     name: "Linux · Vercel",
     where: "Dedicated game servers and web deployments",
+    category: "Backend and deployment",
     slugs: [],
   },
 ];

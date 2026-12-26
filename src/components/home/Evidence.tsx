@@ -23,7 +23,7 @@ function Laurel() {
               className="leaf"
               key={i}
               transform={`translate(${x} ${y}) rotate(${-77 + 100 * t})`}
-              style={{ animationDelay: -i * 0.28 + "s" }}
+              style={{ animationDelay: i * 0.075 + "s" }}
             >
               <path d="M-1 -1Q-15 -2 -17 -20Q-1 -15 -1 -1M1 -1Q14 -2 15 -17Q4 -13 1 -1" />
             </g>
@@ -52,13 +52,15 @@ export default function Evidence() {
             href={"/achievements/" + p.event}
             prefetch={false}
           >
-            <Image
-              src={p.photo}
-              width={800}
-              height={600}
-              alt={p.alt}
-              sizes="(max-width: 740px) 88vw, 30vw"
-            />
+            <div className="award-shot">
+              <Image
+                src={p.photo}
+                width={800}
+                height={600}
+                alt={p.alt}
+                sizes="(max-width: 740px) 88vw, 30vw"
+              />
+            </div>
             <span className="tag win-line">
               <Cup /> Grand Champion · 2026
             </span>

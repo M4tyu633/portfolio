@@ -7,9 +7,15 @@ export default function ReportExample() {
   const [received, setReceived] = useState(false);
 
   return (
-    <figure className="report-example" aria-labelledby="report-title">
+    <figure
+      className="report-example"
+      data-filed={received}
+      aria-labelledby="report-title"
+    >
       <figcaption>
-        <span>Sample report</span>
+        <span>
+          Sample report <b aria-hidden="true">{received ? "2 / 2" : "1 / 2"}</b>
+        </span>
         <h3 id="report-title">Zero sales or a missing report?</h3>
       </figcaption>
       <table>

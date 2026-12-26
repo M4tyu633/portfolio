@@ -66,6 +66,7 @@ export default function Swarm({ cover }: { cover: boolean }) {
               strokeWidth={j === 3 ? 2 : 1}
               opacity={j === 3 ? 0.95 : (0.08 + (0.16 * j) / 19).toFixed(2)}
               className={j === 3 ? "sparkline" : undefined}
+              style={j === 3 ? { animationDelay: -i * 0.67 + "s" } : undefined}
             />
           ))}
           {cover && (

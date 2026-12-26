@@ -68,7 +68,7 @@ export function Artwork({
               <div className="stripes" />
               <div className="flags" aria-hidden="true">
                 {Array.from({ length: 20 }, (_, i) => (
-                  <b key={i} style={{ animationDelay: -i * 0.65 + "s" }} />
+                  <b key={i} style={{ animationDelay: -i * 0.19 + "s" }} />
                 ))}
               </div>
             </>

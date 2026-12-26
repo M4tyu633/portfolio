@@ -32,7 +32,7 @@ export default function Home() {
                 <Link href="/experience#nvidia">
                   NVIDIA Campus&nbsp;Ambassador
                 </Link>
-                . I presented three Grand Champion projects and led development
+                . I presented three Grand Champion projects and led development
                 on two.
               </p>
               <Link href="/awards" className="ml-wins">

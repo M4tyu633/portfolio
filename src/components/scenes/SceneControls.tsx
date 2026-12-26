@@ -1,56 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-
-const media = "(prefers-reduced-motion: reduce)";
-function listen(cb: () => void) {
-  const q = matchMedia(media);
-  q.addEventListener("change", cb);
-  return () => q.removeEventListener("change", cb);
-}
+import { useRef, useState } from "react";
+import { MotionButton } from "../chrome/Motion";
 export function ScenePause() {
-  const reduced = useSyncExternalStore(
-    listen,
-    () => matchMedia(media).matches,
-    () => true,
-  );
-  const [manual, setManual] = useState<boolean>();
-  const paused = manual ?? reduced;
-  const ref = useRef<HTMLButtonElement>(null);
-  useEffect(() => {
-    const container = ref.current?.closest(".exhibit");
-    if (!container || !("IntersectionObserver" in window)) return;
-    const observer = new IntersectionObserver((entries) =>
-      entries.forEach((e) =>
-        e.target.classList.toggle("scene-idle", !e.isIntersecting),
-      ),
-    );
-    const items = container.querySelectorAll(".cover,.scene,.hardware,.wreath");
-    items.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
-  return (
-    <button
-      ref={ref}
-      type="button"
-      className="stop"
-      data-motion={paused ? "paused" : "playing"}
-      onClick={() => setManual(!paused)}
-      aria-label={paused ? "Play animation" : "Pause animation"}
-      title={paused ? "Play animation" : "Pause animation"}
-    >
-      <svg
-        aria-hidden="true"
-        width="16"
-        height="16"
-        viewBox="0 0 20 20"
-        fill="currentColor"
-      >
-        <path d={paused ? "M5 3l12 7-12 7z" : "M5 4h3v12H5zm7 0h3v12h-3z"} />
-      </svg>
-    </button>
-  );
+  return <MotionButton className="stop" />;
 }
 
 const scans = [
