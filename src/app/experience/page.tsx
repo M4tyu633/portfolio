@@ -22,12 +22,54 @@ export default function Experience() {
         <div className="career">
           <div className="shell">
             <header className="career-title">
-              <h1>
-                Experience<span>.</span>
-              </h1>
-              <div className="browse">
-                <a href="#nvidia">NVIDIA ↓</a>
-                <ScenePause />
+              <div className="career-heading">
+                <h1>
+                  Experience
+                  <span className="ml-point" aria-hidden="true" />
+                </h1>
+                <div className="browse">
+                  <a href="#pcx">
+                    PC Express <Arrow icon="down" />
+                  </a>
+                  <a href="#nvidia">
+                    NVIDIA <Arrow icon="down" />
+                  </a>
+                  <ScenePause />
+                </div>
+              </div>
+              <div className="desk-art" aria-hidden="true">
+                <Image
+                  src="/manila/desk.png"
+                  width={268}
+                  height={92}
+                  preload
+                  unoptimized
+                  alt=""
+                />
+                <svg
+                  viewBox="0 0 268 92"
+                  fill="none"
+                  shapeRendering="crispEdges"
+                >
+                  <g className="desk-steam" stroke="#ffdebb" strokeWidth=".9">
+                    <path d="M79 59v-3h1v-3h-2v-3h1v-2" />
+                    <path d="M83 58v-3h1v-2h-2v-2h1v-2" />
+                  </g>
+                  <path
+                    className="desk-caret"
+                    d="M133 57h2v3h-2z"
+                    fill="#ffdc89"
+                  />
+                  <path
+                    className="desk-led"
+                    d="M194 73h5v1h-5z"
+                    fill="#9affbd"
+                  />
+                  <g className="desk-task" fill="#ffdb94">
+                    <path d="M131 52h9v1h-9z M143 52h6v1h-6z" />
+                    <path d="M129 55h5v1h-5z M138 55h4v1h-4z" />
+                  </g>
+                </svg>
               </div>
             </header>
             {experience.map((job) => (

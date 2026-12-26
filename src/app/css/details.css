@@ -28,7 +28,7 @@
 }
 @media (max-width: 900px) {
   .ml-navlinks.ml-open {
-    background: linear-gradient(125deg, #1d1e39, #101127);
+    background: #141528;
     border-color: #e2dfff30;
     padding-block: 9px;
   }
@@ -146,14 +146,6 @@
   }
 }
 /* The work index */
-.exhibit .catalog .cover {
-  border-color: #fff2;
-  box-shadow: 0 8px 24px #06061424;
-  transition: border-color 0.25s;
-}
-.exhibit .catalog .cover:is(:hover, :focus-within) {
-  border-color: color-mix(in srgb, var(--tone) 56%, transparent);
-}
 .exhibit .cover .cover-demo:hover svg.ml-ic {
   transform: translateX(3px);
 }
@@ -245,7 +237,7 @@
 }
 /* A thermal receipt on the Experience page */
 .exhibit .career .report-example {
-  background: linear-gradient(90deg, #f1e8da, #fff9ee 4%, #fcf4e7 95%, #eae2d5);
+  background: #fcf4e7;
   border-radius: 4px;
 }
 .report-example figcaption > span {
@@ -331,50 +323,6 @@
 .exhibit .personal .ml-life aside h3 {
   color: #ffce9c;
 }
-.exhibit .profile .trophy {
-  border-bottom-width: 4px;
-}
-.exhibit .award-shot {
-  aspect-ratio: 1.34;
-  border-radius: 13px;
-  overflow: hidden;
-  position: relative;
-  isolation: isolate;
-}
-.exhibit .award-shot::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border: 1px solid #fff2;
-  border-radius: inherit;
-  pointer-events: none;
-}
-.exhibit .award .award-shot img {
-  margin: 0;
-  aspect-ratio: auto;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 0;
-}
-.exhibit .award .win-line.tag {
-  margin-top: 22px;
-}
-.exhibit .podium .award .awardname {
-  margin-top: auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-top: 1px solid #f8b69f3b;
-  padding-top: 14px;
-  width: 100%;
-}
-.exhibit .award .awardname svg {
-  flex: none;
-}
-.exhibit .award:focus-visible {
-  outline-offset: 7px;
-  border-radius: 5px;
-}
 .exhibit .honors .ml-results-head h2 {
   line-height: 1.12;
 }
@@ -392,9 +340,6 @@
   .speaker-wave {
     width: 176px;
     margin: 13px 0 4px;
-  }
-  .exhibit .award .win-line.tag {
-    margin-top: 18px;
   }
 }
 
@@ -538,19 +483,63 @@
   .exhibit .personal .profile .ml-links a {
     gap: 6px;
   }
-  .exhibit .personal .portraits {
-    padding-inline: 0 12%;
-  }
-  .exhibit .personal .portraits figcaption {
-    margin-top: 13px;
-  }
-  .exhibit .personal .portraits .trophy {
-    right: 0;
-    bottom: 19%;
-  }
 }
 @media (max-width: 365px) {
   .exhibit .personal .profile .ml-links {
     column-gap: 14px;
+  }
+}
+
+/* Keep the anchor in flow when the navigation returns on phones. */
+@media (max-width: 900px) {
+  .ml-top[data-dock] {
+    height: 83px;
+  }
+  .ml-top[data-dock] .ml-bar {
+    position: fixed;
+    inset: 0 0 auto;
+    height: 66px;
+    isolation: isolate;
+    translate: 0 -108%;
+  }
+  .ml-top[data-dock] .ml-bar::before {
+    content: "";
+    position: absolute;
+    inset: 0 -12vw;
+    z-index: -1;
+    background: var(--ml-bg);
+    border-bottom: 1px solid var(--ml-rule);
+  }
+  .ml-top[data-dock="back"] .ml-bar,
+  .ml-top[data-dock]
+    .ml-bar:has(:focus-visible, .ml-open, .music-panel:not([hidden])) {
+    translate: 0 0;
+  }
+  .ml-top[data-dock] .ml-navlinks {
+    top: calc(100% + 6px);
+    max-height: calc(100dvh - 84px);
+  }
+  .ml-top .ml-menu {
+    width: 44px;
+  }
+  .ml-top .ml-navlinks.ml-open {
+    border-radius: 6px;
+  }
+  .ml-top .ml-navlinks.ml-open a:not(.ml-mobile-cv)::after {
+    content: none;
+  }
+  .ml-top .ml-navlinks.ml-open a[aria-current]::after {
+    content: "";
+    border-radius: 0;
+  }
+}
+@media (max-width: 740px) {
+  .ml-top[data-dock] {
+    height: 74px;
+  }
+}
+@media (max-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .ml-top[data-dock] .ml-bar {
+    transition: translate 0.22s var(--settle);
   }
 }

@@ -72,8 +72,7 @@
 /* Khanpanion: a ruled practice sheet with a two-answer progress mark. */
 .lesson {
   --copy: #c7e4db;
-  background:
-    radial-gradient(ellipse at 76% 46%, #12544685, transparent 56%), #07272b;
+  background: #07272b;
 }
 .lesson .lesson-intro h2,
 .score-curve .curve-copy h2 {
@@ -1072,8 +1071,7 @@
 .score-curve {
   --slider: #ff929e;
   --copy: #ecd5df;
-  background:
-    radial-gradient(ellipse at 73% 46%, #4a1629, transparent 53%), #1c0c16;
+  background: #1c0c16;
 }
 .score-curve .curve-copy h2 {
   color: #ffd9d3;

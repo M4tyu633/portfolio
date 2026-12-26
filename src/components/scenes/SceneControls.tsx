@@ -110,7 +110,11 @@ export function ProjectImage({
   width,
   height,
   caption,
+  preload,
+  sizes,
 }: {
+  preload?: boolean;
+  sizes?: string;
   caption?: string;
   src: string;
   alt: string;
@@ -145,10 +149,12 @@ export function ProjectImage({
           alt={alt}
           width={width}
           height={height}
+          preload={preload}
           sizes={
-            caption
+            sizes ??
+            (caption
               ? "(max-width:640px) 88vw,(max-width:960px) 44vw,30vw"
-              : "(max-width:740px) 88vw, (min-width:1500px) 706px, 48vw"
+              : "(max-width:740px) 88vw, (min-width:1500px) 706px, 48vw")
           }
         />
         <span aria-hidden="true">

@@ -18,6 +18,47 @@ export default function Nav({
   const pathname = route.startsWith("/achievements")
     ? route.replace("/achievements", "/awards")
     : route;
+  const header = useRef<HTMLElement>(null);
+  // Keep #top at the start of the document. Only the bar returns on an upward scroll.
+  useEffect(() => {
+    const el = header.current;
+    if (!el) return;
+    const phone = window.matchMedia("(max-width:900px)");
+    let last = Math.max(0, window.scrollY),
+      travel = 0;
+    const follow = () => {
+      const y = Math.max(0, window.scrollY);
+      const dy = y - last;
+      last = y;
+      if (!phone.matches || y === 0) {
+        delete el.dataset.dock;
+        travel = 0;
+        return;
+      }
+      if (!el.dataset.dock && y < 116) return;
+      if (!el.dataset.dock) el.dataset.dock = "away";
+      travel = dy * travel < 0 ? dy : travel + dy;
+      if (travel < -32 && el.dataset.dock !== "back") el.dataset.dock = "back";
+      if (
+        travel > 20 &&
+        el.dataset.dock !== "away" &&
+        !el.querySelector(".ml-open")
+      )
+        el.dataset.dock = "away";
+    };
+    const bind = () => {
+      window.removeEventListener("scroll", follow);
+      follow();
+      if (phone.matches)
+        window.addEventListener("scroll", follow, { passive: true });
+    };
+    bind();
+    phone.addEventListener("change", bind);
+    return () => {
+      window.removeEventListener("scroll", follow);
+      phone.removeEventListener("change", bind);
+    };
+  }, [route]);
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
@@ -50,6 +91,7 @@ export default function Nav({
   return (
     <header
       id="top"
+      ref={header}
       className={[
         "ml-top",
         pathname === "/" ||

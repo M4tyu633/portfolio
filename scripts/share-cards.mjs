@@ -15,12 +15,7 @@ const sections = [
     "Computer science at UP Manila",
     "/work/egovmed/pitch.webp",
   ],
-  [
-    "awards",
-    "Awards",
-    "Three Grand Champion wins in 2026",
-    "/work/khanpanion/award-stage.webp",
-  ],
+  ["awards", "Awards", "Three Grand Champion wins in 2026", "skyline"],
   [
     "gear-up-ncr",
     "Tumbang Preso",
@@ -81,32 +76,64 @@ try {
     await load(
       art
         ? "/work"
-        : visual === "board"
-          ? "/experience"
-          : visual === "shelf"
-            ? "/work"
-            : "/",
+        : visual === "skyline"
+          ? "/awards"
+          : visual === "board"
+            ? "/experience"
+            : visual === "shelf"
+              ? "/work"
+              : "/",
     );
+    if (visual === "skyline")
+      await p.waitForFunction(() =>
+        document
+          .querySelector(".awards-night canvas")
+          .getContext("2d")
+          .getImageData(0, 0, 420, 154)
+          .data.some((v) => v),
+      );
+    const prints = [];
+    if (visual === "shelf") {
+      for (const selector of ["khan", "gov", "chip", "court"]) {
+        const frame = p.locator(".catalog ." + selector + " .art");
+        await frame.scrollIntoViewIfNeeded();
+        await frame.evaluate(async (node) =>
+          Promise.all(
+            [...node.querySelectorAll("img")].map((img) => img.decode()),
+          ),
+        );
+        prints.push(
+          "data:image/png;base64," +
+            (await frame.screenshot({ animations: "disabled" })).toString(
+              "base64",
+            ),
+        );
+      }
+    }
     await p.addStyleTag({
       content: `
     .ml-top, .u-skip, #top{display:none!important}
-    .share-stage{z-index:99999;isolation:isolate;position:relative;display:flex;align-items:center;overflow:hidden;background:#0b1026;width:1200px;height:630px;font-family:var(--ml-face);color:#fffaf0;letter-spacing:-.05em;padding:72px}
+    .share-stage{z-index:99999;isolation:isolate;position:relative;display:flex;align-items:center;overflow:hidden;background:#0b0c1c;width:1200px;height:630px;font-family:var(--ml-face);color:#fffaf0;letter-spacing:-.05em;padding:72px}
     .share-stage .scene{position:absolute;inset:0;z-index:-2}
     .share-stage .art,.share-stage .hardware{position:absolute!important;inset:0 0 0 auto!important;width:590px!important;height:630px!important;display:grid;place-items:center;z-index:0}
     .share-stage .art .drawings{width:97%;height:auto}
     .share-stage .art .civicMark{height:100%;width:100%}
     .share-stage .art .sticker{display:none}
-    .share-stage .art .compactfilm,.share-stage .art .street,.share-stage .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .share-stage .art .street,.share-stage .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
     .share-stage .art .coronary{width:84%;height:auto}
     .share-stage .art .gstream{width:108%;height:auto;max-width:none}
     .share-stage .chip .crt{width:84%}
-    .share-stage .tump .art{width:1200px!important}
-    .share-stage .tump:after,.share-stage .mri:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#10101a 2%,#161420e5 34%,transparent 82%)}
-    .share-stage .mri:after{background:linear-gradient(90deg,#101216 43%,transparent 69%)}
-    .share-stage .photo{left:auto;width:52%;mask-image:linear-gradient(to right,transparent 0%,black 32%)}
+    .share-stage .tump{background:#201712}
+    .share-stage .art .street{object-position:67% 65%}
+    .share-stage .mri .art{overflow:hidden}
+    .share-stage .contact-films{width:108%;gap:4px;transform:rotate(-8deg)}
+    .share-stage .contact-films img{aspect-ratio:.63}
+    .share-stage .photo{left:auto;width:50%}
     .share-stage .ml-scene{width:1200px;height:630px}
-    .share-stage .shelf{position:absolute;right:58px;top:115px;width:480px;transform:rotate(6deg);border:3px solid #eee9d1;border-radius:10px;overflow:hidden;box-shadow:-22px 26px #c0834b, -44px 52px #275eaf;}
-    .share-stage .shelf img{object-fit:cover;width:100%;height:340px}
+    .share-stage .shelf{position:absolute;right:-71px;top:85px;width:625px;display:grid;grid-template-columns:1fr 1fr;gap:13px;transform:rotate(-8deg)}
+    .share-stage .shelf img{width:100%;object-fit:cover;height:227px;border-radius:5px}
+    .share-stage .pier,.share-stage .desk-print{position:absolute;right:0;top:155px;width:780px;max-width:none;height:auto;image-rendering:pixelated}
+    .share-stage .desk-print{width:526px;right:44px;top:225px}
     .share-stage .brand{position:absolute;left:72px;top:56px;display:flex;align-items:center;gap:19px;font-size:27px;letter-spacing:-.03em;color:#fff}
     .share-stage .brand>svg{width:65px}
     .share-stage .label{position:relative;width:570px;z-index:5;padding-top:30px}
@@ -116,7 +143,7 @@ try {
    `,
     });
     await p.evaluate(
-      ({ key, title, desc, art, visual, won }) => {
+      ({ key, title, desc, art, visual, won, prints }) => {
         const stage = document.createElement("div");
         stage.className = "share-stage exhibit";
         const brand = document.querySelector(".ml-logo svg").outerHTML;
@@ -126,10 +153,21 @@ try {
         else if (visual === "scene")
           panel.append(document.querySelector(".ml-scene").cloneNode(true));
         else if (visual === "board")
-          panel.append(document.querySelector(".hardware").cloneNode(true));
-        else if (visual === "shelf")
           panel.innerHTML =
-            '<div class="shelf"><img src="/work/khanpanion/desk.webp" alt=""></div>';
+            '<img src="/manila/desk.png" class="desk-print" alt="">';
+        else if (visual === "skyline") {
+          const overlay = document
+            .querySelector(".awards-night canvas")
+            .toDataURL();
+          panel.innerHTML =
+            '<img class="pier" src="/manila/pier.png" alt=""/><img class="pier" src="' +
+            overlay +
+            '" alt=""/>';
+        } else if (visual === "shelf")
+          panel.innerHTML =
+            '<div class="shelf">' +
+            prints.map((src) => '<img alt="" src="' + src + '">').join("") +
+            "</div>";
         else {
           panel.className = "scene";
           const img = document.createElement("img");
@@ -170,6 +208,7 @@ try {
         desc,
         art,
         visual,
+        prints,
         won: sections.slice(5).some((s) => s[0] === key),
       },
     );

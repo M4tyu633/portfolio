@@ -97,104 +97,6 @@
     width: 15px;
   }
 }
-/* A caption sits below each project's illustration, even on touch screens. */
-.exhibit .catalog .cover {
-  justify-content: flex-end;
-  min-height: clamp(306px, 24.5vw, 390px);
-}
-.exhibit .catalog .cover:nth-child(-n + 2),
-.exhibit .catalog .cover:nth-child(n + 6),
-.exhibit .catalog.filtered .cover {
-  min-height: clamp(330px, 28vw, 430px);
-}
-.exhibit .catalog .cover:after {
-  background: linear-gradient(
-    transparent 20%,
-    #05071736 44%,
-    #050717db 75%,
-    #050717fa 100%
-  );
-}
-.exhibit .catalog .cover .art {
-  overflow-x: clip;
-  bottom: 15%;
-}
-.exhibit .catalog .cover.gly .art {
-  width: 100%;
-  margin-inline: 0;
-}
-.exhibit .catalog .cover .tag {
-  letter-spacing: 0.04em;
-}
-.exhibit .catalog .cover .cover-purpose {
-  position: relative;
-  z-index: 1;
-  font-family: var(--ml-face);
-  font-size: clamp(15px, 1.09vw, 17px);
-  line-height: 1.43;
-  color: #eeedf6;
-  letter-spacing: -0.009em;
-  margin-top: 7px;
-  font-weight: 400;
-  max-width: 45ch;
-  text-wrap: pretty;
-}
-.exhibit .catalog .cover h2 {
-  font-size: clamp(23px, 2.36vw, 42px);
-}
-.exhibit .catalog .cover .cover-purpose {
-  min-height: 2.86em;
-}
-.exhibit .catalog .cover:hover .cover-purpose {
-  color: #fff;
-}
-@media (max-width: 1080px) {
-  .exhibit .catalog {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-  }
-  .exhibit .catalog .cover:nth-child(n),
-  .exhibit .catalog.filtered .cover {
-    grid-column: auto;
-    min-height: 325px;
-    padding: 22px;
-  }
-  .exhibit .catalog .cover .art {
-    bottom: 20%;
-  }
-  .exhibit .catalog .cover:last-child:nth-child(odd) {
-    grid-column: 1/-1;
-  }
-}
-@media (max-width: 740px) {
-  .exhibit .catalog .cover:nth-child(n),
-  .exhibit .catalog.filtered .cover {
-    flex: none;
-    padding: 21px;
-    min-height: 312px;
-    aspect-ratio: auto;
-    width: 100%;
-    height: clamp(322px, 83vw, 392px);
-  }
-  .exhibit .catalog .cover h2 {
-    font-size: 28px;
-  }
-  .exhibit .catalog .cover .cover-purpose {
-    font-size: 15px;
-    min-height: 0;
-  }
-  .exhibit .catalog .cover:after {
-    background: linear-gradient(
-      transparent 28%,
-      #05071792 60%,
-      #050717ed 86%,
-      #050717f2
-    );
-  }
-  .exhibit .catalog .cover .art {
-    bottom: 22%;
-  }
-}
 /* A deliberately fictional pair of records. This is a portfolio illustration. */
 .exhibit .career-row {
   grid-template-columns: 1fr minmax(0, 0.92fr);
@@ -223,9 +125,7 @@
   max-width: 460px;
   aspect-ratio: 1.25;
   justify-self: center;
-  background:
-    radial-gradient(ellipse, #234126, transparent 66%),
-    radial-gradient(#a5ed7738 1px, transparent 1px) center/18px 18px;
+  background: none;
 }
 .exhibit .career .role .ml-more {
   color: #baee89;

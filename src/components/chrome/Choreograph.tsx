@@ -6,7 +6,7 @@ import { useMotion } from "./Motion";
 
 const reveal =
   "[data-seq],.ml-profile,.career-row,.speaking,.project-line,.tp-world .upm-stage";
-const loops = ".cover,.scene,.hardware,.wreath,.ml-cover,.waterfront";
+const loops = ".cover,.scene,.hardware,.desk-art,.ml-cover,.waterfront";
 
 // A single observer per route also suspends looping artwork outside the viewport.
 // No content waits for this effect to run.
@@ -48,7 +48,7 @@ export default function Choreograph() {
     if (paused || !matchMedia("(hover:hover) and (pointer:fine)").matches)
       return;
     const regions = document.querySelectorAll<HTMLElement>(
-      ".ml-cover,.ml-project:has(.ml-tump),.cover,.scene .frame,.profile .portraits,.fc-hero,.hardware,.award",
+      ".ml-cover,.ml-project:has(.ml-tump),.cover,.scene .frame,.fc-hero,.hardware",
     );
     let frame = 0;
     const move = (event: PointerEvent) => {

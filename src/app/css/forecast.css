@@ -2,13 +2,7 @@
 .exhibit .court {
   --ink: #101126;
   --tone: #ffb373;
-  --fill: radial-gradient(
-    ellipse at 74% 55%,
-    #50336b 0%,
-    #29244f 29%,
-    #16183c 53%,
-    #0f1027 83%
-  );
+  --fill: #181c3b;
 }
 .fc-page {
   background: #0f1025;
@@ -43,26 +37,6 @@
   background: radial-gradient(#f1b4ff59 0.8px, transparent 1px) 0 0/6px 6px;
   mask-image: radial-gradient(ellipse, #fff 10%, transparent 71%);
 }
-.exhibit .catalog .cover.court .art {
-  bottom: 18%;
-}
-.exhibit .catalog .cover.court .fc-art {
-  height: 100%;
-  width: auto;
-  max-width: 100%;
-  position: absolute;
-}
-.exhibit .cover.court .fc-ball {
-  filter: drop-shadow(5px 12px 12px #10082788);
-}
-.exhibit .cover.court .win-line {
-  font-family: var(--ml-face);
-  letter-spacing: -0.02em;
-  text-transform: none;
-  font-weight: 640;
-  font-size: clamp(14px, 1.18vw, 18px);
-  color: #ffc475;
-}
 .fc-feature {
   --line: #ffffff2e;
   position: relative;
@@ -72,13 +46,8 @@
   align-items: center;
   gap: clamp(16px, 2.4vw, 46px);
   padding: 36px clamp(20px, 3vw, 50px) 36px 0;
-  background: radial-gradient(
-    ellipse 48% 210% at 10% 50%,
-    #503470,
-    #211d43 55%,
-    #12152d 98%
-  );
-  border-radius: 15px;
+  background: #14172e;
+  border-radius: 5px;
   overflow: hidden;
   border: 1px solid var(--line);
   color: #fff7e2;
@@ -88,14 +57,6 @@
 }
 .ml-home .fc-feature {
   margin-top: clamp(32px, 3vw, 56px);
-}
-.exhibit .honors .fc-feature {
-  background: radial-gradient(
-    ellipse 56% 280% at 7% 40%,
-    #99422f,
-    #46212c 52%,
-    #291520 92%
-  );
 }
 .fc-mini {
   position: absolute;
@@ -429,7 +390,7 @@
   color: #e3ddee;
 }
 .fc-board {
-  background: linear-gradient(160deg, #29294b, #101226 72%);
+  background: #171b35;
   border: 1px solid #aca6d555;
   box-shadow:
     0 6px #080a1f,

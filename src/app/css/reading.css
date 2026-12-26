@@ -47,40 +47,6 @@
   text-decoration: underline;
   text-underline-offset: 5px;
 }
-.exhibit .catalog .cover:nth-child(n) {
-  padding: 26px 26px 13px;
-  min-height: clamp(390px, 31.5vw, 490px);
-}
-.exhibit .catalog .cover:after {
-  background: linear-gradient(
-    transparent 22%,
-    #04071854 39%,
-    #050717ec 71%,
-    #050717 100%
-  );
-}
-.exhibit .catalog .cover .art {
-  bottom: 24%;
-}
-.exhibit .catalog .cover .phones {
-  top: 2%;
-}
-.exhibit .catalog .cover .compactfilm {
-  object-position: center 49%;
-}
-.exhibit .catalog .cover .gstream {
-  width: 116%;
-  margin: 0 0 11%;
-}
-.exhibit .catalog .cover .drawings {
-  width: 57%;
-  transform: translate(14%, -3%);
-}
-.exhibit .catalog .cover .cover-purpose {
-  font-size: clamp(15px, 1.1vw, 17px);
-  line-height: 1.45;
-  max-width: 42ch;
-}
 .exhibit .directory .ml-tech {
   margin-top: clamp(60px, 6vw, 100px);
 }
@@ -242,23 +208,6 @@
   outline: none;
 }
 @media (max-width: 1080px) {
-  .exhibit .catalog .cover:nth-child(n),
-  .exhibit .catalog.filtered .cover:nth-child(n) {
-    min-height: 355px;
-    padding: 20px 22px 8px;
-  }
-  .exhibit .catalog .cover .art {
-    bottom: 27%;
-  }
-  .exhibit .catalog .cover .cover-purpose {
-    font-size: 15px;
-  }
-  .exhibit .catalog .cover:last-child:nth-child(odd) .art .coronary {
-    width: min(55%, 350px);
-  }
-  .exhibit .catalog .cover h2 {
-    font-size: 28px;
-  }
   .exhibit .narrative .feature {
     gap: 35px;
   }
@@ -307,28 +256,6 @@
   }
 }
 @media (max-width: 740px) {
-  .exhibit .catalog .cover:nth-child(n),
-  .exhibit .catalog.filtered .cover:nth-child(n) {
-    padding: 22px 21px 8px;
-    min-height: 340px;
-    height: clamp(343px, 88vw, 426px);
-  }
-  .exhibit .catalog .cover .art {
-    bottom: 27%;
-  }
-  .exhibit .catalog .cover .cover-purpose {
-    font-size: 15px;
-    min-height: 0;
-  }
-  .exhibit .catalog .cover .drawings {
-    width: 67%;
-  }
-  .exhibit .catalog .cover h2 {
-    font-size: 27px;
-  }
-  .exhibit .catalog .cover .cover-demo {
-    margin-top: 3px;
-  }
   .exhibit .scene .inside {
     font-size: 15px;
   }

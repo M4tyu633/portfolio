@@ -51,7 +51,7 @@ export function Artwork({
             src="/work/tumbang/backdrop.webp"
             width={1600}
             height={900}
-            sizes={cover ? "(max-width: 740px) 90vw, 35vw" : "100vw"}
+            sizes={cover ? "(max-width: 740px) 90vw, 43vw" : "100vw"}
             preload={!cover}
           />
           {cover ? (
@@ -84,14 +84,19 @@ export function Artwork({
     case "mri":
       return cover ? (
         <>
-          <Image
-            unoptimized
-            width={320}
-            height={320}
-            src="/work/reader/SAG_FLUID_NOFS.jpg"
-            className="compactfilm"
-            alt=""
-          />
+          <div className="contact-films">
+            {["SAG_FLUID_NOFS", "COR_FLUID_FS", "AX_FLUID_FS"].map((code) => (
+              <Image
+                key={code}
+                unoptimized
+                width={320}
+                height={320}
+                src={"/work/reader/" + code + ".jpg"}
+                className="compactfilm"
+                alt=""
+              />
+            ))}
+          </div>
           <div className="beam" />
         </>
       ) : (

@@ -1,20 +1,15 @@
 /* The event pages use the competition photos at their native aspect ratios. */
 .event-story {
   --event: #ffd18a;
-  --glow: #542a16;
   font: 400 18px/1.55 var(--ml-face);
-  background:
-    radial-gradient(ellipse 74% 43% at 75% 9%, var(--glow), transparent),
-    #0b0c1c;
+  background: var(--ml-bg);
   color: var(--ml-ink);
 }
 .event-khanpanion {
   --event: #92edc2;
-  --glow: #073e36;
 }
 .event-egovmed {
   --event: #a9ceff;
-  --glow: #102d6b;
 }
 .event-layout {
   width: min(86%, 1300px);
@@ -228,6 +223,91 @@
   .story-link:hover svg,
   .case-tools a:hover svg {
     translate: 2px -2px;
+  }
+}
+
+.event-story .exhibit {
+  --tone: var(--event);
+}
+.event-story .piece {
+  margin: 0;
+  border-radius: 0;
+  outline: none;
+  box-shadow: none;
+  overflow: visible;
+}
+.event-story .open-capture {
+  border-radius: 6px;
+  overflow: hidden;
+}
+.event-story .open-capture:focus-visible {
+  outline-offset: 5px;
+}
+.event-story .open-capture img {
+  width: 100%;
+  height: auto;
+  border-radius: 0;
+  box-shadow: none;
+}
+.event-story .piece .capture-frame img {
+  box-shadow: none;
+  border-radius: 0;
+}
+.event-story .event-cover figcaption {
+  color: #c8c8dc;
+  text-wrap: pretty;
+}
+.event-khanpanion .event-heading h1 {
+  width: fit-content;
+  position: relative;
+  margin-bottom: 30px;
+  font:
+    400 clamp(68px, 7.75vw, 128px)/1 Book,
+    Georgia,
+    serif;
+  letter-spacing: -0.031em;
+}
+.event-khanpanion .event-heading h1:after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -0.12em 4%;
+  height: 0.09em;
+  transform: rotate(-2deg);
+  border-top: 0.04em solid #ffda70;
+  border-radius: 50%;
+}
+.event-egovmed .event-heading h1 span {
+  color: #ffda70;
+}
+.event-tumbang-preso .event-heading h1 {
+  font:
+    400 clamp(64px, 7.8vw, 115px)/0.91 var(--font-daruma),
+    var(--ml-face);
+  max-width: 9ch;
+  color: #ffe5ae;
+  letter-spacing: -0.044em;
+  margin: 9px 0 26px;
+}
+@media (max-width: 960px) {
+  .event-khanpanion .event-heading h1 {
+    font-size: 7.55vw;
+  }
+  .event-tumbang-preso .event-heading h1 {
+    font-size: 7.2vw;
+  }
+}
+@media (max-width: 820px) {
+  .event-khanpanion .event-heading h1 {
+    font-size: clamp(53px, 14.75vw, 86px);
+    margin-bottom: 20px;
+  }
+  .event-egovmed .event-heading h1 {
+    font-size: clamp(45px, 12.75vw, 79px);
+  }
+  .event-tumbang-preso .event-heading h1 {
+    font-size: clamp(36px, 10.4vw, 70px);
+    max-width: none;
+    margin-bottom: 15px;
   }
 }
 
@@ -459,16 +539,6 @@
 .exhibit .khan .feature h2,
 .exhibit .cardio .feature h2 {
   line-height: 1.03;
-}
-.exhibit .catalog .cover .cover-purpose {
-  line-height: 1.43;
-  text-wrap: pretty;
-}
-.exhibit .catalog .cover .cover-demo {
-  padding-block: 10px;
-}
-.exhibit .directory .cover h2 a {
-  letter-spacing: -0.035em;
 }
 .exhibit .cover .tag {
   line-height: 1.42;

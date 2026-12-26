@@ -72,7 +72,8 @@ export default function Catalog({ art }: { art: Record<string, ReactNode> }) {
     <>
       <div className="dirhead">
         <h1>
-          Work<span>.</span>
+          Work
+          <span className="ml-point" aria-hidden="true" />
         </h1>
         <div className="browse">
           <div className="filters" role="group" aria-label="Filter projects">
@@ -106,28 +107,30 @@ export default function Catalog({ art }: { art: Record<string, ReactNode> }) {
             <div className="art" aria-hidden="true">
               {art[slug]}
             </div>
-            {championFor(slug) ? (
-              <div className="tag win-line">Grand Champion</div>
-            ) : item.theme === "court" ? (
-              <div className="tag win-line">{item.subject}</div>
-            ) : (
-              <div className="tag">{item.subject}</div>
-            )}
-            <h2>
-              <Link href={"/work/" + slug} prefetch={false}>
-                {item.name}
-                <Arrow />
+            <div className="cover-copy">
+              {championFor(slug) ? (
+                <div className="tag win-line">Grand Champion</div>
+              ) : item.theme === "court" ? (
+                <div className="tag win-line">{item.subject}</div>
+              ) : (
+                <div className="tag">{item.subject}</div>
+              )}
+              <h2>
+                <Link href={"/work/" + slug} prefetch={false}>
+                  {item.name}
+                  <Arrow />
+                </Link>
+              </h2>
+              <p className="cover-purpose">{item.preview}</p>
+              <Link
+                className="cover-demo"
+                href={"/work/" + slug + item.introLink}
+                prefetch={false}
+              >
+                {item.example}
+                <Arrow icon="right" />
               </Link>
-            </h2>
-            <p className="cover-purpose">{item.preview}</p>
-            <Link
-              className="cover-demo"
-              href={"/work/" + slug + item.introLink}
-              prefetch={false}
-            >
-              {item.example}
-              <Arrow icon="right" />
-            </Link>
+            </div>
           </article>
         ))}
       </div>

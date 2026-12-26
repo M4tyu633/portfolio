@@ -26,16 +26,6 @@
     scale: 1 1.04;
   }
 }
-@keyframes laurel {
-  from {
-    opacity: 0.3;
-    fill: #ac734c;
-  }
-  60% {
-    opacity: 1;
-    fill: #ffedb8;
-  }
-}
 @keyframes receipt {
   from {
     translate: 0 -5px;
@@ -134,28 +124,15 @@
   .tool-group dt a:is(:hover, :focus-visible) svg {
     transform: translate(2px, -2px);
   }
-  .exhibit .honors .leaf {
-    animation: laurel 0.58s ease-out backwards;
-  }
-  .exhibit .award .awardname svg,
   .scene-link .ml-ic,
   .ml-end a:last-child svg {
     transition: transform 0.3s var(--settle);
   }
-  .exhibit .award:is(:hover, :focus-visible) .awardname svg,
   .scene-link:hover .ml-ic {
     transform: translate(3px, -3px);
   }
   .ml-end a:last-child:hover svg {
     transform: translateY(-4px);
-  }
-  .exhibit .award .award-shot img {
-    transition:
-      transform 0.65s var(--settle),
-      translate 0.65s var(--settle);
-  }
-  .exhibit .award:is(:hover, :focus-visible) .award-shot img {
-    transform: scale(1.045);
   }
   .speaking[data-in] .speaker-wave path {
     animation-name: wave;
@@ -222,16 +199,7 @@
 }
 /* Small depth differences. No reading surface follows the pointer. */
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  :is(
-    .ml-cover,
-    .ml-project,
-    .frame,
-    .fc-hero,
-    .hardware,
-    .award,
-    .portraits,
-    .cover
-  ) {
+  :is(.ml-cover, .ml-project, .frame, .fc-hero, .hardware, .cover) {
     --pan-x: calc(var(--drift-x, 0) * 1px);
     --pan-y: calc(var(--drift-y, 0) * 1px);
   }
@@ -245,7 +213,6 @@
   }
 
   .ml-project .ml-tump img:last-child,
-  .exhibit .portraits .trophy,
   .exhibit .frame .buddy,
   .exhibit .fc-hero .fc-ball,
   .exhibit .frame .tlogo {
@@ -266,12 +233,6 @@
   .exhibit .cover .phones {
     translate: calc(var(--pan-x) * 9) calc(var(--pan-y) * 8);
     transition: translate 0.69s var(--settle);
-  }
-  .exhibit .cover:hover .art {
-    scale: 1.022;
-  }
-  .exhibit .award:hover .award-shot img {
-    translate: calc(var(--pan-x) * 7) calc(var(--pan-y) * 6);
   }
   .exhibit .frame .civicMark,
   .exhibit .fc-hero .fc-lines {
@@ -485,8 +446,7 @@
   .exhibit .tube::before {
     display: none;
   }
-  .ml-project:hover .ml-story-photo img,
-  .exhibit .portraits:hover .trophy {
+  .ml-project:hover .ml-story-photo img {
     transform: none;
   }
   .exhibit .art .trace {

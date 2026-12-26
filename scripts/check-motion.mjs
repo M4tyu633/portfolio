@@ -128,6 +128,58 @@ try {
   await motion(".bay-ferry", false);
   await find(".ml-end a:last-child").click();
   await p.waitForFunction(() => scrollY < 3);
+
+  // Browse from the middle of a long case study using the returning mobile bar.
+  await p.goto(base + "/work/khanpanion", {
+    waitUntil: "load",
+    timeout: 35000,
+  });
+  await find(".stop").waitFor();
+  await p.evaluate(() => scrollTo({ top: 900, behavior: "instant" }));
+  await p.waitForFunction(
+    () =>
+      document.querySelector("#top").dataset.dock === "away" &&
+      document.querySelector(".ml-menu").getBoundingClientRect().bottom <= 0,
+  );
+  await p.evaluate(() => scrollTo({ top: 650, behavior: "instant" }));
+  await p.waitForFunction(
+    () => document.querySelector(".ml-menu").getBoundingClientRect().top >= 0,
+  );
+  await find(".ml-menu").click();
+  await find('#ml-nav a[href="/about"]').click();
+  await p.waitForURL(base + "/about");
+  await p.waitForFunction(() => scrollY < 3);
+  const between = await find(".stage-album").evaluate((album) => {
+    const film = album.querySelector(".stage-film").getBoundingClientRect();
+    const strip = album.querySelector(".stage-strip").getBoundingClientRect();
+    return (strip.left - film.right) / film.width;
+  });
+  assert(between >= 0 && between < 0.12, "Photo should fill its column");
+  await find(".stage-film").press("ArrowRight");
+  await find('.stage-strip button:nth-child(2)[aria-pressed="true"]').waitFor();
+  await find(".stage-strip button:nth-child(2)").press("End");
+  await find('.stage-strip button:last-child[aria-pressed="true"]').waitFor();
+  await find(".ml-menu").click();
+  await find('#ml-nav a[href="/awards"]').click();
+  await p.waitForURL(base + "/awards");
+  await find(".awards-night .stop").waitFor();
+  const frame = () =>
+    find(".awards-night canvas").evaluate((c) => c.toDataURL());
+  const first = await frame();
+  await find(".awards-night button:first-child").click();
+  const shot = await frame();
+  assert.notEqual(first, shot, "Tapping the sky should add a burst");
+  await p.waitForTimeout(250);
+  assert.equal(await frame(), shot, "Reduced motion keeps a still firework");
+  await find(".awards-night .stop").click();
+  await p.waitForFunction(
+    (shot) =>
+      document.querySelector(".awards-night canvas").toDataURL() !== shot,
+    shot,
+  );
+  console.log(
+    "Mobile navigation, gallery keys and waterfront interactions passed",
+  );
   assert.deepEqual(errors, []);
   assert.equal(p.context().pages().length, 1);
   await p.close();

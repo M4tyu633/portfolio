@@ -1,3 +1,4 @@
+import StagePhotos from "@/components/media/StagePhotos";
 import { pageMetadata } from "@/content/metadata";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -79,26 +80,7 @@ export default function AboutPage() {
                   </a>
                 </div>
               </div>
-              <figure className="portraits" data-seq="exhibit">
-                <Image
-                  className="onstage"
-                  src="/work/egovmed/pitch.webp"
-                  alt="Matthew presenting eGovMed on stage"
-                  width={559}
-                  height={730}
-                  preload
-                  sizes="(max-width:740px) 80vw, 36vw"
-                />
-                <Image
-                  className="trophy"
-                  src="/work/khanpanion/award-trophy.webp"
-                  alt="The Khanpanion team with the trophy"
-                  width={1200}
-                  height={1600}
-                  sizes="(max-width:740px) 38vw, 18vw"
-                />
-                <figcaption>eGov Hackathon PH, 2026</figcaption>
-              </figure>
+              <StagePhotos />
             </header>
 
             <section

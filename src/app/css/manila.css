@@ -559,7 +559,7 @@ body[data-world="index"][data-world] {
   height: auto;
 }
 .ml-gov {
-  background: linear-gradient(128deg, #3b80fe, #1444bc 54%, #011969);
+  background: #0b49c2;
 }
 .ml-gov:before {
   position: absolute;

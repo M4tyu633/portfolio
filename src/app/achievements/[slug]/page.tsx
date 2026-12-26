@@ -4,7 +4,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Nav from "@/components/chrome/Nav";
-import Image from "next/image";
+import { ProjectImage } from "@/components/scenes/SceneControls";
+import { daruma } from "@/app/fonts";
 import { achievementBySlug, achievementPages } from "@/content/achievements";
 import { champions } from "@/content/champions";
 
@@ -93,7 +94,14 @@ export default async function AchievementPage({
   return (
     <>
       <Nav />
-      <main id="main" className={"event-story event-" + win.slug}>
+      <main
+        id="main"
+        className={
+          "event-story event-" +
+          win.slug +
+          (win.slug === "tumbang-preso" ? " " + daruma.variable : "")
+        }
+      >
         <div className="event-layout">
           <Link className="event-back" href="/awards">
             <Arrow icon="right" />
@@ -104,7 +112,15 @@ export default async function AchievementPage({
               <p className="win-line">
                 Grand Champion <span>2026</span>
               </p>
-              <h1>{win.name}</h1>
+              <h1>
+                {win.slug === "egovmed" ? (
+                  <>
+                    eGov<span>Med</span>
+                  </>
+                ) : (
+                  win.name
+                )}
+              </h1>
               <p className="event-name">{win.title}</p>
               <p className="event-lead">{story.intro}</p>
               <Link
@@ -116,28 +132,40 @@ export default async function AchievementPage({
                 <Arrow icon="right" />
               </Link>
             </header>
-            <figure className="event-cover">
-              <Image
+            <div className="event-cover exhibit">
+              <ProjectImage
                 src={win.photo}
+                caption={story.caption}
                 alt={win.alt}
                 width={win.slug === "egovmed" ? 1163 : 1600}
                 height={win.slug === "egovmed" ? 776 : 1200}
                 sizes="(max-width:820px) 88vw, 48vw"
                 preload
               />
-              <figcaption>{story.caption}</figcaption>
-            </figure>
+            </div>
           </div>
           <section className="event-account">
-            <figure className="event-detail">
-              <Image
+            <div className="event-detail exhibit">
+              <ProjectImage
                 src={story.detail}
                 alt={story.detailAlt}
-                width={win.slug === "egovmed" ? 651 : 1200}
-                height={win.slug === "egovmed" ? 688 : 1600}
+                width={
+                  win.slug === "egovmed"
+                    ? 651
+                    : win.slug === "tumbang-preso"
+                      ? 1600
+                      : 1200
+                }
+                height={
+                  win.slug === "egovmed"
+                    ? 688
+                    : win.slug === "tumbang-preso"
+                      ? 2134
+                      : 1600
+                }
                 sizes="(max-width:820px) 76vw, 30vw"
               />
-            </figure>
+            </div>
             <div>
               <h2>{story.heading}</h2>
               {story.paragraphs.map((p) => (

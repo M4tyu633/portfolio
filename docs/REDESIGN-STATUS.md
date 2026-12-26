@@ -1,3 +1,17 @@
+# Manila illustrations and project gallery, December 26, 2026
+
+The four main sections now use solid backgrounds. The city at sunset and the night ferry still frame the site. Keep fades where they protect type over a photo or simulate light inside a device. Work separates artwork from project descriptions and gives each experiment its own link.
+
+Run `node scripts/draw-night.mjs` to redraw the Manila Bay pier and the programming desk. The Awards canvas paints individual bursts over the pier. A tap on the sky adds a firework, which stays still when motion is paused. The Experience desk and hardware respond to the same playback control. On About, the thumbnail buttons, arrow keys and touch scrolling select a competition photo. All three award detail pages support image zoom.
+
+The mobile navigation returns after an upward scroll. Keep the top anchor in document flow so a visitor can get back to the start of a case study. Test with `node scripts/check-motion.mjs http://127.0.0.1:3826 --webkit`. Use `node scripts/share-cards.mjs` against a local production preview for matching link previews.
+
+The main photo on About gets its width from its grid column. This avoids a gap in WebKit at both phone and desktop sizes. Check the width and keyboard behavior together when changing the gallery.
+
+The local build, TypeScript and lint checks passed. The 352 responsive layouts passed at 22 widths. WebKit verified cross-page motion settings, reduced motion, gallery keys and the mobile menu while reading a case study. The eight interactive examples passed in desktop and phone layouts. The 16-page scan checked 107 internal links and a separate mobile and desktop run covered the menu, résumé download and audio controls.
+
+---
+
 # Portfolio review, December 26, 2026
 
 The eight projects open on a specific contribution and offer a named interaction. The project pages keep their individual illustrations and typography. Competition pages lead with photos of the actual event. Keep the Gear Up stage and Intel Gamer Days booth photos separate. The On stage view links to each award.
