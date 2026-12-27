@@ -22,6 +22,12 @@ export const equations = [
   "y = two x",
   "y = four minus x squared",
 ];
+const traceTime = 0.7;
+const traceRate = 1.3;
+
+// A full sweep ends at the edge of the board, with the chalk at rest.
+export const lessonDuration = 2 * (traceTime + Math.PI / traceRate);
+
 export function chalk(c: View, t: number, mode: number, elapsed: number) {
   const chalk = "#fff8c6",
     paper = "#f5ffe2",
@@ -43,7 +49,7 @@ export function chalk(c: View, t: number, mode: number, elapsed: number) {
     line(c, 197 + i * 3, 83, 197, 78, mint);
     line(c, 243, 109 + i * 3, 247, 109, mint);
   }
-  const reach = clamp(elapsed * 1.45) * 6 - 3;
+  const reach = clamp(elapsed / traceTime) * 6 - 3;
   for (let v = -3; v < reach; v += 0.049) {
     const [x, y] = xy(v),
       [u, w] = xy(v + 0.049);
@@ -53,7 +59,9 @@ export function chalk(c: View, t: number, mode: number, elapsed: number) {
     for (const z of mode === 1 ? [0] : [-2, 2])
       oval(c, 197 + z * 13, 109, 2, 2, "#f89372");
   }
-  const [x, y] = xy(elapsed < 0.7 ? reach : 2.92 * cos((elapsed - 0.7) * 1.3));
+  const [x, y] = xy(
+    elapsed < traceTime ? reach : 2.92 * cos((elapsed - traceTime) * traceRate),
+  );
   oval(c, x, y, 4, 4, "#e47e3b");
   oval(c, x - 1, y - 1, 2, 2, "#fff3a3");
   for (let i = 0; i < 11; i++) {
@@ -126,7 +134,13 @@ export function machine(c: View, t: number, mode: number) {
   box(c, 215, 129, 6, 3, sin(t * 2.5) > 0 ? "#acff8c" : "#6fbb72");
 }
 export const tempi = [60, 90, 120];
-export function pulse(c: View, t: number, tiles: Tiles, mode: number) {
+export function pulse(
+  c: View,
+  t: number,
+  tiles: Tiles,
+  mode: number,
+  margin = 0,
+) {
   const speed = tempi[mode] / 60,
     u = (t * speed) % 1;
   const pump = (z: number, width: number) =>
@@ -150,7 +164,7 @@ export function pulse(c: View, t: number, tiles: Tiles, mode: number) {
         10 * spike(0.68, 0.062),
     );
   };
-  for (let x = 4; x < 316; x++) {
+  for (let x = margin ? -margin : 4; x < (margin ? 320 + margin : 316); x++) {
     if (x > 99 && x < 224) continue;
     const y = signal(x),
       z = signal(x + 1);

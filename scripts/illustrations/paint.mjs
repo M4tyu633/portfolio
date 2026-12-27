@@ -15,6 +15,18 @@ export async function save(name) {
     .png({ palette: true, effort: 10 })
     .toFile("public/scenes/" + name + ".png");
 }
+// Render the wide background with the same foreground used in the interactive scene.
+// Keep the two grids centered. Motion and still layers align in SceneDrawing.
+export async function cover(name) {
+  const input = "public/scenes/" + name + ".png";
+  const { width, height } = await sharp(input).metadata();
+  const left = Math.floor((W - width) / 2);
+  const top = Math.floor((H - height) / 2);
+  await sharp(buf, { raw: { width: W, height: H, channels: 4 } })
+    .composite([{ input, left, top }])
+    .png({ palette: true, effort: 10 })
+    .toFile("public/scenes/covers/" + name + ".png");
+}
 export function rx(n = 1) {
   seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
   return (seed * n) / 4294967296;

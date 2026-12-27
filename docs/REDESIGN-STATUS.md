@@ -1,3 +1,15 @@
+# Animated project previews, December 27, 2026
+
+Release target `matthewlabrador.vercel.app` follows the portfolio repository’s `main` branch. The previous production revision was `9efab44`. Home, Work and the Forecasting Bot link on Awards now use the pixel scenes. The homepage keeps the three competition projects, the forecasting result and the On stage switch. A tap on a scene opens its project. The separate example links go to the relevant experiment.
+
+The artwork has a second composition for landscape previews. After a foreground sprite changes, run its script, then `node scripts/illustrations/covers.mjs` to rebuild the wide frames. The project page and preview share drawing code, the site’s motion setting and one frame scheduler. Only visible, running previews need their moving sprites. Reduced motion and disabled JavaScript keep the still frames. Preserve the actual sample scan inside the MRI display.
+
+Each visit keeps its gallery choice or filter in the current browser history entry. Only a click on an in-page anchor enables smooth scrolling. This avoids losing the previous scroll position when using Back and Forward in quick succession.
+
+Before the final landscape adjustment, local tests passed 76 project and example trips per browser engine with the same view and position on return. The layout review covered 92 widths per gallery state in Chromium and WebKit. A separate playback run covered 90 windows of activity, including 40 filter changes, rapid view changes, offscreen suspension and reduced motion. The covers stayed in place with slow or unavailable moving sprites. The gallery keeps the artwork until a requested photo decodes.
+
+The final local build passed ESLint, TypeScript, both sets of device layout checks (352 Chromium and 208 WebKit), 107 internal links, the motion tests and all 16 desktop and phone example runs. The separate landscape test covers nine short viewports per browser from 568 × 320 through 960 × 480. No new automated accessibility violations appeared. Verify the Git and Vercel release separately against the production domain’s commit SHA.
+
 # Animated project scenes, December 26, 2026
 
 Each project page opens with an interactive pixel illustration. The Work index keeps its smaller covers. All launch links, project roles and engineering examples remain separate from the artwork. The scanner shows the real sample images and shares one plane selection between the inline and enlarged views. The four lab stations link to the matching specialists. The street throw, basketball shot and heart trace are illustrations.

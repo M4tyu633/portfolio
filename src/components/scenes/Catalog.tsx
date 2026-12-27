@@ -1,20 +1,23 @@
 "use client";
-import { useState, useLayoutEffect, useRef, type ReactNode } from "react";
+import { useLayoutEffect, useRef } from "react";
 import Link from "next/link";
 import { championFor } from "@/content/champions";
 import { Arrow } from "@/components/ui/Signal";
+import { usePageChoice } from "../chrome/usePageChoice";
 import { useMotion } from "../chrome/Motion";
 import { ScenePause } from "./SceneControls";
+import { ScenePreview } from "./pixel/SceneDrawing";
 import { scenes } from "@/content/scenes";
 
-const filters = ["All", "Apps", "Games", "AI & data"];
-export default function Catalog({ art }: { art: Record<string, ReactNode> }) {
-  const [active, choose] = useState("All");
+const filters = ["All", "Apps", "Games", "AI & data"] as const;
+export default function Catalog() {
+  const [choice, choose] = usePageChoice("projectFilter", filters);
+  const active = choice ?? filters[0];
 
   const grid = useRef<HTMLDivElement>(null);
   const previous = useRef(new Map<Element, DOMRect>());
   const { paused } = useMotion();
-  function filter(name: string) {
+  function filter(name: (typeof filters)[number]) {
     if (active === name) return;
     if (!paused)
       grid.current
@@ -104,9 +107,7 @@ export default function Catalog({ art }: { art: Record<string, ReactNode> }) {
             hidden={active !== "All" && active !== item.filter}
             className={`cover ${item.theme}`}
           >
-            <div className="art" aria-hidden="true">
-              {art[slug]}
-            </div>
+            <ScenePreview kind={item.theme} />
             <div className="cover-copy">
               {championFor(slug) ? (
                 <div className="tag win-line">Grand Champion</div>

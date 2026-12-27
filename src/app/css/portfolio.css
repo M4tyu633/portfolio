@@ -712,13 +712,21 @@
   object-fit: cover;
 }
 .ml-projects .ml-project:nth-child(2) .ml-story-photo img {
-  object-position: 50% 34%;
+  object-position: 50% 42%;
 }
 .ml-projects .ml-project:first-child .ml-story-photo img {
-  object-position: center 59%;
+  object-position: center 81%;
 }
 .ml-projects .ml-story-photo {
-  background: #221d32;
+  position: absolute;
+  inset: 0;
+}
+/* Leave the animated scene underneath until the requested photograph decodes. */
+.ml-story-photo img:not([data-ready]) {
+  opacity: 0;
+}
+.ml-poster:has(.ml-story-photo img[data-ready]) .scene-preview {
+  display: none;
 }
 .exhibit .personal .leadership p:last-child {
   margin-bottom: 0;
@@ -728,7 +736,7 @@
   scroll-margin-top: 12px;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .ml-projects[data-switched] .ml-caption p {
+  .ml-projects[data-switched] .ml-project .ml-caption p {
     animation: project-reveal 0.29s ease-out;
   }
 }
@@ -745,4 +753,22 @@
 
 .ml-projects .ml-project:nth-child(3) .ml-story-photo img {
   object-position: 50% 46%;
+}
+
+@media (scripting: none) {
+  .gallery-heading .ml-view,
+  .exhibit .directory .dirhead .browse,
+  .ml-cover .ml-motion {
+    display: none;
+  }
+  .ml-selection .gallery-heading {
+    grid-template-columns: 1fr auto;
+    border: 0;
+  }
+  .gallery-heading .ml-more {
+    padding-left: 0;
+  }
+  .gallery-heading .ml-more::before {
+    content: none;
+  }
 }

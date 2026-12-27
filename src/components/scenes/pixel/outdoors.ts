@@ -15,7 +15,7 @@ import {
   round,
   min,
 } from "./drawing";
-export function hospital(c: View, t: number, tiles: Tiles) {
+export function hospital(c: View, t: number, tiles: Tiles, margin = 0) {
   // Small flag mounted on the hospital roof.
   for (let j = 0; j < 26; j++) {
     const y = 61 + sin(j * 0.27 - t * 3) * j * 0.11;
@@ -27,9 +27,9 @@ export function hospital(c: View, t: number, tiles: Tiles) {
   const s = t % 8.5;
   const left =
     s < 1.9
-      ? 146 + 180 * (s / 1.9) ** 2
+      ? 146 + (180 + margin) * (s / 1.9) ** 2
       : s < 5.1
-        ? -130 + 276 * (1 - (1 - (s - 1.9) / 3.2) ** 2)
+        ? -130 - margin + (276 + margin) * (1 - (1 - (s - 1.9) / 3.2) ** 2)
         : 146;
   const x = round(left);
   // The doors part once the jeepney stops.
@@ -40,7 +40,7 @@ export function hospital(c: View, t: number, tiles: Tiles) {
   // Only the road is a viewport. The vehicle disappears behind its edges.
   c.save();
   c.beginPath();
-  c.rect(6, 133, 304, 73);
+  c.rect(margin ? -margin : 6, 133, margin ? 320 + 2 * margin : 304, 73);
   c.clip();
   c.drawImage(tiles.jeep, x, 145 + Number(s < 4.7 && sin(21 * t) > 0.45));
   for (const cx of [x + 22, x + 91]) {
@@ -57,7 +57,7 @@ export function hospital(c: View, t: number, tiles: Tiles) {
       gem(c, [37, 120, 283, 226, 269][i], [118, 31, 118, 26, 25][i], "#fff8bb");
 }
 
-export function street(c: View, t: number, tiles: Tiles) {
+export function street(c: View, t: number, tiles: Tiles, margin = 0) {
   const s = t % 6.5,
     colors = ["#ff6350", "#f8b43e", "#459baa", "#fbde88", "#f9564a"];
   // A swaying string of banderitas, with a different lag for each flag.
@@ -94,16 +94,24 @@ export function street(c: View, t: number, tiles: Tiles) {
     after = s - hit,
     fall = clamp(after / 0.56),
     roll = clamp((after - 0.56) / 0.36),
-    reset = smooth(clamp((s - 2.8) / 0.72));
+    // Toss the can back to the chalk ring, then let it wobble on its rim.
+    reset = smooth(clamp((s - 2.8) / 0.72)),
+    settle = clamp((s - 3.52) / 0.44);
   const x = 196 + (1 - reset) * (49 * fall + 13 * roll),
-    angle = fall * PI * 2.5 + 0.11 * sin(PI * roll) - reset * PI * 0.5;
+    angle =
+      fall * PI * 2.5 +
+      0.11 * sin(PI * roll) -
+      reset * PI * 0.5 +
+      0.14 * sin(4 * PI * settle) * (1 - settle);
   const y =
-    161 + (1 - reset) * (9 * fall - 38 * sin(fall * PI) - 8 * sin(roll * PI));
-  oval(c, x + 4, 187, 19, 3, "#a5553e");
+    161 +
+    (1 - reset) * (9 * fall - 38 * sin(fall * PI) - 8 * sin(roll * PI)) -
+    24 * sin(PI * reset);
+  oval(c, x + 4, 187, round(19 - 5 * clamp((159 - y) / 34)), 3, "#a5553e");
   tile(c, tiles.can, x, y, angle);
   if (s < hit) {
     const a = s / hit,
-      X = -24 + 185 * a,
+      X = -24 - margin + (185 + margin) * a,
       Y = 171 - 18 * a - 204 * a * (1 - a);
     if (X > 14) oval(c, X, 190, 16, 2, "#a8513f");
     tile(c, tiles.slipper, X, Y, PI * (2 * a + 0.02));
@@ -111,11 +119,12 @@ export function street(c: View, t: number, tiles: Tiles) {
     const a = clamp(after / 0.36),
       b = clamp((after - 0.36) / 0.23),
       out = clamp((s - 2.4) / 0.66);
-    const X = 165 - 49 * a - 18 * b - 148 * out * out,
-      Y = 154 + 35 * a - 31 * sin(a * PI) - 8 * sin(b * PI);
-    if (X > -24) {
+    const X = 165 - 49 * a - 18 * b - (148 + margin) * out * out,
+      Y =
+        154 + 35 * a - 31 * sin(a * PI) - 8 * sin(b * PI) - 17 * sin(out * PI);
+    if (X > -24 - margin) {
       oval(c, X, 196, 21, 3, "#b35f40");
-      tile(c, tiles.slipper, X, Y, -3.14 * a - 0.06 * b);
+      tile(c, tiles.slipper, X, Y, -PI * a - 0.06 * b - 0.6 * out);
     }
     if (after < 0.29)
       for (let i = 0; i < 8; i++) {
@@ -133,7 +142,7 @@ export function street(c: View, t: number, tiles: Tiles) {
       }
   }
 }
-export function court(c: View, t: number, tiles: Tiles) {
+export function court(c: View, t: number, tiles: Tiles, margin = 0) {
   const s = t % 5.4;
   // Top of the arc, entry through the hoop and three progressively smaller bounces.
   const entry = 1.02,
@@ -155,7 +164,7 @@ export function court(c: View, t: number, tiles: Tiles) {
     y = rim + 137 * d + 270 * d * d;
   } else if (s < 4.1) {
     const d = s - 1.38;
-    x = 214 + 47 * d;
+    x = 214 + (47 + margin / 2.72) * d;
     const b =
       d < 0.85
         ? d / 0.85
@@ -167,7 +176,7 @@ export function court(c: View, t: number, tiles: Tiles) {
     y = 173 - (d < 0.85 ? 49 : d < 1.48 ? 24 : 9) * 4 * b * (1 - b);
   } else {
     const a = clamp((s - 4.1) / 1.3);
-    x = -20 + 76 * (1 - (1 - a) ** 2);
+    x = -20 - margin + (76 + margin) * (1 - (1 - a) ** 2);
     y = 151 + 22 * (1 - a) - 15 * sin(a * PI * 2);
   }
   const net = clamp((s - entry + 0.03) / 0.54),
@@ -182,9 +191,15 @@ export function court(c: View, t: number, tiles: Tiles) {
       line(c, X + 4, rim + 2, B, Y, "#e6c8c8");
     }
   }
-  if (x > 1 && x < 327) {
+  if (margin || (x > 1 && x < 327)) {
     oval(c, x, 186, round(6 + clamp(y / 175) * 7), 2, "#23182e");
-    tile(c, tiles.ball, x, y, s * 4);
+    tile(
+      c,
+      tiles.ball,
+      x,
+      y,
+      s * 4 + clamp((s - 4.1) / 1.3) * (TAU * 4 - 5.4 * 4),
+    );
   }
   // The front of the rim occludes the ball on the way down.
   line(c, ring - 20, 86, ring + 19, 86, "#6f2836", 4);

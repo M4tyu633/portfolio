@@ -82,11 +82,13 @@
     animation: unfold 0.26s var(--settle);
     transform-origin: center top;
   }
-  .ml-projects[data-switched] .ml-project .ml-poster {
+  .ml-projects[data-switched][data-view="build"] .ml-project .scene-preview {
     --direction: -9px;
-    animation: reel 0.31s var(--settle) backwards;
+    animation: reel 0.31s var(--settle) var(--stagger, 0ms) backwards;
   }
-  .ml-projects[data-switched][data-view="stage"] .ml-project .ml-poster {
+  .ml-projects[data-switched][data-view="stage"]
+    .ml-story-photo:has(img[data-ready]) {
+    animation: reel 0.31s var(--settle) var(--stagger, 0ms) backwards;
     --direction: 9px;
   }
   .ml-projects[data-view] .ml-caption p {
@@ -95,14 +97,14 @@
   .ml-projects[data-view] .ml-story-photo img {
     transition: transform 0.6s var(--settle);
   }
-  .ml-project:hover .ml-story-photo img {
+  .ml-project:has(h3 a:hover) .ml-story-photo img {
     transform: scale(1.025);
   }
   .ml-project:nth-child(2) .ml-poster {
-    animation-delay: 35ms;
+    --stagger: 35ms;
   }
   .ml-project:nth-child(3) .ml-poster {
-    animation-delay: 70ms;
+    --stagger: 70ms;
   }
   .ml-home .ml-profile figure::before,
   .ml-home .ml-profile figure::after {
@@ -199,7 +201,7 @@
 }
 /* Small depth differences. No reading surface follows the pointer. */
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  :is(.ml-cover, .ml-project, .frame, .fc-hero, .hardware, .cover) {
+  :is(.ml-cover, .frame, .fc-hero, .hardware) {
     --pan-x: calc(var(--drift-x, 0) * 1px);
     --pan-y: calc(var(--drift-y, 0) * 1px);
   }
@@ -212,7 +214,6 @@
     transition: translate 1.1s var(--settle);
   }
 
-  .ml-project .ml-tump img:last-child,
   .exhibit .frame .buddy,
   .exhibit .fc-hero .fc-ball,
   .exhibit .frame .tlogo {
@@ -225,12 +226,7 @@
   .exhibit .frame .drawings,
   .exhibit .frame .crt,
   .exhibit .frame .coronary,
-  .exhibit .cover .drawings,
-  .exhibit .cover .coronary,
-  .exhibit .cover .crt,
-  .exhibit .cover .fc-ball,
-  .exhibit .frame .phones,
-  .exhibit .cover .phones {
+  .exhibit .frame .phones {
     translate: calc(var(--pan-x) * 9) calc(var(--pan-y) * 8);
     transition: translate 0.69s var(--settle);
   }
@@ -446,7 +442,7 @@
   .exhibit .tube::before {
     display: none;
   }
-  .ml-project:hover .ml-story-photo img {
+  .ml-project:has(h3 a:hover) .ml-story-photo img {
     transform: none;
   }
   .exhibit .art .trace {

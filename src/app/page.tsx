@@ -8,6 +8,7 @@ import { Arrow, Flag } from "@/components/ui/Signal";
 import { contact } from "@/content/site";
 import { experience } from "@/content/experience";
 import { projects } from "@/content/projects";
+import { projectNotes } from "@/content/portfolio";
 
 export default function Home() {
   return (
@@ -32,8 +33,8 @@ export default function Home() {
                 <Link href="/experience#nvidia">
                   NVIDIA Campus&nbsp;Ambassador
                 </Link>
-                . I was team lead and presenter for three Grand Champion
-                projects.
+                . I led three Grand Champion projects and presented each one to
+                the judges.
               </p>
               <Link href="/awards" className="ml-wins">
                 2026 competition results <Arrow />
@@ -59,8 +60,9 @@ export default function Home() {
           className="ml-selection ml-wrap"
           aria-labelledby="work-title"
         >
-          <GalleryProjects count={projects.length} />
-          <ForecastFeature />
+          <GalleryProjects count={projects.length} items={projectNotes}>
+            <ForecastFeature />
+          </GalleryProjects>
         </section>
         <section
           id="experience"

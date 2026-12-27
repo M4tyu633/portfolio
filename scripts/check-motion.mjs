@@ -68,12 +68,83 @@ try {
     });
     await p.waitForTimeout(810);
   };
+  async function preview(kind, moving) {
+    const selector = '.scene-preview[data-scene="' + kind + '"] canvas';
+    const canvas = find(selector);
+    await canvas.evaluate((c) =>
+      c.scrollIntoView({ block: "center", behavior: "instant" }),
+    );
+    if (moving) await find(selector + "[data-ready]").waitFor();
+    await p.waitForTimeout(160);
+    const read = () => canvas.evaluate((c) => c.toDataURL());
+    const initial = await read();
+    if (moving) {
+      await p.waitForFunction(
+        ({ selector, initial }) =>
+          document.querySelector(selector).toDataURL() !== initial,
+        { selector, initial },
+        { timeout: 3200 },
+      );
+    } else {
+      await p.waitForTimeout(340);
+      assert.equal(
+        (await read()) === initial,
+        true,
+        kind + " preview should stay paused",
+      );
+    }
+  }
+
+  // Click the picture, not the title, to catch dead space or a second button
+  // accidentally covering the stretched project link.
+  async function returnToSelection(card, image, selected) {
+    const here = p.url();
+    const url = await find(card + " h2 a," + card + " h3 a").evaluate(
+      (a) => a.href,
+    );
+    const picture = find(card + " " + image);
+    await picture.evaluate((el) =>
+      el.scrollIntoView({ block: "center", behavior: "instant" }),
+    );
+    await p.waitForTimeout(200);
+    const region = await picture.boundingBox();
+    assert(region);
+    await p.mouse.click(
+      region.x + region.width / 2,
+      region.y + region.height / 2,
+    );
+    await p.waitForURL(url);
+    await find(".project-drawing").waitFor();
+    await p.goBack();
+    await p.waitForURL(here);
+    await find(selected + '[aria-pressed="true"]').waitFor();
+    await picture.waitFor();
+    await p.waitForFunction(
+      ({ selector, y }) =>
+        Math.abs(
+          document.querySelector(selector).getBoundingClientRect().top - y,
+        ) < 4,
+      { selector: card + " " + image, y: region.y },
+    );
+  }
+
   await go("/");
   await motion(".ml-train");
   await find(".ml-motion").click();
   await motion(".ml-train", false);
+  await preview("khan", false);
+  await find(".ml-motion").click();
+  for (const kind of ["khan", "gov", "tump", "court"])
+    await preview(kind, true);
+  await find(".ml-motion").click();
+  await preview("khan", false);
   await find(".ml-view button:last-child").click();
-  await find(".ml-story-photo").waitFor();
+  await find(".ml-story-photo img[data-ready]").waitFor();
+  await returnToSelection(
+    ".ml-project:first-child",
+    ".ml-story-photo",
+    ".ml-view button:last-child",
+  );
   await find(".bay-control").scrollIntoViewIfNeeded();
   await p.waitForTimeout(250);
   await motion(".bay-ferry", false);
@@ -84,7 +155,7 @@ try {
   await find('#ml-nav a[href="/work"]').click();
   await p.waitForURL(base + "/work");
   await find('.stop[data-motion="paused"]').waitFor();
-  await motion(".device", false);
+  await preview("gov", false);
   await find(".stop").click();
   for (const index of [2, 3, 1, 0]) {
     const target = find(".filters button:nth-child(" + (index + 1) + ")");
@@ -98,7 +169,26 @@ try {
       index ? titles.length > 0 && titles.length < 8 : titles.length === 8,
     );
     assert.equal(new Set(titles).size, titles.length);
+    if (index === 2)
+      await returnToSelection(
+        ".catalog .chip",
+        ".scene-preview",
+        ".filters button:nth-child(3)",
+      );
   }
+
+  const kinds = await p
+    .locator(".catalog .scene-preview")
+    .evaluateAll((nodes) => nodes.map((n) => n.dataset.scene));
+  assert.equal(new Set(kinds).size, 8);
+  for (const kind of kinds) await preview(kind, true);
+  assert.equal(
+    await p.locator(".scene-preview :is(a, button, [tabindex])").count(),
+    0,
+  );
+  console.log(
+    "All eight covers animate, share the motion control and leave navigation to the links",
+  );
 
   const slugs = await p
     .locator(".catalog article h2 a")

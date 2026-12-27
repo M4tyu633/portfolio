@@ -83,9 +83,6 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${manilaSans.variable} ${plexSans.variable} ${plexMono.variable} ${newsreader.variable} ${galleryDisplay.variable}`}
-      // Next needs this to know it should suppress its own scroll restoration
-      // fighting the smooth scroll in globals.css during a route change.
-      data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
       <head>

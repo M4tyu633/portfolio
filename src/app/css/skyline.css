@@ -432,3 +432,79 @@
     gap: 8px;
   }
 }
+
+/* Keep the rail line beside the text on a phone turned sideways. */
+@media (min-width: 560px) and (max-width: 960px) and (max-height: 500px) {
+  .ml-cover {
+    background: #0b0d21;
+  }
+  .ml-cover > .ml-wrap {
+    display: flex;
+    min-height: 100svh;
+    padding-block: 82px 22px;
+  }
+  .ml-cover h1 {
+    font-size: clamp(48px, 7.3vw, 67px);
+    margin-bottom: 13px;
+  }
+  .ml-cover .ml-kicker {
+    font-size: 10px;
+    margin-bottom: 11px;
+  }
+  .ml-cover .ml-intro {
+    width: max(min(318px, 50vw), 47.5vw);
+    font-size: 15px;
+    line-height: 1.4;
+  }
+  .ml-cover .ml-links {
+    margin-top: 8px;
+    gap: 10px;
+  }
+  .ml-cover .ml-wins {
+    font-size: 14px;
+    margin-top: 4px;
+  }
+  .ml-cover .ml-button {
+    min-height: 44px;
+    padding: 10px 16px;
+    font-size: 14px;
+  }
+  .ml-cover .ml-city {
+    inset: auto -4% 0 auto;
+    width: max(800px, 104%);
+    height: 100%;
+    mask-image: none;
+  }
+  .ml-cover .ml-mask {
+    background: linear-gradient(
+      90deg,
+      #0b0d21 0%,
+      #0b0d21ec 35%,
+      #0b0d21bf 48%,
+      transparent 70%
+    );
+  }
+  .ml-cover .ml-mask::after {
+    content: none;
+  }
+  .ml-cover .ml-motion {
+    bottom: 14px;
+  }
+}
+@media (min-width: 560px) and (max-width: 960px) and (max-height: 414px) {
+  .ml-cover > .ml-wrap {
+    padding-block: 74px 18px;
+  }
+  .ml-cover .ml-kicker {
+    display: none;
+  }
+  .ml-cover .ml-wins {
+    min-height: 32px;
+  }
+  .ml-cover .ml-links {
+    margin-top: 5px;
+  }
+  .ml-cover .ml-button {
+    padding-block: 9px;
+  }
+}

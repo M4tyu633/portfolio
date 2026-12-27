@@ -398,3 +398,57 @@
     scale: 1.09;
   }
 }
+
+/* A noninteractive thumbnail. The containing project and example links keep
+   separate tap targets. Frame each scene around the full range of its motion. */
+.scene-preview {
+  width: 100%;
+  aspect-ratio: 16/9;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 8px;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px #ffffff16;
+}
+.scene-preview .drawing canvas {
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.scene-preview[data-scene="khan"] {
+  background: #073d37;
+}
+.scene-preview[data-scene="gov"] {
+  background: #0b388e;
+}
+.scene-preview[data-scene="tump"] {
+  background: #281629;
+}
+.scene-preview[data-scene="court"] {
+  background: #191933;
+}
+.scene-preview[data-scene="chip"] {
+  background: #241c20;
+}
+.scene-preview[data-scene="gly"] {
+  background: #09242c;
+}
+.scene-preview[data-scene="mri"] {
+  background: #12161e;
+}
+.scene-preview[data-scene="cardio"] {
+  background: #350f1c;
+}
+.scene-preview .drawing .preview-scan {
+  position: absolute;
+  width: calc(130 / 416 * 100%);
+  height: calc(130 / 234 * 100%);
+  left: calc(222 / 416 * 100%);
+  top: calc(35 / 234 * 100%);
+  image-rendering: auto;
+  object-fit: contain;
+  background: #020507;
+}

@@ -33,7 +33,7 @@ export function useMotion() {
 
 export function MotionButton({ className }: { className: string }) {
   const { paused, toggle } = useMotion();
-  const label = paused ? "Play animation" : "Pause animation";
+  const label = paused ? "Play animations" : "Pause animations";
   return (
     <button
       className={className}

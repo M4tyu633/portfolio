@@ -72,9 +72,9 @@ export default function AboutPage() {
                   Each won Grand Champion.
                 </p>
                 <div className="ml-links">
-                  <Link href="#leadership" className="textlink">
+                  <a href="#leadership" className="textlink">
                     Projects I led <Arrow icon="down" />
-                  </Link>
+                  </a>
                   <a href={contact.resume} className="textlink" download>
                     Résumé <Arrow icon="download" />
                   </a>

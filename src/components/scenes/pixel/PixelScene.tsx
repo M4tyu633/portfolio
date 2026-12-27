@@ -1,93 +1,14 @@
 "use client";
 
-import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { useMotion } from "../../chrome/Motion";
 import { BranchLinks } from "../../work/SwarmSystem";
 import { ScanViewer } from "../SceneControls";
-import { type Tiles } from "./drawing";
-import { hospital, street, court } from "./outdoors";
-import {
-  chalk,
-  machine,
-  lab,
-  scanner,
-  pulse,
-  equations,
-  cartridges,
-  tempi,
-} from "./instruments";
-
-const rooms = {
-  khan: {
-    width: 320,
-    height: 224,
-    still: 1.84,
-    tiles: [],
-    action: "Change equation",
-    choices: 3,
-  },
-  gov: {
-    width: 320,
-    height: 224,
-    still: 5.94,
-    tiles: ["jeep"],
-    action: "Drive the jeepney",
-    choices: 2,
-  },
-  tump: {
-    width: 360,
-    height: 232,
-    still: 0.56,
-    tiles: ["can", "slipper"],
-    action: "Knock over the can",
-    choices: 2,
-  },
-  court: {
-    width: 328,
-    height: 234,
-    still: 0.63,
-    tiles: ["ball"],
-    action: "Take a shot",
-    choices: 2,
-  },
-  chip: {
-    width: 320,
-    height: 224,
-    still: 0.63,
-    tiles: [],
-    action: "Switch cartridge",
-    choices: 3,
-  },
-  gly: {
-    width: 496,
-    height: 158,
-    still: 1.46,
-    tiles: [],
-    action: "",
-    choices: 1,
-  },
-  mri: {
-    width: 346,
-    height: 219,
-    still: 2.42,
-    tiles: [],
-    action: "",
-    choices: 1,
-  },
-  cardio: {
-    width: 320,
-    height: 224,
-    still: 0.27,
-    tiles: ["heart"],
-    action: "Change tempo",
-    choices: 3,
-  },
-};
-export type SceneName = keyof typeof rooms;
+import { equations, cartridges, tempi } from "./instruments";
+import { rooms, type SceneName } from "./rooms";
+import { SceneDrawing } from "./SceneDrawing";
 
 export default function PixelScene({ kind }: { kind: SceneName }) {
-  const stage = useRef<HTMLCanvasElement>(null);
   const { paused } = useMotion();
   const entry = rooms[kind];
   const timer = useRef({ time: entry.still, elapsed: 0.78 });
@@ -109,105 +30,8 @@ export default function PixelScene({ kind }: { kind: SceneName }) {
     timer.current.elapsed = paused ? 0.78 : 0;
     setSelection((n) => n + 1);
   }
-  useEffect(() => {
-    const node = stage.current;
-    const ctx = node?.getContext("2d");
-    if (!node || !ctx) return;
-    const canvas = node,
-      c = ctx;
-    c.imageSmoothingEnabled = false;
-    const tiles: Tiles = {};
-    let id = 0,
-      last = 0,
-      live = true,
-      observer: IntersectionObserver | undefined;
-    function render() {
-      const { time, elapsed } = timer.current;
-      c.clearRect(0, 0, entry.width, entry.height);
-      switch (kind) {
-        case "khan":
-          chalk(c, time, mode, elapsed);
-          break;
-        case "gov":
-          hospital(c, time, tiles);
-          break;
-        case "tump":
-          street(c, time, tiles);
-          break;
-        case "court":
-          court(c, time, tiles);
-          break;
-        case "chip":
-          machine(c, time, mode);
-          break;
-        case "cardio":
-          pulse(c, time, tiles, mode);
-          break;
-        case "mri":
-          scanner(c, time);
-          break;
-        case "gly":
-          lab(c, time, agent);
-          break;
-      }
-    }
-    function tick(now: number) {
-      id = requestAnimationFrame(tick);
-      if (now - last < 32) return;
-      const dt = last ? Math.min(0.06, (now - last) / 1000) : 0;
-      timer.current.time += dt;
-      timer.current.elapsed += dt;
-      last = now;
-      render();
-    }
-    // Each project loads only its own moving parts. The still illustration
-    // also covers slow connections, reduced motion and disabled JavaScript.
-    const prepare = async () => {
-      await Promise.all(
-        entry.tiles.map(async (n) => {
-          const image = new window.Image();
-          image.src = "/scenes/" + n + ".png";
-          await image.decode();
-          tiles[n] = image;
-        }),
-      );
-      if (!live) return;
-      render();
-      canvas.dataset.ready = "";
-      if (paused) return;
-      observer = new IntersectionObserver(([item]) => {
-        last = 0;
-        cancelAnimationFrame(id);
-        if (item.isIntersecting) id = requestAnimationFrame(tick);
-      });
-      observer.observe(canvas);
-    };
-    void prepare().catch(() => {
-      if (live) delete canvas.dataset.ready;
-    });
-    return () => {
-      live = false;
-      observer?.disconnect();
-      cancelAnimationFrame(id);
-    };
-  }, [kind, entry, agent, paused, mode, selection]);
   const art = (
-    <span className="drawing" aria-hidden="true">
-      <Image
-        alt=""
-        width={entry.width}
-        height={entry.height}
-        src={"/scenes/" + kind + ".png"}
-        unoptimized
-        preload
-      />
-      <canvas
-        ref={stage}
-        width={entry.width}
-        height={entry.height}
-        style={{ backgroundImage: "url(/scenes/still/" + kind + ".png)" }}
-      />
-    </span>
+    <SceneDrawing kind={kind} clock={timer} agent={agent} mode={mode} />
   );
   if (kind === "gly")
     return (

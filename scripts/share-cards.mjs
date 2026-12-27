@@ -1,5 +1,5 @@
 // Run against a local production preview after updating artwork or award photos.
-// Reuse the site's actual SVG scenes, devices, typography and team photographs.
+// Reuse the site's own pixel scenes, typography and event photographs.
 import { chromium } from "playwright";
 import fs from "node:fs/promises";
 const base = process.env.PORTFOLIO_PREVIEW || "http://127.0.0.1:3826";
@@ -94,8 +94,7 @@ try {
       );
     const prints = [];
     if (visual === "shelf") {
-      for (const selector of ["khan", "gov", "chip", "court"]) {
-        const frame = p.locator(".catalog ." + selector + " .art");
+      for (const frame of await p.locator(".catalog .scene-preview").all()) {
         await frame.scrollIntoViewIfNeeded();
         await frame.evaluate(async (node) =>
           Promise.all(
@@ -122,8 +121,8 @@ try {
     .share-stage .print-art .scan{position:absolute;width:37.5723%;left:54.0462%;top:12.7854%;image-rendering:auto}
     .share-stage .story-card .name{font-size:84px}
     .share-stage .ml-scene{width:1200px;height:630px}
-    .share-stage .shelf{position:absolute;right:-71px;top:85px;width:625px;display:grid;grid-template-columns:1fr 1fr;gap:13px;transform:rotate(-8deg)}
-    .share-stage .shelf img{width:100%;object-fit:cover;height:227px;border-radius:5px}
+    .share-stage .shelf{position:absolute;right:42px;top:27px;width:492px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .share-stage .shelf img{width:240px;height:135px;border-radius:5px;image-rendering:pixelated}
     .share-stage .pier,.share-stage .desk-print{position:absolute;right:0;top:155px;width:780px;max-width:none;height:auto;image-rendering:pixelated}
     .share-stage .desk-print{width:526px;right:44px;top:225px}
     .share-stage .brand{position:absolute;left:72px;top:56px;display:flex;align-items:center;gap:19px;font-size:27px;letter-spacing:-.03em;color:#fff}

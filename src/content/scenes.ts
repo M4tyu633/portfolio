@@ -1,4 +1,4 @@
-import type { SceneName } from "@/components/scenes/pixel/PixelScene";
+import type { SceneName } from "@/components/scenes/pixel/rooms";
 import { contest, forecastingBot } from "./projects/forecasting-bot";
 export type Scene = {
   name: string;
@@ -39,7 +39,7 @@ export const scenes: Record<string, Scene> = {
     action: "Open patient demo",
     facts: ["React and Express", "8 government services"],
     introLink: "#experiment",
-    example: "Test SMS delivery",
+    example: "Book without SMS",
   },
   "tumbang-preso": {
     name: "Tumbang Preso",
@@ -52,7 +52,7 @@ export const scenes: Record<string, Scene> = {
     action: "Watch gameplay",
     facts: ["Godot and ENet", "Built in five days"],
     introLink: "#s03",
-    example: "Test collisions",
+    example: "Throw a slipper",
   },
   "forecasting-bot": {
     name: forecastingBot.title,

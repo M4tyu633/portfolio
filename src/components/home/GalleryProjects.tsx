@@ -1,61 +1,38 @@
 "use client";
-import { useState } from "react";
-import { championFor } from "@/content/champions";
+
+import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import type { ProjectNote } from "@/content/portfolio";
 import { Arrow } from "@/components/ui/Signal";
-import { projectNotes } from "@/content/portfolio";
+import { usePageChoice } from "../chrome/usePageChoice";
+import { useMotion } from "../chrome/Motion";
+import { ScenePreview } from "../scenes/pixel/SceneDrawing";
 
-function Poster({ slug, image }: { slug: string; image?: string }) {
-  const sizes = "(max-width: 740px) 88vw, (max-width: 1500px) 29vw, 455px";
-  if (image)
-    return (
-      <div className="ml-poster ml-screen">
-        <Image src={image} alt="" fill sizes={sizes} />
-      </div>
-    );
-  if (slug === "egovmed")
-    return (
-      <div className="ml-poster ml-gov">
-        {["home", "booking"].map((frame) => (
-          <Image
-            key={frame}
-            src={`/work/egovmed/screen-${frame}.webp`}
-            width={390}
-            height={824}
-            alt=""
-            sizes="(max-width: 740px) 32vw, 15vw"
-          />
-        ))}
-      </div>
-    );
-  return (
-    <div className="ml-poster ml-tump">
-      <Image src="/work/tumbang/backdrop.webp" fill sizes={sizes} alt="" />
-      <Image
-        src="/work/tumbang/wordmark.webp"
-        width={900}
-        height={300}
-        sizes="(max-width: 740px) 50vw, 17vw"
-        alt=""
-      />
-    </div>
-  );
-}
+const views = ["build", "stage"] as const;
 
-export default function GalleryProjects({ count }: { count: number }) {
-  const [view, setView] = useState<"build" | "stage" | null>(null);
+export default function GalleryProjects({
+  count,
+  items,
+  children,
+}: {
+  count: number;
+  items: ProjectNote[];
+  children: ReactNode;
+}) {
+  const [view, setView] = usePageChoice("galleryView", views);
+  const { paused } = useMotion();
   const stage = view === "stage";
   return (
     <>
       <div className="ml-sectionhead gallery-heading">
         <h2 id="work-title">Selected work</h2>
         <div className="ml-view" role="group" aria-label="Selected work view">
-          {(["build", "stage"] as const).map((key, i) => (
+          {views.map((key) => (
             <button
               key={key}
               type="button"
-              aria-pressed={stage === (i === 1)}
+              aria-pressed={(view ?? "build") === key}
               aria-controls="selected-projects"
               onClick={() => {
                 if ((view ?? "build") !== key) setView(key);
@@ -73,59 +50,66 @@ export default function GalleryProjects({ count }: { count: number }) {
         className="ml-projects"
         id="selected-projects"
         data-view={view ?? "build"}
-        data-switched={view ? "" : undefined}
+        data-switched={view && !paused ? "" : undefined}
       >
-        {projectNotes.slice(0, 3).map((project) => (
-          <article className="ml-project" key={project.slug}>
-            {stage && project.presentation ? (
-              <div className="ml-poster ml-story-photo">
-                <Image
-                  src={project.presentation.image}
-                  alt={project.presentation.alt}
-                  fill
-                  sizes="(max-width: 740px) 88vw, 30vw"
-                />
+        {items.map(
+          ({
+            href,
+            name,
+            theme,
+            description,
+            presentation,
+            credit,
+            example,
+            exercise,
+            award,
+          }) => (
+            <article className="ml-project" key={href}>
+              <div className="ml-poster">
+                <ScenePreview kind={theme} />
+                {stage && (
+                  <div className="ml-story-photo">
+                    <Image
+                      src={presentation.image}
+                      alt={presentation.alt}
+                      fill
+                      sizes="(max-width:640px) 88vw, (max-width:1050px) 44vw, (max-width:1560px) 29vw, 460px"
+                      onLoad={(event) => {
+                        event.currentTarget.dataset.ready = "";
+                      }}
+                    />
+                  </div>
+                )}
               </div>
-            ) : (
-              <Poster slug={project.slug} image={project.image} />
-            )}
-            <div className="ml-caption">
-              <h3>
-                <Link prefetch={false} href={`/work/${project.slug}`}>
-                  {project.name} <Arrow />
-                </Link>
-              </h3>
-              <p key={String(stage)}>
-                {stage && project.presentation
-                  ? project.presentation.text
-                  : project.description}
-              </p>
-
-              {project.credit && (
+              <div className="ml-caption">
+                <h3>
+                  <Link prefetch={false} href={href}>
+                    {name} <Arrow />
+                  </Link>
+                </h3>
+                <p key={String(stage)}>
+                  {stage ? presentation.text : description}
+                </p>
                 <div className="ml-prize">
                   <span>
                     <strong>Grand Champion</strong>
-                    {project.credit}
+                    {credit}
                   </span>
                 </div>
-              )}
-              {project.example && (
                 <Link
                   className="ml-example"
                   prefetch={false}
-                  href={
-                    stage
-                      ? "/achievements/" + championFor(project.slug)!.event
-                      : "/work/" + project.slug + "#" + project.example.anchor
-                  }
+                  href={stage ? award : exercise}
+                  aria-label={stage ? "View award for " + name : undefined}
                 >
-                  {stage ? "View award" : project.example.label}
+                  {stage ? "View award" : example}
                   <Arrow icon="right" />
                 </Link>
-              )}
-            </div>
-          </article>
-        ))}
+              </div>
+            </article>
+          ),
+        )}
+        {children}
       </div>
     </>
   );

@@ -199,7 +199,7 @@
 .exhibit .career .job-details details > div {
   text-wrap: pretty;
 }
-.ml-projects .ml-project:focus-within .ml-poster {
+.ml-projects .ml-project:has(h3 a:focus-visible) .ml-poster {
   outline: 2px solid var(--ml-sun);
   outline-offset: 5px;
 }

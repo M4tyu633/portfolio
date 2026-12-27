@@ -6,7 +6,7 @@ import { useMotion } from "./Motion";
 
 const reveal =
   "[data-seq],.ml-profile,.career-row,.speaking,.project-line,.tp-world .upm-stage";
-const loops = ".cover,.scene,.hardware,.desk-art,.ml-cover,.waterfront";
+const loops = ".scene,.hardware,.desk-art,.ml-cover,.waterfront";
 
 // A single observer per route also suspends looping artwork outside the viewport.
 // No content waits for this effect to run.
@@ -43,12 +43,48 @@ export default function Choreograph() {
     };
   }, [pathname]);
 
+  // Native history must restore immediately, even when Back and Forward are
+  // pressed in quick succession. Only an in-page link opts into smooth motion.
+  useEffect(() => {
+    if (paused) return;
+    const root = document.documentElement;
+    let frame = 0;
+    function release() {
+      delete root.dataset.scrollBehavior;
+    }
+    function follow(event: MouseEvent) {
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.shiftKey ||
+        event.altKey
+      )
+        return;
+      if (
+        !(event.target instanceof Element) ||
+        !event.target.closest('a[href^="#"]')
+      )
+        return;
+      cancelAnimationFrame(frame);
+      root.dataset.scrollBehavior = "smooth";
+      frame = requestAnimationFrame(release);
+    }
+    document.addEventListener("click", follow);
+    return () => {
+      document.removeEventListener("click", follow);
+      cancelAnimationFrame(frame);
+      release();
+    };
+  }, [paused]);
+
   // Only the artwork reacts. Reading, hit regions and page scroll stay still.
   useEffect(() => {
     if (paused || !matchMedia("(hover:hover) and (pointer:fine)").matches)
       return;
     const regions = document.querySelectorAll<HTMLElement>(
-      ".ml-cover,.ml-project:has(.ml-tump),.cover,.scene .frame,.fc-hero,.hardware",
+      ".ml-cover,.scene .frame,.fc-hero,.hardware",
     );
     let frame = 0;
     const move = (event: PointerEvent) => {
