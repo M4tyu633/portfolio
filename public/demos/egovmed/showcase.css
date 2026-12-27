@@ -1,7 +1,7 @@
 /* The simulation stays in its own 404px viewport. The frame is only for larger screens. */
 .introduction{display:none}
 @media(min-width:405px){
- body{background:#092e83; background-image:radial-gradient(ellipse at 75% 40%,#2466f5 0,#0b3cb1 45%,#071f60 95%)}
+ body{background:#0a3b9d}
  .showcase{position:relative;isolation:isolate;display:grid;align-items:center;min-height:100dvh;width:100%;overflow:clip}
  .demo-stage{position:relative;justify-self:center;}
  .demo-stage:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:url("./sun.svg") no-repeat center center/contain;width:min(980px,105vh);aspect-ratio:700/630;left:50%;top:50%;translate:-52% -49%;height:auto;bottom:auto;right:auto;}
@@ -19,13 +19,13 @@
  .introduction a span{font-size:22px;transition:transform .2s}
  .introduction a:hover span{transform:translateX(-5px)}
  .introduction a:focus-visible{outline:3px solid white;outline-offset:4px}
- .champion{display:flex;flex-wrap:wrap;align-items:center;gap:6px 9px;color:#ffda58;font-weight:720;font-size:15px;letter-spacing:-.02em}
+ .champion{display:flex;flex-wrap:wrap;align-items:center;gap:6px 9px;color:#ffda58;font-weight:650;font-size:15px;letter-spacing:0}
  .champion span{color:#e3ecff;font-weight:480;border-left:1px solid #ffffff70;margin-left:4px;padding-left:14px}
- .demo-guide h1{font-size:clamp(70px,7.85vw,115px);font-weight:760;line-height:1;margin:18px 0;letter-spacing:-.073em}
+ .demo-guide h1{font-size:clamp(64px,6.8vw,98px);font-weight:720;line-height:1.06;margin:18px 0;letter-spacing:-.05em}
  .demo-guide h1 span{color:#ffda58}
- .demo-guide p{max-width:25ch;letter-spacing:-.026em;font-size:clamp(20px,1.8vw,27px);line-height:1.4;color:#f4f7ff;margin:0}
+ .demo-guide p{max-width:29ch;letter-spacing:-.012em;font-size:clamp(19px,1.48vw,23px);line-height:1.45;color:#f4f7ff;margin:0}
  .demo-guide ol{list-style:none;counter-reset:visit;margin:clamp(28px,5vh,48px) 0 0;padding:0;display:grid;gap:22px}
- .demo-guide li{counter-increment:visit;display:flex;align-items:center;position:relative;gap:16px;line-height:1.45;font-weight:500;font-size:clamp(15px,1.24vw,18px)}
+ .demo-guide li{counter-increment:visit;display:flex;align-items:center;position:relative;gap:16px;line-height:1.45;font-weight:500;font-size:17px}
  .demo-guide li:before{content:counter(visit);flex:none;display:grid;place-items:center;color:#ffda58;font-weight:740;width:30px;height:30px;border-radius:50%;border:1px solid #ffffff7a;font-size:14px}
  .demo-guide li:not(:last-child):after{content:"";width:1px;height:22px;background:#ffffff7a;position:absolute;left:15px;top:calc(50% + 16px)}
 }
@@ -57,4 +57,26 @@
  .demo-stage .util .seg button{padding-inline:9px!important;min-height:32px}
  .demo-stage .util img{max-width:clamp(75px,25vw,88px);object-fit:contain}
  .demo-stage .scroll [data-stagger]:has(>button:nth-child(4):last-child>span>svg) > button{min-width:0;padding-inline:0}
+}
+
+/* Match the sample app's own type and text-size control. */
+.demo-stage .h1{font-size:1.46em;font-weight:700;letter-spacing:-.025em;line-height:1.2}
+.demo-stage .sub{font-size:.94em;line-height:1.5}
+.demo-stage .overline{font-size:.82em;text-transform:none;font-weight:620;letter-spacing:.005em;color:#41536b}
+.demo-stage .navitem{font-size:12px;font-weight:570;min-height:44px;padding-inline:4px}
+.demo-stage .btn{font-weight:650}
+.demo-stage .scroll .rowsep + button[data-stagger]{
+ background:var(--primary)!important;color:white!important;
+ border-color:var(--primary)!important;border-radius:12px!important;
+ font-weight:620!important;
+}
+.demo-stage .scroll .rowsep + button[data-stagger] svg {color:currentColor!important;fill:currentColor}
+.demo-stage .scroll .rowsep + button[data-stagger]:hover{background:#073db9!important}
+.demo-stage .scroll [data-stagger]:has(>button:nth-child(4):last-child>span>svg)>button>span:last-child{
+ font-weight:600!important;font-size:12px!important;line-height:1.3
+}
+@media(max-width:360px) {
+ .demo-stage .navitem{padding-inline:2px;font-size:11px}
+ .demo-stage .bottomnav{padding-inline:6px}
+ .demo-stage .scroll [data-stagger]:has(>button:nth-child(4):last-child>span>svg)>button>span:last-child{font-size:11px!important}
 }

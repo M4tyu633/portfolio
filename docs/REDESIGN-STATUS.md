@@ -1,3 +1,22 @@
+# Demo typography and controls, December 27, 2026
+
+The portfolio gives the eight engineering examples a shared reading scale while preserving the notebook, ticket, game, basketball, arcade, lab and imaging graphics. The simple score and original competition covers stay in place. All five standalone demos below are published. Their public versions supplied the new project captures. Keep the original eGovMed phones and Tumbang Preso footage.
+
+- CardioSense 7643cf8 keeps the original model and shows the score and contributions with more consistent sizing. Each local browser engine passed 57 checks.
+- Knee MRI Reader 7af259f places the validation labels above full-width bars on narrow screens. Both engines passed 175 checks each. Both data tables were also checked at ten widths on production.
+- Khanpanion 208ab50 uses the notebook illustration, clearer onboarding choices and consistent type on the study desk. Both engines passed 53 checks each. The suite passed 241 tests with one existing manual caption review skipped.
+- CHIP-8 3629d1f uses the same controls in the portfolio and on chip8-debugger.vercel.app. Chromium passed 88 checks and WebKit passed 66 on each build. The native tests passed. Nine deployed files matched the local arcade, including runtime, data, WebAssembly and fonts.
+- GlycoSwarm 09cc2ab is documented below. The portfolio example also shows a plain count of available results instead of the extra circular gauge.
+- eGovMed public demo d48143a is built from egovmed-showcase/frontend. The original eGovMed repo is untouched. Rebuild the demo with npm run build and copy only the generated assets into the portfolio, preserving its showcase wrapper. The offline adapter test and 46 checks in each browser engine passed. They cover the visit through simulated payment and records, nine widths from 320 to 1366 and all three text scales.
+
+Portfolio verification includes lint, TypeScript, production build, 16 example interactions, 18 navigation and product flows, a 14-width capture check, motion controls and all eight examples at 320, 390 and 1440 pixels. The local link audit found no failures across 16 pages and 153 links or assets. Check the matching typography-release receipt in local artifacts for the portfolio commit, public alias and production verification after publishing.
+
+# GlycoSwarm lab report, December 27, 2026
+
+GlycoSwarm revision 09cc2ab is live on glycoswarm-demo.vercel.app. Public Sans covers the full demo. The demo index is marked on a 0 to 1 scale. Missing results stay blank. The underlying engine, archived data and 3D controls are unchanged. The export and two engine tests passed. Chromium and WebKit each covered 25 viewport widths and 48 combinations of sample, specialist and device width. The public app also passed checks of all 12 sample and specialist combinations.
+
+The portfolio refresh uses three browser captures of the live report. Keep Sample 02 with Cardiovascular selected. Use the complete workspace on desktop, the specialist picker on phones and the closer map view in the smaller About row. The portfolio release receipt is stored locally under artifacts after verifying the public alias.
+
 # Original artwork and direct product access, December 27, 2026
 
 Work in this pass follows the owner's correction after 891d9af. Keep the Khanpanion study screen and notebook, eGovMed phones, Tumbang Preso wordmark and street and Forecasting Bot basketball on their respective surfaces. The four pixel projects are CHIP-8, GlycoSwarm, Knee MRI Reader and CardioSense. Keep their scene backgrounds, stills and animated regions aligned in native pixel coordinates. The ECG trace and heartbeat are separate layers. The original competition and forecasting illustrations remain available in the repository.

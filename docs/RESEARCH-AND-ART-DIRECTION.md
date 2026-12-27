@@ -93,6 +93,8 @@ User explicitly likes its design. Keep the original React screens, branding, lay
 
 Do not redesign the original game or its product identity. Inspect the original competition-build source/assets and actual recordings. Use distinct gameplay, model/UI and event material. Avoid substituting unfinished Unity-port art for the Godot competition build. Current clips and captures have provenance scripts but must be checked individually.
 
+December 27, 2026. The portfolio serves the offline frontend from egovmed-showcase d48143a inside the blue portfolio frame. The original eGovMed app, competition phone images and live adapter remain separate. Use the demonstration profile for testing. Keep a short visible notice throughout the visit, state that the camera stays off and avoid SMS delivery messages in the simulated flow. The greeting makes room for the masked sample number at each of the three text sizes on small screens.
+
 ### GlycoSwarm — redesign the interactive preserved demo
 
 Use the sanitized original under `glycoswarm-demo/historical` to verify patient fields, four specialists, topology and available assets. The existing local demo engine has no recorded model outputs; preserve the distinction between demo indices and clinical results. A new readable, interactive workspace should allow sample selection, independent specialist inspection and synthesis replay. Explain clearly that the hackathon compute/APIs are offline and this is a demonstration, not live clinical inference.

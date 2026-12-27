@@ -468,13 +468,19 @@
   min-width: 0;
   padding: 14px 16px;
 }
+.game-test .throw-data .font-mono {
+  font: 600 18px/1.3 var(--ml-face);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
 .game-test .throw-demo :where(.u-meta) {
-  font: 550 12px/1.5 var(--ml-face);
-  letter-spacing: 0.01em;
+  font: 550 14px/1.4 var(--ml-face);
+  letter-spacing: 0;
   color: #f2ddbf;
   text-transform: none;
 }
 .game-test .throw-data > div > div:last-child {
+  font-size: 13px;
   opacity: 1;
   color: #c9c1b8;
 }

@@ -2377,7 +2377,7 @@ body[data-asleep] :is(.ml-city, .bay, .exhibit) *,
 }
 @media (max-width: 640px) {
   .exhibit .open-case img {
-    aspect-ratio: 716/918;
+    aspect-ratio: 712/958;
     width: 100%;
     height: auto;
     object-fit: contain;

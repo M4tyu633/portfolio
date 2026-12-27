@@ -6,7 +6,7 @@ const $ = (id) => document.getElementById(id);
 const games = [
   {
     name: "Brix",
-    hint: "Hold either side of the screen or use <kbd>←</kbd> <kbd>→</kbd> to move.",
+    hint: "Hold either side or use <kbd>←</kbd> <kbd>→</kbd> to move.",
     spoken: "Brix. Use left and right arrows or A and D to move the paddle.",
     pad: "move",
   },
@@ -18,7 +18,7 @@ const games = [
   },
   {
     name: "Catch",
-    hint: "Hold either side of the screen or use <kbd>←</kbd> <kbd>→</kbd> to move.",
+    hint: "Hold either side or use <kbd>←</kbd> <kbd>→</kbd> to move.",
     spoken: "Catch. Use left and right arrows or A and D to move the bucket.",
     pad: "move",
   },
@@ -147,7 +147,7 @@ function update() {
     $("game-title").textContent = game
       ? game.name
       : uploaded?.name || "Your ROM";
-    $("game-instructions").innerHTML = inspect ? "Pause, then use Step to run one instruction at a time." : game
+    $("game-instructions").innerHTML = inspect ? "Pause, then step through the code." : game
       ? game.hint
       : "A local ROM. Controls depend on the program; use the 16-key pad.";
     canvas.setAttribute(

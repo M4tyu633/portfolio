@@ -14,8 +14,8 @@
 }
 .experiment h2 {
   color: inherit;
-  font: 640 clamp(39px, 4.05vw, 66px)/1.06 var(--ml-face);
-  letter-spacing: -0.057em;
+  font: 640 clamp(34px, 3.35vw, 48px)/1.13 var(--ml-face);
+  letter-spacing: -0.034em;
   margin: 0;
   text-wrap: balance;
 }
@@ -73,14 +73,6 @@
 .lesson {
   --copy: #c7e4db;
   background: #07272b;
-}
-.lesson .lesson-intro h2,
-.score-curve .curve-copy h2 {
-  font-family: Book, Georgia, serif;
-  font-size: clamp(52px, 5.4vw, 90px);
-  font-weight: 400;
-  line-height: 1.01;
-  letter-spacing: -0.034em;
 }
 .lesson-progress {
   display: grid;
@@ -479,10 +471,6 @@
 }
 .sprite-copy h2 {
   color: #ffe7be;
-  font:
-    400 clamp(24px, 2.4vw, 38px)/1.47 Pixel,
-    monospace;
-  letter-spacing: -0.06em;
   overflow-wrap: anywhere;
 }
 .sprite-copy a {
@@ -509,7 +497,7 @@
     0 7px 0 #9a795c,
     0 11px 0 #422f25,
     0 24px 64px #0007;
-  font: 500 14px/1.5 var(--mono);
+  font: 500 15px/1.5 var(--ml-face);
 }
 .pixel-top,
 .pixel-legend {
@@ -570,7 +558,7 @@
 }
 .pixel-bench label strong {
   text-align: right;
-  font: 550 14px var(--mono);
+  font: 550 14px var(--ml-face);
 }
 .pixel-bench input {
   color-scheme: light;
@@ -629,7 +617,7 @@
 }
 .signal-deck {
   display: grid;
-  grid-template-columns: 1fr 1.7fr 0.86fr;
+  grid-template-columns: minmax(260px, 1fr) minmax(0, 1.8fr);
   border-block: 1px solid var(--routing-line);
   background: #081820;
 }
@@ -673,12 +661,11 @@
   background: #c4fdff12;
 }
 .branch-list small {
-  font: 400 13px/1.5 var(--mono);
+  font: 400 14px/1.45 var(--ml-face);
   letter-spacing: 0;
   color: #b2c7d2;
 }
 .signal-route {
-  background: radial-gradient(#91daff1e 1px, transparent 1px) center/18px 18px;
   padding: 30px 5%;
   display: flex;
   flex-direction: column;
@@ -762,7 +749,7 @@
 }
 .signal-circuit small {
   display: block;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
   color: #b3c6cd;
 }
@@ -806,54 +793,34 @@
   text-wrap: balance;
 }
 .signal-summary {
-  align-self: stretch;
+  grid-column: 1/-1;
   display: flex;
-  flex-direction: column;
-  justify-content: center;
   align-items: center;
-  padding: 6% 5%;
-  border-left: 1px solid var(--routing-line);
-}
-.signal-summary svg {
-  width: 160px;
-  height: 160px;
-  max-width: 100%;
-  overflow: visible;
-}
-.signal-summary circle {
-  transition: stroke 0.25s;
-}
-.signal-summary strong {
-  font-size: 54px;
-  margin: -160px 0 0;
-  display: flex;
-  align-items: baseline;
-  line-height: 160px;
-  letter-spacing: -0.06em;
-  font-weight: 550;
-}
-.signal-summary strong span {
-  font-size: 26px;
-  color: #cedbde;
-  line-height: 1;
-}
-.signal-summary p {
-  margin-top: 13px;
-  text-align: center;
-  color: #d9ecef;
-  line-height: 1.32;
+  justify-content: space-between;
+  gap: 8px 20px;
+  border-top: 1px solid var(--routing-line);
+  padding: 12px 24px;
   font-size: 16px;
+  line-height: 1.4;
+  color: #cfdee2;
+  font-variant-numeric: tabular-nums;
 }
 .signal-summary button {
   font-size: 15px;
-  color: #93fbe1;
-  text-underline-offset: 5px;
+  font-weight: 550;
+  text-underline-offset: 4px;
   text-decoration: underline;
-  margin-top: 16px;
+  color: #94f3dd;
 }
-.signal-summary button:disabled {
-  color: #9dabb3;
-  text-decoration: none;
+@media (max-width: 540px) {
+  .signal-summary {
+    font-size: 15px;
+    flex-wrap: wrap;
+    padding: 16px;
+  }
+  .signal-summary button:disabled {
+    display: none;
+  }
 }
 .signal-fields {
   padding-block: 14px;
@@ -1017,7 +984,7 @@
   left: 7%;
   top: 4%;
   color: #ffd59f;
-  font: 14px var(--mono);
+  font: 550 14px var(--ml-face);
   background: #0b0c10bf;
   padding: 3px;
 }
@@ -1042,8 +1009,9 @@
   display: flex;
   gap: 13px;
   align-items: center;
-  font: 14px/1.8 var(--mono);
+  font: 550 14px/1.8 var(--ml-face);
   color: #c1c9d0;
+  font-variant-numeric: tabular-nums;
 }
 .axis-bar i {
   height: 5px;
@@ -1072,11 +1040,6 @@
   --slider: #ff929e;
   --copy: #d4d6db;
   background: #0f1014;
-}
-.score-curve .curve-copy h2 {
-  font: 620 clamp(38px, 4.3vw, 67px)/1.06 var(--ml-face);
-  letter-spacing: -0.045em;
-  color: #fff8ec;
 }
 .curve-copy small {
   display: block;
@@ -1189,24 +1152,12 @@
     min-height: 123px;
   }
   .signal-deck {
-    grid-template-columns: 0.95fr 1.7fr 0.74fr;
+    grid-template-columns: minmax(260px, 1fr) minmax(0, 1.8fr);
   }
   .signal-circuit button {
     width: 75%;
     padding: 12px;
     font-size: 16px;
-  }
-  .signal-summary svg {
-    width: 118px;
-    height: 118px;
-  }
-  .signal-summary strong {
-    font-size: 41px;
-    line-height: 118px;
-    margin-top: -118px;
-  }
-  .signal-summary strong span {
-    font-size: 20px;
   }
   .signal-response {
     min-height: 4.4em;
@@ -1234,11 +1185,7 @@
     margin-top: 14px;
   }
   .experiment h2 {
-    font-size: clamp(34px, 6.4vw, 46px);
-  }
-  .lesson .lesson-intro h2,
-  .score-curve .curve-copy h2 {
-    font-size: clamp(43px, 7.8vw, 62px);
+    font-size: clamp(30px, 5.5vw, 39px);
   }
   .lesson-progress {
     margin-top: 20px;
@@ -1249,10 +1196,6 @@
   }
   .exercise-feedback {
     min-height: 90px;
-  }
-  .sprite-copy h2 {
-    font-size: clamp(21px, 4vw, 29px);
-    line-height: 1.52;
   }
   .sprite-copy a {
     margin-top: 10px;
@@ -1300,41 +1243,6 @@
   .signal-response {
     min-height: 3em;
   }
-  .signal-summary {
-    display: grid;
-    grid-template-columns: 78px 1fr;
-    align-items: center;
-    column-gap: 20px;
-    border-left: 0;
-    border-top: 1px solid var(--routing-line);
-    padding: 14px 6%;
-  }
-  .signal-summary svg,
-  .signal-summary strong {
-    width: 78px;
-    height: 78px;
-    grid-area: 1/1/3/2;
-    margin: 0;
-    justify-content: center;
-  }
-  .signal-summary strong {
-    font-size: 28px;
-    line-height: 78px;
-  }
-  .signal-summary strong span {
-    font-size: 15px;
-  }
-  .signal-summary p,
-  .signal-summary button {
-    margin: 0;
-    text-align: left;
-  }
-  .signal-summary button {
-    justify-self: start;
-  }
-  .signal-summary p {
-    align-self: end;
-  }
   .orientation-deck {
     grid-template-columns: 1fr;
   }
@@ -1381,7 +1289,7 @@
     gap: 5px;
   }
   .exercise-top small {
-    font-size: 13px;
+    font-size: 14px;
   }
   .page-coils {
     left: -8px;
@@ -1424,7 +1332,7 @@
     padding: 16px;
     border-width: 2px;
     border-radius: 14px;
-    font-size: 12px;
+    font-size: 14px;
   }
   .pixel-top b {
     font-size: 14px;
@@ -1480,7 +1388,7 @@
   }
   .branch-list small,
   .signal-circuit small {
-    font-size: 12px;
+    font-size: 14px;
   }
   .signal-reading strong {
     font-size: 21px;
@@ -1501,9 +1409,6 @@
   }
   .signal-circuit {
     gap: 14px;
-  }
-  .signal-summary {
-    padding: 10px 5%;
   }
   .orientation-view {
     padding: 12px 15px;
@@ -1528,18 +1433,18 @@
     margin-bottom: 10px;
   }
   .axis-bar {
-    font-size: 12px;
+    font-size: 13px;
     gap: 7px;
   }
   .orientation-film span {
-    font-size: 11px;
+    font-size: 13px;
   }
   .orientation-note {
     font-size: 14px;
   }
   .curve-readout span,
   .curve-key {
-    font-size: 13px;
+    font-size: 14px;
   }
   .curve-readout strong {
     font-size: clamp(44px, 12vw, 60px);

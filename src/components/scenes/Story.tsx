@@ -66,8 +66,8 @@ export default function Story({
                       <source
                         media="(max-width: 640px)"
                         srcSet="/work/glycoswarm/case-map.webp"
-                        width="716"
-                        height="918"
+                        width="712"
+                        height="958"
                       />
                       <Image
                         unoptimized

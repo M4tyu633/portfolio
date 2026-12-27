@@ -147,34 +147,13 @@ export default function SwarmSystem() {
             </div>
           </div>
           <div className="signal-summary">
-            <svg viewBox="0 0 144 144" aria-hidden="true">
-              {specialistContracts.map((c, i) => (
-                <circle
-                  key={c.id}
-                  cx="72"
-                  cy="72"
-                  r="60"
-                  pathLength="100"
-                  strokeDasharray="23.6 76.4"
-                  strokeWidth="9"
-                  fill="none"
-                  stroke={route(faults[i]) === "Missing" ? "#344752" : c.colour}
-                  transform={"rotate(" + (-87.5 + i * 90) + " 72 72)"}
-                />
-              ))}
-            </svg>
-            <strong>
-              {count}
-              <span> / 4</span>
-            </strong>
-            <p>
-              {count === 4
-                ? "All results available"
-                : count === 0
-                  ? "All agents offline"
-                  : count === 3
-                    ? "1 result missing"
-                    : 4 - count + " results missing"}
+            <p aria-live="polite">
+              {count === 0
+                ? "No specialist returned a result."
+                : count +
+                  " of " +
+                  specialistContracts.length +
+                  " results available"}
             </p>
             <button
               disabled={faults.every((b) => !b)}

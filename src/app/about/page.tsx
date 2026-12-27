@@ -40,7 +40,7 @@ const leadership = [
     slug: "glycoswarm-ai",
     name: "GlycoSwarm AI",
     event: "AMD Developer Hackathon",
-    photo: "glycoswarm/case-view",
+    photo: "glycoswarm/map-closeup",
     note: "Our team worked across time zones. I set the input and output format for all four AI agents so we could develop them in parallel.",
   },
 ] as const;
