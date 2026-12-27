@@ -51,6 +51,7 @@ export const opening = {
 export const technicalIndex: {
   name: string;
   where: string;
+  experienceId?: string;
   slugs: string[];
   category:
     | "Web development"
@@ -73,13 +74,24 @@ export const technicalIndex: {
   {
     name: "Shopify · Liquid · JavaScript",
     where:
-      "PC Express storefront navigation, search filters and the PC builder",
+      "The full PC Express storefront, from the Shopify theme to personalized product recommendations",
+    experienceId: "pcx",
     category: "Web development",
     slugs: [],
   },
   {
     name: "FastAPI · PostgreSQL",
-    where: "Data imports and dashboards at PC Express",
+    where:
+      "Sales imports, inventory tracking and warranty reviews at PC Express",
+    experienceId: "pcx-reporting",
+    category: "Backend and deployment",
+    slugs: [],
+  },
+  {
+    name: "TypeScript · Node.js · PostgreSQL",
+    where:
+      "Audience segmentation, A/B testing and automated campaigns at PC Express",
+    experienceId: "pcx-marketing",
     category: "Backend and deployment",
     slugs: [],
   },
@@ -92,9 +104,10 @@ export const technicalIndex: {
   {
     name: "Ollama · local models",
     where:
-      "Internal document search at PC Express and local inference for GlycoSwarm",
+      "Document search, report drafting and campaign photo reviews at PC Express",
+    experienceId: "pcx-ai",
     category: "AI and data",
-    slugs: ["glycoswarm-ai"],
+    slugs: [],
   },
   {
     name: "LangGraph",

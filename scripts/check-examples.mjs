@@ -126,16 +126,14 @@ try {
     await expect(page.locator(".match-clip[open]")).toHaveCount(0);
 
     await page.goto("/experience");
-    const report = page.locator(".report-example"),
-      total = report.locator("tfoot td");
-    const submit = report.getByRole("button");
-    await expect(total).toHaveText("Pending");
-    await submit.click();
-    await expect(total).toHaveText("₱0");
-    await submit.click();
-    await report.getByRole("textbox").fill("1250.25");
-    await submit.click();
-    await expect(total).toHaveText("₱1,250.25");
+    // Employer work is described in text. No internal product demo or preview.
+    const employer = page.locator("#pcx");
+    await expect(employer.getByRole("heading", { level: 2 })).toBeVisible();
+    await expect(
+      employer.locator("a, form, iframe, video, canvas, button"),
+    ).toHaveCount(0);
+    await expect(employer.locator("img")).toHaveCount(1);
+    await expect(employer.locator("img")).toHaveAttribute("alt", "PC Express");
 
     for (const [slug, check] of Object.entries(checks)) {
       // The secondary link goes to the exercise. The primary one opens the product.

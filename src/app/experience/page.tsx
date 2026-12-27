@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Nav from "@/components/chrome/Nav";
 import Link from "next/link";
-import ReportExample from "@/components/work/ReportExample";
 import Mainboard from "@/components/scenes/Mainboard";
 import { ScenePause } from "@/components/scenes/SceneControls";
 import { experience } from "@/content/experience";
@@ -12,7 +11,7 @@ import { Arrow } from "@/components/ui/Signal";
 export const metadata: Metadata = pageMetadata(
   "/experience",
   "Experience",
-  "I build retail software and Shopify interfaces at PC Express and teach people to run AI applications as an NVIDIA Campus Ambassador.",
+  "I designed and built PC Express’s new Shopify storefront, personalization engines and marketing platform. I also teach local AI as an NVIDIA Campus Ambassador.",
 );
 export default function Experience() {
   return (
@@ -95,18 +94,26 @@ export default function Experience() {
                     )}
                   </h2>
                   <p>{job.note}</p>
-                  {job.id === "pcx" && <ReportExample />}
-                  <div className="job-details">
-                    {job.details.map((item, i) => (
-                      <details
-                        key={item.title}
-                        open={i === 0 && job.id === "pcx"}
-                      >
-                        <summary>{item.title}</summary>
-                        <div>{item.text}</div>
-                      </details>
-                    ))}
-                  </div>
+                  {job.highlights?.map((group) => (
+                    <div className="role-highlights" key={group[0].id}>
+                      {group.map((item) => (
+                        <section id={item.id} key={item.id}>
+                          <h3>{item.title}</h3>
+                          <p>{item.text}</p>
+                        </section>
+                      ))}
+                    </div>
+                  ))}
+                  {job.details && (
+                    <div className="job-details">
+                      {job.details.map((item) => (
+                        <details key={item.title}>
+                          <summary>{item.title}</summary>
+                          <div>{item.text}</div>
+                        </details>
+                      ))}
+                    </div>
+                  )}
                   {job.id === "nvidia" && (
                     <Link className="ml-more" href="/about#speaking">
                       See my speaking topics <Arrow icon="right" />

@@ -1,3 +1,11 @@
+# PC Express responsibilities, December 27, 2026
+
+Matthew confirmed that he designed and built the complete new PC Express website on his own. Keep the official Junior Software Engineer (Intern) title and October start. Lead Home, Experience and the résumé with the full Shopify build and his personalization work. The PC builder is one feature.
+
+The owner authorizes broad descriptions of the work and workflows. Keep PC Express text-only apart from the existing employer logo. Do not show proprietary tools, demos, sample interfaces, links, internal names, customer data, business figures or screenshots. The former sales example has been removed. The office work is a pilot. Avoid launch, rollout and business impact claims.
+
+The updated one-page résumé keeps the original link destinations and non-PC Express text. Use the release receipt under artifacts for final verification and the public alias.
+
 # Demo typography and controls, December 27, 2026
 
 The portfolio gives the eight engineering examples a shared reading scale while preserving the notebook, ticket, game, basketball, arcade, lab and imaging graphics. The simple score and original competition covers stay in place. All five standalone demos below are published. Their public versions supplied the new project captures. Keep the original eGovMed phones and Tumbang Preso footage.

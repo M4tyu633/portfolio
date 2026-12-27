@@ -77,8 +77,8 @@ export default function Work() {
                           const href =
                             item.slugs.length === 1
                               ? "/work/" + item.slugs[0]
-                              : item.where.includes("PC Express")
-                                ? "/experience#pcx"
+                              : item.experienceId
+                                ? "/experience#" + item.experienceId
                                 : null;
                           return (
                             <div key={item.name}>

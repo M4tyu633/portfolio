@@ -56,10 +56,11 @@ RESUME = {
     ],
     "Experience": [
         ("PC Express", "Junior Software Engineer (Intern)", "October 2026 – Present", None, [
-            "- Built accounting file parsers and a sales dashboard that flags missing reports before ranking branches.",
-            "- Created a social media scheduler that imports the marketing team’s spreadsheets and supports offline edits.",
-            "- Set up local document search with RAG and an AI tool that drafts feedback on store photos for staff review.",
-            "- Design and build the Shopify storefront’s mobile navigation, search filters and PC builder.",
+            "- Independently designed and built the new PC Express website in Shopify Liquid and JavaScript.",
+            "- Developed personalization engines that rank products by browsing history, budget and cart contents.",
+            "- Created a platform for audience segmentation, A/B testing and automated email and push campaigns.",
+            "- Built local AI tools for document search with RAG, sales report drafting and campaign photo reviews.",
+            "- Automated accounting imports and built sales and inventory dashboards with FastAPI and PostgreSQL.",
         ]),
         ("NVIDIA Philippines", "Campus Ambassador", "October 2026 – Present", None, [
             "- Develop local AI applications for a range of GeForce RTX GPUs.",

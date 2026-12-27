@@ -1,4 +1,4 @@
-/** Short introductions for Home and distinct examples for Experience. */
+/** The home page introduces the role. Experience shows the work behind it. */
 export const experience = [
   {
     id: "pcx",
@@ -7,25 +7,38 @@ export const experience = [
     period: "Oct 2026 – Present",
     image: "/work/roles/pc-express.webp",
     summary:
-      "I build tools for teams across PC Express. I also design and code parts of the Shopify storefront, including the PC builder.",
-    note: "I work with teams across PC Express to cut down on manual tasks. My tools handle routine checks so staff can spend their time on the cases that need a decision.",
-    details: [
-      {
-        title: "Accounting and sales reports",
-        text: "I wrote parsers for accounting files and added checks for each store and date. A missing report can look like a day with no sales. The dashboard keeps the two separate when it ranks branches.",
-      },
-      {
-        title: "Local AI for staff",
-        text: "I use Ollama and retrieval-augmented generation (RAG) to let staff search internal documents on company hardware. A separate tool reviews campaign photos and drafts feedback. Staff edit the draft and decide what to send.",
-      },
-      {
-        title: "Storefront design and development",
-        text: "I design and implement mobile navigation, search filters and the PC builder in Shopify. My recommendation prototype checks the shopper’s budget and skips products already in the cart or unavailable to buy.",
-      },
-      {
-        title: "Social media scheduling",
-        text: "I built a calendar that reads the marketing team’s spreadsheet and finds open slots by category. Staff can edit offline. Each month has its own rules, so planning January leaves December’s schedule intact.",
-      },
+      "I designed and built the new PC Express website on my own, including its Shopify theme and personalization engines. I also developed a marketing automation platform and local AI applications for teams across the company.",
+    note: "I was the only developer on the new PC Express website. I designed the interface and built the Shopify theme in Liquid and JavaScript, from mobile navigation and product search to comparisons, the PC builder and the cart.",
+    highlights: [
+      [
+        {
+          id: "pcx-personalization",
+          title: "Personalization engines",
+          text: "I wrote the recommendation engines for the storefront and marketing emails. While shoppers compare graphics cards, they see alternatives within budget. Once they add a card to the cart, the suggestions shift to complementary parts like power supplies.",
+        },
+        {
+          id: "pcx-marketing",
+          title: "Marketing automation",
+          text: "I built a platform for email and browser notifications. The marketing team can group shoppers by interest, run A/B tests and track which campaigns lead to orders. I also automated follow-ups so cart reminders stop after checkout.",
+        },
+      ],
+      [
+        {
+          id: "pcx-ai",
+          title: "Local AI applications",
+          text: "I set up models on company hardware with Ollama. One application uses retrieval-augmented generation (RAG) to answer questions from internal documents. Others draft sales reports and review campaign photos, leaving staff in charge of the final feedback.",
+        },
+        {
+          id: "pcx-reporting",
+          title: "Sales and inventory",
+          text: "I wrote accounting file parsers and built dashboards with FastAPI and PostgreSQL for sales, inventory and warranty claims. The import checks each branch and date so a missing report doesn’t count as a day with zero sales.",
+        },
+        {
+          id: "pcx-operations",
+          title: "Tools for staff",
+          text: "My scheduler turns marketing spreadsheets into a shared calendar that staff can edit offline. I also prototyped a customer support inbox and combined product management and kiosk reporting in a Windows pilot.",
+        },
+      ],
     ],
   },
   {
