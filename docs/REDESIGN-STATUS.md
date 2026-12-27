@@ -1,3 +1,15 @@
+# Original artwork and direct product access, December 27, 2026
+
+Work in this pass follows the owner's correction after 891d9af. Keep the Khanpanion study screen and notebook, eGovMed phones, Tumbang Preso wordmark and street and Forecasting Bot basketball on their respective surfaces. The four pixel projects are CHIP-8, GlycoSwarm, Knee MRI Reader and CardioSense. Keep their scene backgrounds, stills and animated regions aligned in native pixel coordinates. The ECG trace and heartbeat are separate layers. The original competition and forecasting illustrations remain available in the repository.
+
+The project titles and covers open the case studies. The separate actions open public products, the Tumbang Preso gameplay recording or the fictional scoring example. The project pages retain their interactive engineering examples. The sales example on Experience runs entirely in memory using fictional branches.
+
+GlycoSwarm demo 63a22aa is live at glycoswarm-demo.vercel.app. Its sample calculations and source data are unchanged. Use ?run=1 for the guided calculation and ?sample=2&specialist=cardiovascular for the new project photo. The mobile capture uses the matching map and specialist buttons. Demo tests, type checking, export, production alias verification and browser checks passed at 320, 390 and 1280 px.
+
+Pre-push validation for this portfolio revision passed ESLint, TypeScript, the Next production build, 153 local links and assets, 352 Chromium layouts, 208 WebKit layouts, axe on 16 routes at two widths, mouse and touch checks and 16 runs of the engineering examples. Native pixel comparisons passed 1,688 frames. Both browser engines passed scripts/check-motion.mjs. Keep the build and runtime checks separate from confirmation of the production alias. The release receipt goes in the local ignored artifacts directory after production verification.
+
+Use the original Manila artwork on all displays. The skyline uses a separate train layer when a device repeatedly misses frames. The train follows the same route while the less important sky effects hold still. In the headless 1920 by 1080, 2x-density stress view, the four moving Work cards averaged 33 fps in WebKit and 60 in Chromium. Dedicated software rendering of the original SVG and CSS hero artwork can still be slower in WebKit at high density. These measurements do not establish a minimum frame rate on physical devices.
+
 # Animated project previews, December 27, 2026
 
 Release target `matthewlabrador.vercel.app` follows the portfolio repository’s `main` branch. The previous production revision was `9efab44`. Home, Work and the Forecasting Bot link on Awards now use the pixel scenes. The homepage keeps the three competition projects, the forecasting result and the On stage switch. A tap on a scene opens its project. The separate example links go to the relevant experiment.

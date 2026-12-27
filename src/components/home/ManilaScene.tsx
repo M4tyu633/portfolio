@@ -1,6 +1,8 @@
 "use client";
 
 import Image from "next/image";
+import { useEffect, useRef } from "react";
+import { followTrain } from "./rail";
 import { MotionButton, useMotion } from "../chrome/Motion";
 
 // Coordinates follow the 864 × 440 illustration so the highlights stay on the bay.
@@ -33,10 +35,14 @@ const birds = [
 
 export default function ManilaScene() {
   const { paused } = useMotion();
+  const city = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (city.current) return followTrain(city.current);
+  }, []);
   return (
     <div className="ml-scenery" id="manila" data-paused={paused}>
       <div className="ml-scene" aria-hidden="true">
-        <div className="ml-city">
+        <div className="ml-city" ref={city}>
           <Image
             unoptimized
             preload
@@ -131,6 +137,7 @@ export default function ManilaScene() {
                 <i className="train-light" />
               </div>
             ))}
+            <canvas width="864" height="40" className="rail-strip" />
           </div>
           <Image
             unoptimized

@@ -1,3 +1,4 @@
+import { glycoDemo } from "../glycoDemo";
 import projectRoles from "../project-roles.json";
 import type { Project } from "../types";
 
@@ -16,7 +17,7 @@ export const glycoswarm: Project = {
   did: "Lead developer. I designed the graph.",
   outcome: "AMD Developer Hackathon · Track 3",
   media: {
-    src: "/work/glycoswarm/atlas.webp",
+    src: "/work/glycoswarm/case-view.webp",
     alt: "GlycoSwarm shows sample measurements, a rotatable body map and four specialists with their demo indices.",
   },
   built: [
@@ -33,7 +34,7 @@ export const glycoswarm: Project = {
    * a dead link would be worse than no link, and pointing at the old dashboard
    * would misrepresent what a visitor is about to open. */
   links: {
-    demo: "https://glycoswarm-demo.vercel.app",
+    demo: glycoDemo + "?run=1",
   },
   linkLabels: {
     demo: "Explore GlycoSwarm",

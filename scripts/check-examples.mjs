@@ -100,14 +100,55 @@ try {
   page.on("pageerror", (error) => errors.push(error.message));
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: width > 700 ? 900 : 844 });
+    await page.goto("/work");
+    const products = await page
+      .locator(".catalog .cover")
+      .evaluateAll((cards) =>
+        Object.fromEntries(
+          cards.map((card) => [
+            card.querySelector("h2 a").pathname.split("/").pop(),
+            card.querySelector(".cover-demo").getAttribute("href"),
+          ]),
+        ),
+      );
+    expect(Object.keys(products).sort()).toEqual(Object.keys(checks).sort());
+    expect(products["forecasting-bot"]).toBe(
+      "/work/forecasting-bot#experiment",
+    );
+    expect(products["glycoswarm-ai"]).toContain("?run=1");
+    expect(products["chip-8-emulator"]).toBe("/chip8/index.html");
+    expect(products["tumbang-preso"]).toBeNull();
+    const video = page.locator(".tump .cover-demo");
+    if (width === 390) await video.tap();
+    else await video.press("Enter");
+    await expect(page.locator(".match-clip[open] video")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.locator(".match-clip[open]")).toHaveCount(0);
+
+    await page.goto("/experience");
+    const report = page.locator(".report-example"),
+      total = report.locator("tfoot td");
+    const submit = report.getByRole("button");
+    await expect(total).toHaveText("Pending");
+    await submit.click();
+    await expect(total).toHaveText("₱0");
+    await submit.click();
+    await report.getByRole("textbox").fill("1250.25");
+    await submit.click();
+    await expect(total).toHaveText("₱1,250.25");
+
     for (const [slug, check] of Object.entries(checks)) {
-      // Exercise the two entry points, including the tap target inside each cover.
+      // The secondary link goes to the exercise. The primary one opens the product.
       const path = "/work/" + slug;
-      await page.goto(width === 390 ? "/work" : path);
-      const link =
-        width === 390
-          ? page.locator('.cover-demo[href^="' + path + '#"]')
-          : page.locator(".inside");
+      await page.goto(path);
+      if (slug !== "forecasting-bot" && slug !== "tumbang-preso") {
+        expect(products[slug]).not.toContain("#");
+        await expect(page.locator(".scene a.launch")).toHaveAttribute(
+          "href",
+          products[slug],
+        );
+      }
+      const link = page.locator(".inside");
       if (width === 390) await link.tap();
       else await link.press("Enter");
       const id =

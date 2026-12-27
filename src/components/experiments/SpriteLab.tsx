@@ -40,7 +40,7 @@ export default function SpriteLab() {
             My interpreter sets the collision flag, VF, if even one lit pixel
             switches off during a draw.
           </p>
-          <a href="#machine">Play Brix ↓</a>
+          <a href="/chip8/index.html">Play Brix ↗</a>
         </div>
         <div className="pixel-bench">
           <div className="pixel-top">

@@ -114,7 +114,7 @@ try {
       region.y + region.height / 2,
     );
     await p.waitForURL(url);
-    await find(".project-drawing").waitFor();
+    await find(".scene h1").waitFor();
     await p.goBack();
     await p.waitForURL(here);
     await find(selected + '[aria-pressed="true"]').waitFor();
@@ -132,12 +132,21 @@ try {
   await motion(".ml-train");
   await find(".ml-motion").click();
   await motion(".ml-train", false);
-  await preview("khan", false);
-  await find(".ml-motion").click();
-  for (const kind of ["khan", "gov", "tump", "court"])
-    await preview(kind, true);
-  await find(".ml-motion").click();
-  await preview("khan", false);
+  assert.equal(await p.locator(".ml-poster .gallery-art").count(), 3);
+  assert.equal(
+    await p.locator(".ml-poster canvas, .fc-feature canvas").count(),
+    0,
+  );
+  for (const kind of [
+    ".ml-screen img",
+    ".ml-gov img",
+    ".ml-tump img",
+    ".fc-mini img",
+  ]) {
+    const original = find(kind);
+    await original.scrollIntoViewIfNeeded();
+    await original.evaluate((img) => img.decode());
+  }
   await find(".ml-view button:last-child").click();
   await find(".ml-story-photo img[data-ready]").waitFor();
   await returnToSelection(
@@ -155,7 +164,7 @@ try {
   await find('#ml-nav a[href="/work"]').click();
   await p.waitForURL(base + "/work");
   await find('.stop[data-motion="paused"]').waitFor();
-  await preview("gov", false);
+  await preview("chip", false);
   await find(".stop").click();
   for (const index of [2, 3, 1, 0]) {
     const target = find(".filters button:nth-child(" + (index + 1) + ")");
@@ -180,14 +189,15 @@ try {
   const kinds = await p
     .locator(".catalog .scene-preview")
     .evaluateAll((nodes) => nodes.map((n) => n.dataset.scene));
-  assert.equal(new Set(kinds).size, 8);
+  assert.deepEqual(kinds.slice().sort(), ["cardio", "chip", "gly", "mri"]);
+  assert.equal(await p.locator(".catalog article > .art").count(), 4);
   for (const kind of kinds) await preview(kind, true);
   assert.equal(
     await p.locator(".scene-preview :is(a, button, [tabindex])").count(),
     0,
   );
   console.log(
-    "All eight covers animate, share the motion control and leave navigation to the links",
+    "Four original covers and four animated previews leave navigation to the links",
   );
 
   const slugs = await p
@@ -196,6 +206,21 @@ try {
   assert.equal(slugs.length, 8);
   for (const slug of slugs) {
     await go("/work/" + slug);
+    const original = {
+      khanpanion: ".scene .buddy",
+      egovmed: ".scene .device",
+      "tumbang-preso": ".scene .flags b",
+      "forecasting-bot": ".scene .fc-ball",
+    }[slug];
+    if (original) {
+      assert.equal(await p.locator(".scene canvas").count(), 0);
+      await motion(original);
+      await find(".stop").click();
+      await find('.stop[data-motion="paused"]').waitFor();
+      await motion(original, false);
+      console.log(slug, "original artwork and pause passed");
+      continue;
+    }
     const canvas = find(".drawing canvas[data-ready]");
     await canvas.waitFor();
     const capture = () => canvas.evaluate((c) => c.toDataURL());
@@ -238,8 +263,17 @@ try {
         "true",
       );
     } else {
-      await find(".trace-links a:nth-child(2)").press("Enter");
-      await p.waitForURL(base + "/work/glycoswarm-ai#s01");
+      assert.deepEqual(
+        await p
+          .locator(".trace-links a")
+          .evaluateAll((links) =>
+            links.map((link) =>
+              new URL(link.href).searchParams.get("specialist"),
+            ),
+          ),
+        ["renal", "retinal", "neuropathy", "cardiovascular"],
+      );
+      await find(".branch-list button:nth-child(2)").click();
       assert.match(await find(".signal-reading strong").innerText(), /Retinal/);
     }
     console.log(slug, "animation, pause and interactive state passed");

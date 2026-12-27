@@ -100,7 +100,7 @@ export function ScanViewer({ children }: { children?: React.ReactNode }) {
     </div>
   );
 }
-export function MatchClip() {
+export function MatchClip({ className = "launch" }: { className?: string }) {
   const box = useRef<HTMLDialogElement>(null);
   const movie = useRef<HTMLVideoElement>(null);
   const [failed, setFailed] = useState(false);
@@ -109,7 +109,8 @@ export function MatchClip() {
     <>
       <button
         type="button"
-        className="launch"
+        className={className}
+        aria-haspopup="dialog"
         onClick={() => {
           box.current?.showModal();
           movie.current?.play().catch(() => {});
@@ -127,6 +128,7 @@ export function MatchClip() {
         Watch gameplay
       </button>
       <dialog
+        className="match-clip"
         aria-label="Tumbang Preso gameplay"
         ref={box}
         onClose={() => movie.current?.pause()}

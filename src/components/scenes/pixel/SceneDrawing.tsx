@@ -12,6 +12,7 @@ import {
   lab,
   scanner,
   pulse,
+  heartBounds,
   lessonDuration,
 } from "./instruments";
 
@@ -31,6 +32,7 @@ export function SceneDrawing({
   mode = 0,
   agent = -1,
 }: ArtworkProps) {
+  const beat = useRef<HTMLCanvasElement>(null);
   const stage = useRef<HTMLCanvasElement>(null);
   const base = useRef<HTMLImageElement>(null);
   const { paused } = useMotion();
@@ -43,19 +45,50 @@ export function SceneDrawing({
   const height = preview ? (width * 9) / 16 : entry.height;
   const left = Math.floor((width - entry.width) / 2),
     top = Math.floor((height - entry.height) / 2);
+  // These rectangles bound every frame of the instrument in native pixels.
+  // Keep the static scenery out of the browser's per-frame paint region.
+  const [x, y, w, h] =
+    kind === "chip"
+      ? [23, 38, 199, 95]
+      : kind === "mri"
+        ? [30, 49, 130, 132]
+        : kind === "gly"
+          ? [36, 27, 425, 128]
+          : kind === "cardio"
+            ? [-left, 94, width, 53]
+            : [-left, -top, width, height];
+  const region = (x: number, y: number, w: number, h: number) => ({
+    width: w,
+    height: h,
+    "data-x": x + left,
+    "data-y": y + top,
+    style: {
+      left: (100 * (x + left)) / width + "%",
+      top: (100 * (y + top)) / height + "%",
+      width: (100 * w) / width + "%",
+      height: (100 * h) / height + "%",
+    },
+  });
   useEffect(() => {
     const canvas = stage.current,
       poster = base.current;
     const ctx = canvas?.getContext("2d");
     if (!canvas || !ctx || !poster || (preview && paused)) return;
-    ctx.setTransform(1, 0, 0, 1, left, top);
+    ctx.setTransform(1, 0, 0, 1, -x, -y);
     ctx.imageSmoothingEnabled = false;
+    const heart = beat.current?.getContext("2d");
+    if (kind === "cardio" && !heart) return;
+    if (heart) {
+      heart.setTransform(1, 0, 0, 1, -heartBounds[0], -heartBounds[1]);
+      heart.imageSmoothingEnabled = false;
+    }
     const tiles: Tiles = {};
+    let previousBeat = -1;
     function render(c: CanvasRenderingContext2D, dt: number) {
       timer.current.time += dt;
       timer.current.elapsed += dt;
       const { time, elapsed } = timer.current;
-      c.clearRect(-left, -top, width, height);
+      c.clearRect(x, y, w, h);
       switch (kind) {
         case "khan": {
           // On the board the old curve wipes away before the next one is drawn.
@@ -88,7 +121,16 @@ export function SceneDrawing({
           );
           break;
         case "cardio":
-          pulse(c, time, tiles, mode, left);
+          if (heart)
+            previousBeat = pulse(
+              c,
+              heart,
+              time,
+              tiles,
+              mode,
+              left,
+              previousBeat,
+            );
           break;
         case "mri":
           scanner(c, time);
@@ -113,23 +155,11 @@ export function SceneDrawing({
     return playWhenVisible(canvas, {
       load,
       paint: (dt) => render(ctx, dt),
-      fps: paused ? 0 : preview ? 24 : 30,
+      fps: paused ? 0 : 60,
       // Keep slivers of adjacent rows on their stills while a full scene is in view.
       threshold: preview ? 0.4 : 0.001,
     });
-  }, [
-    kind,
-    agent,
-    entry,
-    mode,
-    paused,
-    timer,
-    preview,
-    width,
-    height,
-    left,
-    top,
-  ]);
+  }, [kind, agent, entry, mode, paused, timer, preview, x, y, w, h, left]);
   return (
     <span className="drawing" aria-hidden="true">
       <Image
@@ -141,10 +171,12 @@ export function SceneDrawing({
         unoptimized
         preload={!preview}
       />
-      <canvas
-        ref={stage}
-        width={width}
-        height={height}
+      <canvas ref={stage} {...region(x, y, w, h)} />
+      {kind === "cardio" && (
+        <canvas ref={beat} className="beat" {...region(...heartBounds)} />
+      )}
+      <span
+        className="instrument-still"
         style={{
           backgroundImage: "url(/scenes/still/" + kind + ".png)",
           backgroundSize: preview

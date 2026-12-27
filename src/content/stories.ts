@@ -64,11 +64,11 @@ export const stories: Record<
   "glycoswarm-ai": [
     {
       title: "From lab value to result",
-      body: "I defined the inputs for each agent and built the API that brings their results together. Select a result to see which lab values went into it.",
-      image: "/work/glycoswarm/atlas.webp",
-      width: 2016,
-      height: 1145,
-      alt: "GlycoSwarm explorer showing a sample patient’s lab values beside the four specialist results.",
+      body: "I built the API that sends each agent the measurements it needs. In this sample, the cardiovascular agent uses three values from the lipid panel. Switch to Renal to see how the inputs change.",
+      image: "/work/glycoswarm/case-view.webp",
+      width: 2356,
+      height: 1238,
+      alt: "Sample 02 in GlycoSwarm with Cardiovascular selected on the body map.",
     },
   ],
   "knee-mri-reader": [

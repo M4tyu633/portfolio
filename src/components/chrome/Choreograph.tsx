@@ -6,7 +6,7 @@ import { useMotion } from "./Motion";
 
 const reveal =
   "[data-seq],.ml-profile,.career-row,.speaking,.project-line,.tp-world .upm-stage";
-const loops = ".scene,.hardware,.desk-art,.ml-cover,.waterfront";
+const loops = ".cover .art,.scene,.hardware,.desk-art,.ml-cover,.waterfront";
 
 // A single observer per route also suspends looping artwork outside the viewport.
 // No content waits for this effect to run.

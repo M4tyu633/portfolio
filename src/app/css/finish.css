@@ -1,55 +1,5 @@
-/* Local materials stay attached to their section instead of following scroll. */
-body[data-world="index"] {
-  background-image:
-    radial-gradient(ellipse at 100% 0, #5365ab35, transparent 60%),
-    repeating-linear-gradient(96deg, #b6c5ff05 0 1px, transparent 1px 5px),
-    repeating-linear-gradient(0deg, #060a2012 0 1px, transparent 1px 3px);
-  background-attachment: fixed;
-}
-body[data-world="tumbang"] {
-  background-image:
-    radial-gradient(#c0b7a319 0.8px, transparent 1px),
-    radial-gradient(#0707064d 0.6px, transparent 1px);
-  background-size:
-    7px 9px,
-    11px 13px;
-}
-body[data-world="egov"] {
-  background-image:
-    radial-gradient(circle at 80% 0, #7cb3ff2b, transparent 55%),
-    radial-gradient(#dbe7ff24 1px, transparent 1.5px);
-  background-size:
-    auto,
-    22px 22px;
-}
-body[data-world="glyco"] {
-  background-image:
-    radial-gradient(ellipse at 80% 50%, #297b8433, transparent 60%),
-    repeating-linear-gradient(0deg, transparent 0 47px, #8dbbc310 47px 48px),
-    repeating-linear-gradient(90deg, transparent 0 119px, #8dbbc310 119px 120px);
-}
-body[data-world="chip8"] {
-  background-image:
-    repeating-linear-gradient(0deg, #81dfb80b 0 1px, transparent 1px 4px),
-    linear-gradient(90deg, #182f2780, transparent 60%);
-}
-body[data-world="reading"] {
-  background-image:
-    linear-gradient(
-      90deg,
-      transparent 10%,
-      #c6ced709 10% 10.2%,
-      transparent 10.2% 89.8%,
-      #c6ced709 89.8% 90%,
-      transparent 90%
-    ),
-    radial-gradient(ellipse at 50% 20%, #999fa31a, transparent 60%);
-}
-body[data-world="cardio"] {
-  background-image:
-    repeating-linear-gradient(0deg, transparent 0 23px, #e77b8d0d 23px 24px),
-    repeating-linear-gradient(90deg, transparent 0 5px, #e77b8d09 5px 6px);
-}
+/* Pages already paint their own full-width backgrounds. A document-sized
+   repeating texture underneath them forced repaints even inside the arcade. */
 /* ⚠ THE COVER IS BLACK, AND THE ONLY COLOUR ON IT COMES FROM THE PROJECT YOU
    ARE POINTING AT. See the palette note in globals.css: colour means work. The
    soft field in the corner is now the SELECTED project's accent rather than a

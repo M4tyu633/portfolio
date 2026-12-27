@@ -34,7 +34,7 @@ export function playWhenVisible(
   let last = 0,
     next = 0;
   const update = (now: number) => {
-    if (now < next) return;
+    if (now + 1 < next) return;
     paint(Math.min(0.1, (now - last) / 1000));
     last = now;
     // Keep the average rate on 60, 90 and 120 Hz displays. Never replay a backlog.
@@ -79,7 +79,8 @@ export function playWhenVisible(
     },
     { threshold },
   );
-  observer.observe(canvas);
+  // Observe the whole picture, even when its animated strip is tiny.
+  observer.observe(canvas.parentElement ?? canvas);
   document.addEventListener("visibilitychange", sync);
   return () => {
     mounted = false;

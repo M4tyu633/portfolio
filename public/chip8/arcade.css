@@ -339,6 +339,12 @@ kbd,
 .scanlines .viewport:after {
   background: repeating-linear-gradient(transparent 0 3px, #0003 3px 4px);
 }
+canvas.steer {
+  touch-action: pan-y pinch-zoom;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
 canvas {
   display: block;
   width: 100%;

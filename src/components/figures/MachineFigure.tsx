@@ -30,6 +30,7 @@ export default function MachineFigure() {
       const game =
         iframe.contentDocument?.querySelector<HTMLElement>(".arcade-site");
       if (!game) return;
+      iframe.focus({ preventScroll: true });
       const fit = () => {
         const height = Math.ceil(game.getBoundingClientRect().height);
         if (height > 0)
@@ -126,7 +127,7 @@ export default function MachineFigure() {
               Play Brix
             </span>
             <span className="machine-boot-note text-ink relative max-w-sm px-6 text-center text-[0.8125rem] leading-relaxed">
-              Use A and D or the on-screen controls to move.
+              Hold either side of the screen or use the arrow keys.
             </span>
           </button>
         )}
@@ -143,7 +144,7 @@ export default function MachineFigure() {
             </p>
             <dl>
               {[
-                ["Brix and Catch", "A / D"],
+                ["Brix and Catch", "← / → or A / D"],
                 ["Pong, player 1", "1 / Q"],
                 ["Pong, player 2", "4 / R"],
                 ["Pause or resume", "Space"],

@@ -1,5 +1,34 @@
 import { champions } from "./champions";
 import { scenes } from "./scenes";
+import { projectBySlug } from "./projects";
+import type { Demo } from "@/components/scenes/DemoAction";
+
+// Public apps can open directly. The game has a recording and the forecasting
+// entry offers only the scoring exercise on fictional games.
+export function demoFor(slug: string): Demo {
+  const scene = scenes[slug];
+  const url = projectBySlug(slug)?.links?.demo;
+  if (scene.theme === "tump")
+    return {
+      kind: "video",
+      name: scene.name,
+      label: scene.action,
+      href: "/work/tumbang/match.mp4",
+    };
+  if (url)
+    return {
+      kind: "product",
+      name: scene.name,
+      href: url,
+      label: scene.action,
+    };
+  return {
+    kind: "example",
+    name: scene.name,
+    label: scene.example,
+    href: "/work/" + slug + scene.introLink,
+  };
+}
 
 // Each competition has a technical summary and a presentation photograph.
 const notes = {
@@ -33,15 +62,14 @@ const notes = {
 };
 
 export const projectNotes = champions.map(({ slug, name, title, event }) => {
-  const { theme, example, introLink } = scenes[slug];
+  const { theme } = scenes[slug];
   return {
     ...notes[slug],
     name,
     theme,
-    example,
+    demo: demoFor(slug),
     credit: title,
     href: "/work/" + slug,
-    exercise: "/work/" + slug + introLink,
     award: "/achievements/" + event,
   };
 });

@@ -1,4 +1,22 @@
 /* The same train, birds and skyline stay registered against the 864x440 artwork. */
+.ml-city .rail-strip {
+  display: none;
+}
+.ml-city[data-rail] .rail-strip {
+  display: block;
+  position: absolute;
+  width: 100%;
+  height: 9.0909%;
+  top: 67.04545%;
+  left: 0;
+  image-rendering: pixelated;
+}
+.ml-city[data-rail] .ml-train {
+  visibility: hidden;
+}
+.ml-city[data-rail] * {
+  animation-play-state: paused !important;
+}
 .ml-city .ml-train {
   position: absolute;
 }

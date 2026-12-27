@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { ScenePreview } from "./pixel/SceneDrawing";
 import Link from "next/link";
 import { Arrow } from "@/components/ui/Signal";
 import {
@@ -79,47 +78,29 @@ export function CourtArt({ priority = false }: { priority?: boolean }) {
 
 export function ForecastFeature({ awards = false }: { awards?: boolean }) {
   const Title = awards ? "h2" : "h3";
-  const project = "/work/" + bot.slug;
   return (
-    <article className="fc-feature">
-      <ScenePreview kind="court" />
-      <div className={awards ? "fc-info" : "fc-info ml-caption"}>
-        <Title>
-          <Link href={project} prefetch={false}>
-            {bot.title} <Arrow />
-          </Link>
-        </Title>
-        <p>
-          {awards ? (
-            contest.name
-          ) : (
-            <>
-              My bot made {contest.count} NBA predictions in {contest.name}.
-            </>
-          )}
-        </p>
-        <div className={awards ? "fc-result" : "fc-result ml-prize"}>
-          <span>
-            <strong>{contest.rank}</strong>
-            {contest.pool}
-            <span className="fc-period">{contest.period}</span>
-          </span>
-        </div>
-        {!awards && (
-          <Link
-            href={project + "#experiment"}
-            className="ml-example fc-try"
-            prefetch={false}
-          >
-            Score a forecast <Arrow icon="right" />
-          </Link>
-        )}
+    <Link href="/work/forecasting-bot" className="fc-feature" prefetch={false}>
+      <span className="fc-mini">
+        <Image
+          src={bot.media.src}
+          alt=""
+          width={210}
+          height={210}
+          unoptimized
+        />
+      </span>
+      <div className="fc-info">
+        <span>
+          {contest.name} <span className="fc-dates">{contest.period}</span>
+        </span>
+        <Title>{bot.title}</Title>
+        <p>{contest.rank}</p>
       </div>
-      {awards && (
-        <p className="fc-total">
-          <strong>{contest.count}</strong> NBA forecasts
-        </p>
-      )}
-    </article>
+      <div className="fc-stat">
+        <strong>{contest.count} NBA forecasts</strong>
+        <span>{contest.pool}</span>
+      </div>
+      <Arrow icon="right" />
+    </Link>
   );
 }

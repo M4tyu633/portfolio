@@ -235,54 +235,6 @@
     padding: 0;
   }
 }
-/* A thermal receipt on the Experience page */
-.exhibit .career .report-example {
-  background: #fcf4e7;
-  border-radius: 4px;
-}
-.report-example figcaption > span {
-  font:
-    500 12px/1.5 var(--font-plex-mono),
-    monospace;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #474443;
-}
-.report-example figcaption > span b {
-  font-weight: 600;
-  order: 2;
-}
-.report-example h3 {
-  margin-top: 12px;
-  color: #231f26;
-}
-.report-example td:last-child {
-  font:
-    500 0.95em var(--font-plex-mono),
-    monospace;
-}
-.exhibit .report-example tbody tr[data-missing="true"] {
-  color: #9f332e;
-}
-.exhibit .report-example tbody tr[data-missing="false"] {
-  color: #156347;
-}
-.exhibit .report-example label {
-  min-height: 52px;
-  color: #184682;
-}
-.exhibit .report-example input {
-  accent-color: #17533e;
-}
-.exhibit .career .role .report-example p {
-  border-radius: 3px;
-  background: #efe2d2;
-  color: #342d2a;
-}
-.exhibit .career .role .report-example[data-filed="true"] p {
-  background: #deebdb;
-  color: #0c4537;
-}
 .exhibit .career .job-details summary,
 .exhibit .spec summary {
   transition: color 0.2s ease;

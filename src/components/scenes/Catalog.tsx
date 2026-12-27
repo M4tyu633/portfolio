@@ -1,16 +1,20 @@
 "use client";
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef, type ReactNode } from "react";
 import Link from "next/link";
 import { championFor } from "@/content/champions";
 import { Arrow } from "@/components/ui/Signal";
 import { usePageChoice } from "../chrome/usePageChoice";
 import { useMotion } from "../chrome/Motion";
 import { ScenePause } from "./SceneControls";
-import { ScenePreview } from "./pixel/SceneDrawing";
+import { DemoAction, type Demo } from "./DemoAction";
 import { scenes } from "@/content/scenes";
 
 const filters = ["All", "Apps", "Games", "AI & data"] as const;
-export default function Catalog() {
+export default function Catalog({
+  entries,
+}: {
+  entries: { slug: string; demo: Demo; art: ReactNode }[];
+}) {
   const [choice, choose] = usePageChoice("projectFilter", filters);
   const active = choice ?? filters[0];
 
@@ -67,9 +71,12 @@ export default function Catalog() {
       });
     return () => animations.forEach((a) => a.cancel());
   }, [active]);
-  const projects = Object.entries(scenes);
+  const projects = entries.map((entry) => ({
+    ...entry,
+    item: scenes[entry.slug],
+  }));
   const visible = projects.filter(
-    ([, item]) => active === "All" || item.filter === active,
+    ({ item }) => active === "All" || item.filter === active,
   );
   return (
     <>
@@ -101,13 +108,13 @@ export default function Catalog() {
         ref={grid}
         className={active === "All" ? "catalog" : "catalog filtered"}
       >
-        {projects.map(([slug, item]) => (
+        {projects.map(({ slug, item, demo, art }) => (
           <article
             key={slug}
             hidden={active !== "All" && active !== item.filter}
             className={`cover ${item.theme}`}
           >
-            <ScenePreview kind={item.theme} />
+            {art}
             <div className="cover-copy">
               {championFor(slug) ? (
                 <div className="tag win-line">Grand Champion</div>
@@ -123,14 +130,7 @@ export default function Catalog() {
                 </Link>
               </h2>
               <p className="cover-purpose">{item.preview}</p>
-              <Link
-                className="cover-demo"
-                href={"/work/" + slug + item.introLink}
-                prefetch={false}
-              >
-                {item.example}
-                <Arrow icon="right" />
-              </Link>
+              <DemoAction {...demo} className="cover-demo" />
             </div>
           </article>
         ))}

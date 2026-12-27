@@ -17,13 +17,27 @@
   height: auto;
   image-rendering: pixelated;
 }
-.drawing canvas {
+.drawing canvas,
+.drawing .instrument-still {
   position: absolute;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+.drawing .instrument-still {
   inset: 0;
+  background-position: center;
+  background-repeat: no-repeat;
   background-size: 100% 100%;
 }
+.drawing canvas:not([data-ready]),
+.drawing canvas[data-ready] ~ .instrument-still {
+  visibility: hidden;
+}
+.drawing canvas[data-ready] ~ .beat {
+  visibility: visible;
+}
 .drawing canvas[data-ready] {
-  background-image: none !important;
+  z-index: 1;
 }
 .exhibit .illustration {
   display: grid;
@@ -409,14 +423,8 @@
   grid-template-rows: minmax(0, 1fr);
   place-items: center;
   overflow: hidden;
-  isolation: isolate;
   border-radius: 8px;
   pointer-events: none;
-  box-shadow: inset 0 0 0 1px #ffffff16;
-}
-.scene-preview .drawing canvas {
-  background-position: center;
-  background-repeat: no-repeat;
 }
 .scene-preview[data-scene="khan"] {
   background: #073d37;
@@ -451,4 +459,27 @@
   image-rendering: auto;
   object-fit: contain;
   background: #020507;
+}
+
+.exhibit .cardio.illustrated .brief h1 {
+  font-size: clamp(55px, 6.65vw, 116px);
+  line-height: 1;
+  letter-spacing: -0.064em;
+}
+.exhibit .cardio.illustrated .brief p {
+  color: #d5d6dc;
+  max-width: 45ch;
+}
+.exhibit .cardio.illustrated .calls .launch {
+  border-radius: 6px;
+}
+.exhibit .cardio .feature .article h2,
+main:has(.scene.cardio) .score-curve .curve-copy h2 {
+  font: 620 clamp(34px, 3.6vw, 58px)/1.07 var(--ml-face);
+  letter-spacing: -0.045em;
+}
+@media (max-width: 740px) {
+  .exhibit .cardio.illustrated .brief h1 {
+    font-size: clamp(42px, 14.9vw, 86px);
+  }
 }

@@ -651,20 +651,17 @@
   border-color: var(--tone);
 }
 .exhibit .cardio {
-  --fill: #350f1c;
-  --tone: #ff99a1;
-  --ink: #1c0c16;
+  --fill: #141419;
+  --tone: #ff948e;
+  --ink: #180f13;
 }
 .exhibit .cardio .brief h1 {
-  font: 400 clamp(72px, 9vw, 144px)/1 Book;
-  letter-spacing: -0.04em;
-}
-.exhibit .cardio .brief h1 i {
-  color: var(--tone);
+  font: 640 clamp(56px, 7vw, 115px)/1 var(--ml-face);
+  letter-spacing: -0.065em;
 }
 .exhibit .cardio .launch {
-  background: #ffadb1;
-  border-radius: 60px;
+  background: #ff948e;
+  border-radius: 6px;
 }
 .exhibit .coronary {
   width: 90%;
@@ -1768,6 +1765,9 @@ body:has(.exhibit .career) .ml-navlinks a:after {
 body:has(.exhibit .khan) .ml-navlinks a:after {
   background: #ffda68;
 }
+body:has(.exhibit .tump.scene) .ml-top {
+  background: linear-gradient(#170f0bd6, transparent);
+}
 body:has(.exhibit .tump.scene) .ml-top .ml-get {
   background: #170e0b50;
 }
@@ -1970,7 +1970,7 @@ main:has(.scene.mri) {
   background: #0b0e11;
 }
 main:has(.scene.cardio) {
-  background: #1c0c16;
+  background: #0f1014;
 }
 main:has(.scene.chip) {
   background: #110f0c;
@@ -2014,11 +2014,11 @@ main:has(.scene.gov) {
   .exhibit .dirhead,
   .exhibit .career-title,
   .exhibit .profile > div {
-    animation: folio-enter 0.52s cubic-bezier(0.2, 0.65, 0.25, 1) both;
+    animation: folio-enter 0.52s cubic-bezier(0.2, 0.65, 0.25, 1) backwards;
   }
   .exhibit .frame > .art,
   .exhibit .hardware {
-    animation: folio-lift 0.65s cubic-bezier(0.24, 0.75, 0.23, 0.99) both;
+    animation: folio-lift 0.65s cubic-bezier(0.24, 0.75, 0.23, 0.99) backwards;
   }
   .exhibit .cover:is(:hover, :focus-visible) .ml-ic,
   .exhibit .launch:hover .ml-ic {
@@ -2067,7 +2067,6 @@ main:has(.scene.gov) {
     transition: transform 0.24s cubic-bezier(0.2, 0.72, 0.3, 1);
   }
   [data-seq="exhibit"][data-in] > .piece,
-  .career-row[data-in] .report-example,
   .ml-profile[data-in] figure {
     animation: content-arrive 0.46s var(--settle) backwards;
   }
@@ -2369,6 +2368,21 @@ body[data-asleep] :is(.ml-city, .bay, .exhibit) *,
   }
 }
 
+.exhibit .open-case {
+  display: block;
+}
+.exhibit .open-case:focus-visible {
+  outline: 2px solid var(--tone);
+  outline-offset: -3px;
+}
+@media (max-width: 640px) {
+  .exhibit .open-case img {
+    aspect-ratio: 716/918;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+}
 .exhibit .open-capture {
   display: block;
   position: relative;

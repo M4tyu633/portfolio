@@ -6,8 +6,8 @@ const $ = (id) => document.getElementById(id);
 const games = [
   {
     name: "Brix",
-    hint: "<kbd>A</kbd> <kbd>D</kbd> Move the paddle. Clear the bricks.",
-    spoken: "Brix. Use A and D to move the paddle.",
+    hint: "Hold either side of the screen or use <kbd>←</kbd> <kbd>→</kbd> to move.",
+    spoken: "Brix. Use left and right arrows or A and D to move the paddle.",
     pad: "move",
   },
   {
@@ -18,8 +18,8 @@ const games = [
   },
   {
     name: "Catch",
-    hint: "<kbd>A</kbd> <kbd>D</kbd> Move the bucket. Catch the falling blocks.",
-    spoken: "Catch. Use A and D to move the bucket.",
+    hint: "Hold either side of the screen or use <kbd>←</kbd> <kbd>→</kbd> to move.",
+    spoken: "Catch. Use left and right arrows or A and D to move the bucket.",
     pad: "move",
   },
   {
@@ -43,6 +43,7 @@ const games = [
 ];
 let ready = false;
 let lastRom = -2;
+let lastInspect = false;
 let uploaded = null;
 let pausedForVisibility = false;
 let lastAudioActive = null;
@@ -63,6 +64,7 @@ function state(field) {
 }
 function command(value, focus = false) {
   if (!ready) return;
+  if (value === 0 || value === 3) releaseKeys();
   Module._UiCommand(value);
   update();
   if (focus) canvas.focus({ preventScroll: true });
@@ -106,6 +108,7 @@ function update() {
   setLabel("btn-debug", inspect ? "Play view" : "Inspect machine");
   $("btn-debug").setAttribute("aria-pressed", String(inspect));
   if (!inspect && $("frame").dataset.region !== "all") setRegion("all");
+  if(inspect && !lastInspect && matchMedia("(max-width: 650px)").matches) setRegion("code");
   $("machine").classList.toggle("inspecting", inspect);
   $("machine").classList.toggle("paused", paused || halted);
   if (inspect) renderReadout();
@@ -135,20 +138,23 @@ function update() {
         Boolean(state(100 + Number(key.dataset.key))),
       ),
     );
-  if (rom !== lastRom) {
+  if (rom !== lastRom || inspect !== lastInspect) {
+    const changedGame = rom !== lastRom;
     lastRom = rom;
+    lastInspect = inspect;
     const game = games[rom];
+    canvas.classList.toggle("steer", !inspect && game?.pad === "move");
     $("game-title").textContent = game
       ? game.name
       : uploaded?.name || "Your ROM";
-    $("game-instructions").innerHTML = game
+    $("game-instructions").innerHTML = inspect ? "Pause, then use Step to run one instruction at a time." : game
       ? game.hint
       : "A local ROM. Controls depend on the program; use the 16-key pad.";
     canvas.setAttribute(
       "aria-label",
       `${game ? game.spoken : "Your uploaded CHIP-8 program."} Space pauses. H opens the debugger. Tab leaves the game.`,
     );
-    pad(game?.pad || "full");
+    if(changedGame) pad(game?.pad || "full");
   }
 }
 
@@ -346,7 +352,40 @@ hexKeys.forEach((value, index) => {
   button.disabled = !ready;
   $("pad-full").append(button);
 });
+// Send left and right to the same two CHIP-8 keys as the physical pad.
+const directions = { ArrowLeft: 7, ArrowRight: 9, KeyA: 7, KeyD: 9 };
+const holds = new Map();
+function steer(source, key) {
+  const previous = holds.get(source);
+  if (previous === key || !ready) return;
+  if (key == null) holds.delete(source);
+  else holds.set(source, key);
+  for (const value of [7, 9]) {
+    const down = Array.from(holds.values()).includes(value);
+    if (value === previous || value === key) Module._UiKey(value, Number(down));
+  }
+}
+function inPlay() {
+  return ready && games[state(2)]?.pad === "move" && !state(1) && !state(0) && !state(7);
+}
+function steerFromScreen(event) {
+  const rect = canvas.getBoundingClientRect();
+  steer(event.pointerId, event.clientX < rect.left + rect.width / 2 ? 7 : 9);
+}
+canvas.addEventListener("pointerdown", (event) => {
+  if (event.button !== 0 || !inPlay()) return;
+  canvas.focus({ preventScroll: true });
+  canvas.setPointerCapture(event.pointerId);
+  steerFromScreen(event);
+});
+canvas.addEventListener("pointermove", (event) => {
+  if (holds.has(event.pointerId)) steerFromScreen(event);
+});
+for (const type of ["pointerup", "pointercancel", "lostpointercapture"])
+  canvas.addEventListener(type, (event) => steer(event.pointerId, undefined));
+
 function releaseKeys() {
+  holds.clear();
   if (!ready) return;
   for (let value = 0; value < 16; value++) Module._UiKey(value, 0);
   document
@@ -393,6 +432,19 @@ document.querySelectorAll("[data-pad]").forEach((button) =>
 // Raylib listens on window. UI keyboard events must not also drive the game.
 for (const eventName of ["keydown", "keyup"]) {
   document.addEventListener(eventName, (event) => {
+    const direction = directions[event.code];
+    if (eventName === "keyup" && holds.has(event.code)) {
+      event.stopPropagation();
+      steer(event.code, undefined);
+      return;
+    }
+    if (direction && eventName === "keydown" && !event.altKey && !event.ctrlKey &&
+        !event.metaKey && !event.target.closest("input, select, textarea, [contenteditable]") && inPlay()) {
+      event.stopPropagation();
+      event.preventDefault();
+      if (!event.repeat) steer(event.code, direction);
+      return;
+    }
     if (event.target !== canvas) {
       event.stopPropagation();
       return;

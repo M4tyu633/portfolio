@@ -67,7 +67,7 @@ try {
         n.querySelector("h2").innerText.trim(),
         n.querySelector("p").innerText,
         n.classList[1],
-        true,
+        n.querySelector(":scope > .art")?.outerHTML ?? true,
       ]),
     );
   for (const [key, title, desc, visual, art] of [...projects, ...sections]) {
@@ -94,7 +94,9 @@ try {
       );
     const prints = [];
     if (visual === "shelf") {
-      for (const frame of await p.locator(".catalog .scene-preview").all()) {
+      for (const frame of await p
+        .locator(".catalog :is(.cover > .art,.cover > .scene-preview)")
+        .all()) {
         await frame.scrollIntoViewIfNeeded();
         await frame.evaluate(async (node) =>
           Promise.all(
@@ -109,12 +111,21 @@ try {
         );
       }
     }
+    if (visual === "shelf" && prints.length !== 8)
+      throw Error("Missing project artwork");
     await p.addStyleTag({
       content: `
     .ml-top, .u-skip, #top{display:none!important}
     .share-stage{z-index:99999;isolation:isolate;position:relative;display:flex;align-items:center;overflow:hidden;background:#0b0c1c;width:1200px;height:630px;font-family:var(--ml-face);color:#fffaf0;letter-spacing:-.05em;padding:72px}
     .share-stage .scene{position:absolute;inset:0;z-index:-2}
     .share-stage .photo{position:absolute;right:0;top:0;width:50%;height:100%;object-fit:cover}
+    .share-stage .art,.share-stage .hardware{position:absolute!important;inset:0 0 0 auto!important;width:590px!important;height:630px!important;display:grid;place-items:center;z-index:0}
+    .share-stage .art .drawings{width:97%;height:auto}
+    .share-stage .art .civicMark{height:92%;width:92%}
+    .share-stage .gov .phones{inset:12% 4% 0}
+    .share-stage .art .sticker{display:none}
+    .share-stage .art .street,.share-stage .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .share-stage .art .street{object-position:67% 65%}
     .share-stage .print-art{position:absolute;width:576px;right:24px;top:50%;transform:translateY(-50%)}
     .share-stage .print-art img{display:block;width:100%;height:auto;image-rendering:pixelated}
     .share-stage .print-art .layer{position:absolute;inset:0}
@@ -140,7 +151,10 @@ try {
         const brand = document.querySelector(".ml-logo svg").outerHTML;
         const panel = document.createElement("div");
         panel.className = art ? "scene illustrated " + visual : "scene";
-        if (art) {
+        if (typeof art === "string") {
+          panel.className = "scene " + visual;
+          panel.innerHTML = art;
+        } else if (art) {
           const pic = document.createElement("div");
           pic.className = "print-art";
           const add = (src, cls) => {

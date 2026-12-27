@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { championFor } from "@/content/champions";
 import { Arrow } from "@/components/ui/Signal";
+import { Artwork } from "@/components/scenes/Artwork";
 import PixelScene from "@/components/scenes/pixel/PixelScene";
 import { ScenePause, MatchClip } from "@/components/scenes/SceneControls";
 import { scenes } from "@/content/scenes";
@@ -36,12 +37,6 @@ function ProjectName({ name, theme }: { name: string; theme: string }) {
         eGov<span>Med</span>
       </>
     );
-  if (theme === "cardio")
-    return (
-      <>
-        Cardio<i>Sense</i>
-      </>
-    );
   if (theme === "gly")
     return (
       <>
@@ -55,7 +50,8 @@ export default function ProjectHero({ project }: { project: Project }) {
   const champion = championFor(project.slug);
   return (
     <header className="exhibit">
-      <div className={`scene illustrated ${data.theme}`}>
+      <div className={`scene ${data.theme} ${champion ? "" : "illustrated"}`}>
+        {data.theme === "tump" && <Artwork theme="tump" />}
         <div className="shell frame">
           <div className="brief">
             {champion ? (
@@ -67,9 +63,9 @@ export default function ProjectHero({ project }: { project: Project }) {
                 <strong className="win-line">Grand Champion</strong>
                 <span>{champion.title} 2026</span>
               </Link>
-            ) : (
+            ) : data.theme !== "cardio" ? (
               <div className="tag">{data.tag ?? data.subject}</div>
-            )}
+            ) : null}
             <h1>
               <ProjectName name={data.name} theme={data.theme} />
             </h1>
@@ -88,9 +84,17 @@ export default function ProjectHero({ project }: { project: Project }) {
               </a>
             </div>
           </div>
-          <div className="project-drawing">
-            <PixelScene kind={data.theme} />
-          </div>
+          {champion ? (
+            data.theme !== "tump" && (
+              <div className="art">
+                <Artwork theme={data.theme} />
+              </div>
+            )
+          ) : (
+            <div className="project-drawing">
+              <PixelScene kind={data.theme} />
+            </div>
+          )}
         </div>
         <div className="station shell">
           <div className="facts">

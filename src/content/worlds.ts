@@ -195,7 +195,7 @@ export const entrances: Entrance[] = [
     coverFit: "contain",
     media: {
       kind: "image",
-      src: "/work/glycoswarm/atlas.webp",
+      src: "/work/glycoswarm/case-view.webp",
       alt: "GlycoSwarm shows the lab measurements for a sample case and the four specialist results.",
       fit: "contain",
     },

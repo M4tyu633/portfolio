@@ -22,7 +22,7 @@ export const scenes: Record<string, Scene> = {
     preview: "Entrance exam practice that adapts to each mistake.",
     intro:
       "Khanpanion helps students study for college entrance exams. I led the team and wrote the code that picks the next question based on what a student missed.",
-    action: "Open Khanpanion",
+    action: "Try Khanpanion",
     facts: ["Next.js and TypeScript", "₱200,000 team prize"],
     introLink: "#experiment",
     example: "Solve a quadratic",
@@ -36,7 +36,7 @@ export const scenes: Record<string, Scene> = {
       "Book a hospital appointment, get a queue number and pay by phone.",
     intro:
       "Patients can find the right department, book a visit and pay by phone. I led the eGovMed team and built the booking screens and API.",
-    action: "Open patient demo",
+    action: "Try patient demo",
     facts: ["React and Express", "8 government services"],
     introLink: "#experiment",
     example: "Book without SMS",
@@ -75,7 +75,7 @@ export const scenes: Record<string, Scene> = {
     preview: "Play a CHIP-8 game and step through the instructions behind it.",
     intro:
       "I wrote a C++ interpreter, built a debugger and made six programs to test them. The same code runs on desktop and in your browser.",
-    action: "Run the emulator",
+    action: "Play CHIP-8",
     facts: ["35 instructions", "106 assertions", "6 original ROMs"],
     introLink: "#experiment",
     example: "Draw a sprite",
@@ -88,11 +88,11 @@ export const scenes: Record<string, Scene> = {
     tag: "AMD Developer Hackathon",
     preview: "Four AI agents analyze one lab report in parallel.",
     intro:
-      "I led an international team building a diabetes research prototype. I designed four AI agents to read the same lab report independently.",
-    action: "Open a lab report",
+      "I led an international team building a diabetes research prototype. Open a sample case to see how four AI agents read the same lab report.",
+    action: "Run sample case",
     facts: ["LangGraph", "FastAPI", "Next.js"],
     introLink: "#s01",
-    example: "Disable a model",
+    example: "Test a backup",
   },
   "knee-mri-reader": {
     name: "Knee MRI Reader",
@@ -103,7 +103,7 @@ export const scenes: Record<string, Scene> = {
     preview: "Six MRI views alongside the original radiology report.",
     intro:
       "I trained a model to flag 12 findings on knee scans. In the viewer, you can compare each prediction with the images and the radiologist’s report.",
-    action: "Open the viewer",
+    action: "Open MRI viewer",
     facts: [
       "4,407 studies",
       "58 expert-labeled cases",
@@ -120,9 +120,9 @@ export const scenes: Record<string, Scene> = {
     tag: "Machine learning",
     preview: "Compare three heart disease models on the same 920 records.",
     intro:
-      "I compared three models for predicting heart disease. I built a browser demo that shows how each of 13 inputs affects the prediction.",
-    action: "Open simulator",
-    facts: ["920 UCI records", "4 hospitals", "3 models compared"],
+      "I trained three models on 920 heart disease records. Change a measurement in the simulator to see which inputs move the score most.",
+    action: "Try simulator",
+    facts: ["Python", "scikit-learn", "UCI Heart Disease"],
     introLink: "#experiment",
     example: "Adjust heart rate",
   },

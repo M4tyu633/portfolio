@@ -4,6 +4,10 @@ import { Arrow } from "@/components/ui/Signal";
 import Link from "next/link";
 import Nav from "@/components/chrome/Nav";
 import Catalog from "@/components/scenes/Catalog";
+import { scenes } from "@/content/scenes";
+import { demoFor } from "@/content/portfolio";
+import { Artwork } from "@/components/scenes/Artwork";
+import { ScenePreview } from "@/components/scenes/pixel/SceneDrawing";
 import { technicalIndex } from "@/content/site";
 const toolGroups = [
   [
@@ -32,7 +36,19 @@ export default function Work() {
       <main id="main" className="exhibit">
         <div className="directory">
           <div className="shell">
-            <Catalog />
+            <Catalog
+              entries={Object.entries(scenes).map(([slug, { theme }]) => ({
+                slug,
+                demo: demoFor(slug),
+                art: ["khan", "gov", "tump", "court"].includes(theme) ? (
+                  <div className="art" aria-hidden="true">
+                    <Artwork theme={theme} cover />
+                  </div>
+                ) : (
+                  <ScenePreview kind={theme} />
+                ),
+              }))}
+            />
             <section className="ml-tech" aria-labelledby="tech-heading">
               <h2 id="tech-heading">Where I use each tool</h2>
               <div className="tool-index">

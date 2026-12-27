@@ -544,19 +544,81 @@ body[data-world="index"][data-world] {
 .ml-poster {
   min-width: 0;
   width: 100%;
-  aspect-ratio: 16/9;
+  aspect-ratio: 1.48;
   position: relative;
   overflow: hidden;
   isolation: isolate;
   display: block;
-  border-radius: 8px;
+  border-radius: 14px;
   outline: 1px solid #ffffff1f;
   outline-offset: -1px;
 }
-.ml-story-photo img {
+.gallery-art {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.ml-poster img {
   position: absolute;
   transition: transform 0.5s cubic-bezier(0.16, 0.8, 0.4, 1);
   height: auto;
+}
+.ml-gov {
+  background: #0b49c2;
+}
+.ml-gov:before {
+  position: absolute;
+  content: "";
+  border: 1px solid #bbd8ff44;
+  inset: -14% 7%;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 24px #d0e2ff13,
+    0 0 0 48px #d0e2ff10,
+    0 0 0 72px #d0e2ff0b;
+}
+.ml-gov img {
+  border-radius: 13%/6%;
+  border: 4px solid #101830;
+  outline: 1px solid #c0d5ff90;
+  width: 35%;
+  box-shadow: 0 4px 19px #04144e77;
+}
+.ml-gov img:first-child {
+  top: 14%;
+  left: 14%;
+  transform: rotate(-8deg);
+}
+.ml-gov img:last-child {
+  top: 4%;
+  left: 53%;
+  transform: rotate(8deg);
+}
+.ml-tump {
+  background: #442a1b;
+}
+.ml-tump img:first-child,
+.ml-screen img {
+  object-fit: cover;
+  object-position: center 48%;
+}
+.ml-tump img:last-child {
+  width: 52%;
+  left: 24%;
+  top: 33%;
+  filter: drop-shadow(0 8px 12px #150c07a1);
+  transform: rotate(-5deg);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .ml-project:has(h3 a:hover) .ml-gov img:first-child {
+    transform: translateY(-4%) rotate(-10deg);
+  }
+  .ml-project:has(h3 a:hover) .ml-gov img:last-child {
+    transform: translateY(-4%) rotate(10deg);
+  }
+  .ml-project:has(h3 a:hover) :is(.ml-tump, .ml-screen) img:first-child {
+    transform: scale(1.06);
+  }
 }
 .ml-caption {
   min-width: 0;

@@ -190,9 +190,7 @@ export function TumbangWorld({ project }: { project: Project }) {
             on the right. It is still a list, which is the right shape for the
             claim being made; it is now a list that looks like this game. */}
         <div className="tp-credits tp-plaque" data-seq="credits">
-          <p className="tp-label tp-credits-head">
-            Lead Developer · 5 days
-          </p>
+          <p className="tp-label tp-credits-head">Lead Developer · 5 days</p>
           <ol className="tp-ledger">
             {TUMBANG_CREDITS.map(([what, how]) => (
               <li key={what}>
@@ -354,7 +352,7 @@ export function GlycoWorld({ project }: { project: Project }) {
       className="bg-ground text-ink gs-room scroll-mt-[4.25rem]"
     >
       {/* The instrument's own screen. */}
-      <RoomPlate src="/work/glycoswarm/atlas.webp" />
+      <RoomPlate src="/work/glycoswarm/case-view.webp" />
       <RoomHead project={project} />
 
       <div className="gs-top">

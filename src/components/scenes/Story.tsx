@@ -1,3 +1,5 @@
+import Image from "next/image";
+import { glycoCase } from "@/content/glycoDemo";
 import { PracticeSteps, ProjectImage } from "./SceneControls";
 export { default as ProjectExit } from "./ProjectLine";
 import type { Project } from "@/content/types";
@@ -36,6 +38,11 @@ export default function Story({
               <div className="article">
                 <h2>{part.title}</h2>
                 <p>{part.body}</p>
+                {project.slug === "glycoswarm-ai" && (
+                  <a className="story-link" href={glycoCase}>
+                    Explore Sample 02 <Arrow />
+                  </a>
+                )}
                 {project.slug === "khanpanion" &&
                   part.image.endsWith("/award-stage.webp") && (
                     <Link
@@ -48,6 +55,30 @@ export default function Story({
               </div>
               {project.slug === "khanpanion" && i === 0 ? (
                 <PracticeSteps />
+              ) : project.slug === "glycoswarm-ai" ? (
+                <figure className="piece">
+                  <a
+                    className="open-case"
+                    href={glycoCase}
+                    aria-label="Open the cardiovascular results for Sample 02"
+                  >
+                    <picture>
+                      <source
+                        media="(max-width: 640px)"
+                        srcSet="/work/glycoswarm/case-map.webp"
+                        width="716"
+                        height="918"
+                      />
+                      <Image
+                        unoptimized
+                        src={part.image}
+                        width={part.width}
+                        height={part.height}
+                        alt={part.alt}
+                      />
+                    </picture>
+                  </a>
+                </figure>
               ) : (
                 <ProjectImage
                   src={part.image}

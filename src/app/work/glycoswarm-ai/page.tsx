@@ -22,10 +22,9 @@ export default function GlycoPage() {
       <WorldSync world="glyco" />
       <Nav tick={{ n: "03", title: "GlycoSwarm AI" }} />
       <main id="main">
-        <SwarmSystem>
-          <ProjectHero project={glycoswarm} />
-        </SwarmSystem>
+        <ProjectHero project={glycoswarm} />
         <Story project={glycoswarm} />
+        <SwarmSystem />
         <section className="glyco-serving">
           <h2>Why a missing score stays blank</h2>
           <div>

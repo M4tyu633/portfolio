@@ -22,12 +22,12 @@ export default function Chip8Page() {
       <Nav tick={{ n: "04", title: "CHIP-8" }} />
       <main id="main">
         <ProjectHero project={chip8} />
-        <SpriteLab />
         <div className="mx-auto max-w-[88rem] px-5 sm:px-8">
           <div id="machine" className="scroll-mt-20">
             <MachineFigure />
           </div>
         </div>
+        <SpriteLab />
         <Story project={chip8} notes />
         <ProjectExit slug={chip8.slug} />
       </main>

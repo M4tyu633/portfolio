@@ -60,9 +60,8 @@ export default function Home() {
           className="ml-selection ml-wrap"
           aria-labelledby="work-title"
         >
-          <GalleryProjects count={projects.length} items={projectNotes}>
-            <ForecastFeature />
-          </GalleryProjects>
+          <GalleryProjects count={projects.length} items={projectNotes} />
+          <ForecastFeature />
         </section>
         <section
           id="experience"

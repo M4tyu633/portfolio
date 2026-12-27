@@ -1070,11 +1070,13 @@
 /* CardioSense: printed probability curves on graph paper. */
 .score-curve {
   --slider: #ff929e;
-  --copy: #ecd5df;
-  background: #1c0c16;
+  --copy: #d4d6db;
+  background: #0f1014;
 }
 .score-curve .curve-copy h2 {
-  color: #ffd9d3;
+  font: 620 clamp(38px, 4.3vw, 67px)/1.06 var(--ml-face);
+  letter-spacing: -0.045em;
+  color: #fff8ec;
 }
 .curve-copy small {
   display: block;

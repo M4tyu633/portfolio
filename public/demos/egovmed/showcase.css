@@ -48,3 +48,13 @@
 }
 @keyframes rise{from{transform:scale(.85) rotate(-12deg);opacity:0}}
 @keyframes follow{from{opacity:0;transform:translateX(-8px)}}
+
+/* The signed-in toolbar gains a fifth control. Keep the notification
+   button and all four patient shortcuts within a narrow viewport. */
+@media(max-width:374px){
+ .demo-stage .util{padding-inline:12px;gap:6px}
+ .demo-stage .util-right{gap:5px}
+ .demo-stage .util .seg button{padding-inline:9px!important;min-height:32px}
+ .demo-stage .util img{max-width:clamp(75px,25vw,88px);object-fit:contain}
+ .demo-stage .scroll [data-stagger]:has(>button:nth-child(4):last-child>span>svg) > button{min-width:0;padding-inline:0}
+}

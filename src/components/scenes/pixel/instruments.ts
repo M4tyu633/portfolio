@@ -134,12 +134,15 @@ export function machine(c: View, t: number, mode: number) {
   box(c, 215, 129, 6, 3, sin(t * 2.5) > 0 ? "#acff8c" : "#6fbb72");
 }
 export const tempi = [60, 90, 120];
+export const heartBounds = [78, 20, 222, 186] as const;
 export function pulse(
   c: View,
+  heart: View,
   t: number,
   tiles: Tiles,
   mode: number,
   margin = 0,
+  previousBeat = -1,
 ) {
   const speed = tempi[mode] / 60,
     u = (t * speed) % 1;
@@ -150,7 +153,18 @@ export function pulse(
     size = 1 - 0.053 * a + 0.024 * b;
   const w = round(156 * size),
     h = round(175 * (1 + 0.025 * a - 0.025 * b));
-  c.drawImage(tiles.heart, 160 - round(w / 2), 113 - round(h / 2), w, h);
+  const flare = round(2 + 3 * a);
+  const beat = (w * 256 + h) * 8 + flare;
+  // The scrolling ECG sits above the heart. Its narrow strip advances every
+  // frame, while the heart only needs repainting when its pixel size changes.
+  if (beat !== previousBeat) {
+    heart.clearRect(...heartBounds);
+    heart.drawImage(tiles.heart, 160 - round(w / 2), 113 - round(h / 2), w, h);
+    const digits = String(tempi[mode]);
+    letters(heart, 272 - digits.length * 12, 65, digits, "#ffcdac", 2);
+    letters(heart, 276, 71, "BPM", "#ffa5a2");
+    gem(heart, 234, 50, "#ffe4ac", flare);
+  }
   const signal = (x: number) => {
     const phase = (x / 132 - t) * speed;
     const v = phase - floor(phase);
@@ -172,10 +186,7 @@ export function pulse(
     line(c, x, y, x + 1, z, "#ffb6a0", 2);
     box(c, x, y, 1, 1, "#fff0d7");
   }
-  const digits = String(tempi[mode]);
-  letters(c, 272 - digits.length * 12, 65, digits, "#ffcdac", 2);
-  letters(c, 276, 71, "BPM", "#ffa5a2");
-  gem(c, 234, 50, "#ffe4ac", round(2 + 3 * a));
+  return beat;
 }
 export function scanner(c: View, t: number) {
   const k = (1 - cos(t * 0.82)) * 0.5;

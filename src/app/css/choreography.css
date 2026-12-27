@@ -82,7 +82,7 @@
     animation: unfold 0.26s var(--settle);
     transform-origin: center top;
   }
-  .ml-projects[data-switched][data-view="build"] .ml-project .scene-preview {
+  .ml-projects[data-switched][data-view="build"] .ml-project .gallery-art {
     --direction: -9px;
     animation: reel 0.31s var(--settle) var(--stagger, 0ms) backwards;
   }
@@ -139,20 +139,6 @@
   .speaking[data-in] .speaker-wave path {
     animation-name: wave;
     animation-duration: 0.55s;
-  }
-  .exhibit .report-example[data-filed="true"] tbody tr:last-child td {
-    animation: receipt 0.32s var(--settle);
-  }
-  .exhibit .report-example[data-filed="true"] figcaption b {
-    animation: stamp 0.34s var(--settle);
-  }
-  .exhibit .report-example[data-filed="true"] figcaption b {
-    color: #206143;
-  }
-  .exhibit .role .report-example p {
-    transition:
-      color 0.31s,
-      background 0.31s;
   }
   .exhibit .project-line[data-in] .wide-stops ol:before {
     transform-origin: left;
@@ -363,10 +349,10 @@
 .exhibit .gstream > circle:last-child {
   animation-delay: -1.9s;
 }
-.exhibit .fc-art .court-route {
+.exhibit .fc-hero .court-route {
   animation: signal 6s linear infinite;
 }
-.exhibit .fc-art .fc-ink path:last-child {
+.exhibit .fc-hero .fc-ink path:last-child {
   animation: ink 4.6s linear infinite;
 }
 .exhibit .films .beam {
