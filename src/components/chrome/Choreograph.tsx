@@ -27,7 +27,7 @@ export default function Choreograph() {
           }
         }
       },
-      { rootMargin: "40px 0px" },
+      { rootMargin: "0px" },
     );
     document
       .querySelectorAll(reveal + "," + loops)

@@ -114,7 +114,8 @@ export function SceneDrawing({
       load,
       paint: (dt) => render(ctx, dt),
       fps: paused ? 0 : preview ? 24 : 30,
-      threshold: preview ? 0.18 : 0.001,
+      // Keep slivers of adjacent rows on their stills while a full scene is in view.
+      threshold: preview ? 0.4 : 0.001,
     });
   }, [
     kind,
