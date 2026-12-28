@@ -48,17 +48,21 @@ export const experience = [
     period: "Oct 2026 – Present",
     image: "/work/roles/nvidia.svg",
     summary:
-      "I build local AI demos for different GeForce RTX GPUs and teach students and developers how to run them on their own PCs.",
-    note: "I build and present AI applications that run locally on GeForce RTX GPUs. For each workshop, I adapt the demo to the hardware and the people in the room.",
-    details: [
-      {
-        title: "Adapting a demo to the GPU",
-        text: "I check how much video memory the GPU has, then choose a model that fits and can handle the task I’m demonstrating.",
-      },
-      {
-        title: "Teaching beginners and developers",
-        text: "For a first-time user, I walk through setup and run the first example with them. With developers, I open the code and show where the model fits into the application.",
-      },
+      "I develop local AI applications for healthcare and business across a range of GeForce RTX GPUs. I present my work in live talks, hands-on workshops for students and code walkthroughs for developers.",
+    note: "I build local AI applications for healthcare and business. In my talks and workshops, I use the software I write to show people what they can run on their own PCs.",
+    highlights: [
+      [
+        {
+          id: "nvidia-rtx",
+          title: "Building for different RTX GPUs",
+          text: "I start with the task and the video memory available on the GeForce RTX GPU. I choose a model that fits, connect it to the application’s interface and test the workflow on that hardware.",
+        },
+        {
+          id: "nvidia-talks",
+          title: "Presenting to students and developers",
+          text: "In a talk, I show how the application handles a specific task from start to finish. In student workshops, I guide people through their first local setup. With developers, I open the code and explain how I’d adapt the same app to a GPU with less memory.",
+        },
+      ],
     ],
   },
 ];

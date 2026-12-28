@@ -105,21 +105,21 @@
 .exhibit .career-row#pcx {
   display: block;
 }
-.exhibit #pcx .role-highlights {
+.exhibit .career .role-highlights {
   display: grid;
   gap: 26px;
 }
-.exhibit #pcx .role-highlights section {
+.exhibit .career .role-highlights section {
   scroll-margin-top: 96px;
 }
-.exhibit #pcx .role-highlights h3 {
+.exhibit .career .role-highlights h3 {
   font-size: clamp(19px, 1.5vw, 23px);
   font-weight: 640;
   letter-spacing: -0.025em;
   line-height: 1.25;
   margin: 0 0 7px;
 }
-.exhibit #pcx .role-highlights p {
+.exhibit .career .role-highlights p {
   font-size: clamp(16px, 1.16vw, 18px);
   line-height: 1.6;
   margin: 0;
@@ -153,20 +153,6 @@
   color: #baee89;
   min-height: 44px;
   margin-top: 1rem;
-}
-.exhibit .role summary {
-  min-height: 44px;
-  align-items: center;
-}
-.exhibit .role details {
-  padding: 7px 0;
-}
-.exhibit .role details > div {
-  padding-bottom: 8px;
-  line-height: 1.62;
-}
-.exhibit .role [open] summary {
-  margin-bottom: 6px;
 }
 @media (max-width: 980px) {
   .exhibit #pcx .role {

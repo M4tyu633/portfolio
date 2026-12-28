@@ -1,3 +1,9 @@
+# NVIDIA development and speaking, December 28, 2026
+
+Matthew confirmed local AI applications for healthcare and business on a range of GeForce RTX GPUs. Keep the title NVIDIA Philippines Campus Ambassador and the October 2026 start. Describe the applications, model selection and presentations in his own voice. The examples stay broad. Do not infer client names, named events, deployments, clinical results or performance figures from proposals.
+
+The NVIDIA row on Home links to the full role on Experience. The Work index links to the RTX development section. The About page explains a workshop topic. Both NVIDIA details are visible without opening panels. The three résumé bullets keep 11-point body text at 13.8-point line spacing. The one-page export retained the original nine links and all non-NVIDIA text. The local nvidia-profile-release receipt under artifacts tracks the production revision and verification after release.
+
 # PC Express responsibilities, December 27, 2026
 
 Matthew confirmed that he designed and built the complete new PC Express website on his own. Keep the official Junior Software Engineer (Intern) title and October start. Lead Home, Experience and the résumé with the full Shopify build and his personalization work. The PC builder is one feature.

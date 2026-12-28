@@ -11,7 +11,7 @@ import { Arrow } from "@/components/ui/Signal";
 export const metadata: Metadata = pageMetadata(
   "/experience",
   "Experience",
-  "I designed and built PC Express’s new Shopify storefront, personalization engines and marketing platform. I also teach local AI as an NVIDIA Campus Ambassador.",
+  "I built PC Express’s new Shopify website and personalization engines. As an NVIDIA Campus Ambassador, I develop and present local AI applications for GeForce RTX GPUs.",
 );
 export default function Experience() {
   return (
@@ -94,7 +94,7 @@ export default function Experience() {
                     )}
                   </h2>
                   <p>{job.note}</p>
-                  {job.highlights?.map((group) => (
+                  {job.highlights.map((group) => (
                     <div className="role-highlights" key={group[0].id}>
                       {group.map((item) => (
                         <section id={item.id} key={item.id}>
@@ -104,16 +104,6 @@ export default function Experience() {
                       ))}
                     </div>
                   ))}
-                  {job.details && (
-                    <div className="job-details">
-                      {job.details.map((item) => (
-                        <details key={item.title}>
-                          <summary>{item.title}</summary>
-                          <div>{item.text}</div>
-                        </details>
-                      ))}
-                    </div>
-                  )}
                   {job.id === "nvidia" && (
                     <Link className="ml-more" href="/about#speaking">
                       See my speaking topics <Arrow icon="right" />

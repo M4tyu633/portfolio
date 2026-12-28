@@ -11,7 +11,7 @@ import { Arrow } from "@/components/ui/Signal";
 export const metadata: Metadata = pageMetadata(
   "/about",
   "About",
-  "The teams I led at four competitions, my years in competitive debate and the workshops I teach as an NVIDIA Campus Ambassador.",
+  "The teams I led at four competitions, my years in competitive debate and the local AI applications I develop and present as an NVIDIA Campus Ambassador.",
 );
 
 const leadership = [
@@ -62,9 +62,10 @@ export default function AboutPage() {
                   <span className="ml-point" />
                 </h1>
                 <p>
-                  I study computer science at UP Manila. I spent three years on
-                  the national debate circuit and now lead AI workshops as an
-                  NVIDIA Campus Ambassador.
+                  I study computer science at UP Manila and spent three years on
+                  the national debate circuit. As an NVIDIA Campus Ambassador, I
+                  now give talks and lead workshops using local AI applications
+                  I develop.
                 </p>
                 <p>
                   In 2026, I led the teams behind Khanpanion, eGovMed and
@@ -186,11 +187,12 @@ export default function AboutPage() {
                 </a>
               </div>
               <div>
-                <h3>Running AI on a personal computer</h3>
+                <h3>What can my GPU run?</h3>
                 <p>
-                  My NVIDIA workshops cover what fits on a GeForce RTX GPU, how
-                  to run a model locally and how to use its output in an
-                  application.
+                  I show how to check the video memory on a GeForce RTX GPU,
+                  choose a model and run it locally. In a developer session, I
+                  trace one request through an app I built, from the moment
+                  someone presses a button to the response on screen.
                 </p>
                 <h3>Preparing a live demo for an outage</h3>
                 <p>

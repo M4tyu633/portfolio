@@ -63,8 +63,9 @@ RESUME = {
             "- Automated accounting imports and built sales and inventory dashboards with FastAPI and PostgreSQL.",
         ]),
         ("NVIDIA Philippines", "Campus Ambassador", "October 2026 – Present", None, [
-            "- Develop local AI applications for a range of GeForce RTX GPUs.",
-            "- Give live demos and lead workshops that teach students and developers to run models on their own PCs.",
+            "- Develop local AI applications for healthcare and business on a range of GeForce RTX GPUs.",
+            "- Select models that fit each GPU’s video memory and integrate them into the application’s user interface.",
+            "- Present live demos and lead workshops, guiding students through setup and developers through the code.",
         ]),
     ],
     "Selected Projects": [
@@ -258,7 +259,7 @@ def main():
     parser = ArgumentParser()
     parser.add_argument("--output", type=Path, default=ROOT / "artifacts" / "resume")
     parser.add_argument("--size", type=float, default=11)
-    parser.add_argument("--line", type=float, default=14.2)
+    parser.add_argument("--line", type=float, default=13.8)
     parser.add_argument("--gap", type=float, default=5.5)
     args = parser.parse_args()
     out = args.output.resolve()

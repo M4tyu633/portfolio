@@ -102,6 +102,14 @@ export const technicalIndex: {
     slugs: ["egovmed"],
   },
   {
+    name: "GeForce RTX · Local inference",
+    where:
+      "Local AI applications for healthcare and business that I develop and present as an NVIDIA Campus Ambassador",
+    experienceId: "nvidia-rtx",
+    category: "AI and data",
+    slugs: [],
+  },
+  {
     name: "Ollama · local models",
     where:
       "Document search, report drafting and campaign photo reviews at PC Express",
